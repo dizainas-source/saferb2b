@@ -1,0 +1,1 @@
+{"name":"saferb2b-frontend","private":true,"scripts":{"build":"sass assets/scss/app.scss assets/css/app.css --no-source-map"},"devDependencies":{"sass":"^1.83.0"}}
