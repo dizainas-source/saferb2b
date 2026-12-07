@@ -27,6 +27,7 @@ function renderStory() {
     story.style.setProperty('--mobile-services-y', `${(1 - progress) * innerHeight * 420 / 748}px`);
     story.style.setProperty('--mobile-services-opacity', progress);
     story.style.setProperty('--mobile-cover-y', `${-69.49 * progress}vw`);
+    story.style.setProperty('--mobile-cover-fade', `${78.72 - (78.72 - 84 / 390 * 100) * progress}vw`);
     const scroll = -story.getBoundingClientRect().top;
     const contactDistance = Math.max(1, story.offsetHeight - innerHeight * .25 - distance);
     const second = Math.max(0, Math.min(1, (scroll - distance) / contactDistance));
