@@ -1,0 +1,8 @@
+// Shared page spacing: 16px at 360px, 24px at 1336px and above.
+// Wide screens retain the design's 1600px maximum content width.
+:root {
+  --layout-page-gutter: clamp(1rem, calc(.815574rem + .819672vw), 1.5rem);
+  --layout-content-max: 100rem;
+  // Section spacing: 64px at 360px and 100px at 1920px.
+  --layout-section-space: clamp(4rem, calc(3.480769rem + 2.307692vw), 6.25rem);
+}

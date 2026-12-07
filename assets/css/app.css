@@ -271,6 +271,126 @@
     --font-numbers-l-fontsize-16: 1rem;
   }
 }
+@media (min-width: 22.5rem) and (max-width: 52.125rem) {
+  :root {
+    --font-display-xl-lineheight-140: clamp(3.375rem, calc(1.666139rem + 7.594937vw), 5.625rem);
+    --font-display-xl-fontsize-96: clamp(2.875rem, calc(1.261076rem + 7.172996vw), 5rem);
+    --font-heading-xl-fontsize-64: clamp(1.625rem, calc(0.580696rem + 4.64135vw), 3rem);
+    --font-heading-xl-lineheight-56: clamp(2rem, calc(0.955696rem + 4.64135vw), 3.375rem);
+    --font-display-m-fontsize-80: clamp(2.375rem, calc(1.52057rem + 3.797468vw), 3.5rem);
+    --font-display-m-lineheight-80: clamp(3rem, calc(2.240506rem + 3.375527vw), 4rem);
+    --font-heading-l-fontsize-40: clamp(1.75rem, calc(1.18038rem + 2.531646vw), 2.5rem);
+    --font-heading-m-fontsize-36: clamp(1.75rem, calc(1.560127rem + 0.843882vw), 2rem);
+    --font-heading-m-lineheight-44: clamp(2.25rem, calc(2.060127rem + 0.843882vw), 2.5rem);
+    --font-heading-s-fontsize-32: clamp(1.25rem, calc(0.96519rem + 1.265823vw), 1.625rem);
+    --font-title-l-fontsize-24: clamp(1.125rem, calc(0.84019rem + 1.265823vw), 1.5rem);
+    --font-title-l-lineheight-32: clamp(1.625rem, calc(1.530063rem + 0.421941vw), 1.75rem);
+    --font-title-m-fontsize-20: clamp(0.875rem, calc(0.685127rem + 0.843882vw), 1.125rem);
+    --font-title-m-lineheight-28: clamp(1.25rem, calc(0.870253rem + 1.687764vw), 1.75rem);
+    --font-title-s-fontsize-18: clamp(0.875rem, calc(0.780063rem + 0.421941vw), 1rem);
+    --font-title-s-lineheight-26: clamp(1.25rem, calc(1.060127rem + 0.843882vw), 1.5rem);
+    --font-subheading-l-fontsize-24: clamp(1.25rem, calc(1.155063rem + 0.421941vw), 1.375rem);
+    --font-subheading-m-fontsize-20: clamp(1.125rem, calc(1.030063rem + 0.421941vw), 1.25rem);
+    --font-subheading-xs-fontsize-16: clamp(0.8125rem, calc(0.765032rem + 0.21097vw), 0.875rem);
+    --font-body-l-fontsize-18: clamp(0.875rem, calc(0.780063rem + 0.421941vw), 1rem);
+    --font-body-l-lineheight-28: clamp(1.25rem, calc(1.060127rem + 0.843882vw), 1.5rem);
+    --font-body-m-fontsize-16: clamp(0.875rem, calc(0.780063rem + 0.421941vw), 1rem);
+    --font-body-m-lineheight-24: clamp(1.25rem, calc(1.060127rem + 0.843882vw), 1.5rem);
+    --font-body-s-fontsize-14: clamp(0.75rem, calc(0.655063rem + 0.421941vw), 0.875rem);
+    --font-body-s-lineheight-24: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-body-xs-fontsize-13: clamp(0.6875rem, calc(0.592563rem + 0.421941vw), 0.8125rem);
+    --font-body-xs-lineheight-20: clamp(1rem, calc(0.810127rem + 0.843882vw), 1.25rem);
+    --font-body-sm-fontsize-15: clamp(0.8125rem, calc(0.765032rem + 0.21097vw), 0.875rem);
+    --font-body-sm-lineheight-24: clamp(1rem, calc(0.810127rem + 0.843882vw), 1.25rem);
+    --font-inputs-l-fontsize-18: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-inputs-m-fontsize-16: clamp(0.9375rem, calc(0.890032rem + 0.21097vw), 1rem);
+    --font-button-m-fontsize-16: clamp(0.8125rem, calc(0.717563rem + 0.421941vw), 0.9375rem);
+    --font-button-m-lineheight-24: clamp(1.125rem, calc(1.030063rem + 0.421941vw), 1.25rem);
+    --font-label-l-fontsize-16: clamp(0.875rem, calc(0.780063rem + 0.421941vw), 1rem);
+    --font-label-l-lineheight-24: clamp(1.25rem, calc(1.060127rem + 0.843882vw), 1.5rem);
+    --font-label-s-fontsize-12: clamp(0.6875rem, calc(0.592563rem + 0.421941vw), 0.8125rem);
+    --font-helper-l-fontsize-14: clamp(0.75rem, calc(0.702532rem + 0.21097vw), 0.8125rem);
+    --font-helper-l-lineheight-20: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-helper-m-fontsize-13: clamp(0.75rem, calc(0.702532rem + 0.21097vw), 0.8125rem);
+    --font-quote-s-fontsize-18: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-quote-s-lineheight-26: clamp(1.375rem, calc(1.185127rem + 0.843882vw), 1.625rem);
+    --font-link-l-fontsize-18: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-link-l-lineheight-24: clamp(1.25rem, calc(1.060127rem + 0.843882vw), 1.5rem);
+    --font-link-s-fontsize-14: clamp(0.75rem, calc(0.655063rem + 0.421941vw), 0.875rem);
+    --font-link-s-lineheight-20: clamp(1rem, calc(0.810127rem + 0.843882vw), 1.25rem);
+    --font-link-xs-fontsize-13: clamp(0.6875rem, calc(0.592563rem + 0.421941vw), 0.8125rem);
+    --font-link-xs-lineheight-18: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-button-xs-fontsize-13: clamp(0.75rem, calc(0.702532rem + 0.21097vw), 0.8125rem);
+    --font-button-xs-lineheight-18: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-body-xl-lineheight-32: clamp(1.375rem, calc(1.280063rem + 0.421941vw), 1.5rem);
+    --font-title-xxl-fontsize-40: clamp(1.5rem, calc(1.120253rem + 1.687764vw), 2rem);
+    --font-title-xxl-lineheight-48: clamp(2rem, calc(1.620253rem + 1.687764vw), 2.5rem);
+    --font-display-s-fontsize-52: clamp(2.5rem, calc(2.21519rem + 1.265823vw), 2.875rem);
+    --font-display-s-lineheight-58: clamp(3rem, calc(2.620253rem + 1.687764vw), 3.5rem);
+    --font-navigation-xl-fontsize-22: clamp(1.125rem, calc(1.030063rem + 0.421941vw), 1.25rem);
+    --font-navigation-xl-lineheight-28: clamp(1.625rem, calc(1.530063rem + 0.421941vw), 1.75rem);
+    --font-display-lm-fontsize-72: clamp(2.875rem, calc(1.261076rem + 7.172996vw), 5rem);
+    --font-display-lm-lineheight-80: clamp(3.375rem, calc(1.666139rem + 7.594937vw), 5.625rem);
+    --font-body-l-italic-fontsize-18: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+    --font-body-l-italic-lineheight-28: clamp(1.5rem, calc(1.310127rem + 0.843882vw), 1.75rem);
+    --font-numbers-m-fontsize-16: clamp(0.875rem, calc(0.827532rem + 0.21097vw), 0.9375rem);
+    --font-inputs-sm-fontsize-15: clamp(0.875rem, calc(0.827532rem + 0.21097vw), 0.9375rem);
+    --font-helper-xs-fontsize-11: clamp(0.5625rem, calc(0.467563rem + 0.421941vw), 0.6875rem);
+    --font-helper-xs-lineheight-14: clamp(0.6875rem, calc(0.545095rem + 0.632911vw), 0.875rem);
+    --font-numbers-l-fontsize-16: clamp(1rem, calc(0.905063rem + 0.421941vw), 1.125rem);
+  }
+}
+@media (min-width: 83.5rem) and (max-width: 120rem) {
+  :root {
+    --font-display-xl-lineheight-140: clamp(5.625rem, calc(4.195205rem + 1.712329vw), 6.25rem);
+    --font-display-xl-fontsize-96: clamp(5rem, calc(2.998288rem + 2.39726vw), 5.875rem);
+    --font-heading-xl-fontsize-64: clamp(3rem, calc(1.856164rem + 1.369863vw), 3.5rem);
+    --font-heading-xl-lineheight-56: clamp(3.375rem, calc(1.945205rem + 1.712329vw), 4rem);
+    --font-display-l-fontsize-90: clamp(5.625rem, calc(4.195205rem + 1.712329vw), 6.25rem);
+    --font-display-m-fontsize-80: clamp(3.5rem, calc(1.784247rem + 2.054795vw), 4.25rem);
+    --font-display-m-lineheight-80: clamp(4rem, calc(1.712329rem + 2.739726vw), 5rem);
+    --font-heading-m-fontsize-36: clamp(2rem, calc(1.428082rem + 0.684932vw), 2.25rem);
+    --font-heading-m-lineheight-44: clamp(2.5rem, calc(1.928082rem + 0.684932vw), 2.75rem);
+    --font-heading-s-fontsize-32: clamp(1.625rem, calc(0.767123rem + 1.027397vw), 2rem);
+    --font-heading-s-lineheight-40: clamp(2rem, calc(0.856164rem + 1.369863vw), 2.5rem);
+    --font-title-l-lineheight-32: clamp(1.75rem, calc(0.892123rem + 1.027397vw), 2.125rem);
+    --font-title-m-fontsize-20: clamp(1.125rem, calc(0.839041rem + 0.342466vw), 1.25rem);
+    --font-title-s-fontsize-18: clamp(1rem, calc(0.714041rem + 0.342466vw), 1.125rem);
+    --font-title-s-lineheight-26: clamp(1.5rem, calc(1.214041rem + 0.342466vw), 1.625rem);
+    --font-subheading-l-fontsize-24: clamp(1.375rem, calc(0.517123rem + 1.027397vw), 1.75rem);
+    --font-subheading-l-lineheight-36: clamp(1.75rem, calc(0.606164rem + 1.369863vw), 2.25rem);
+    --font-subheading-m-fontsize-20: clamp(1.25rem, calc(0.964041rem + 0.342466vw), 1.375rem);
+    --font-subheading-xs-fontsize-16: clamp(0.875rem, calc(0.589041rem + 0.342466vw), 1rem);
+    --font-subheading-xs-lineheight-24: clamp(1.25rem, calc(0.678082rem + 0.684932vw), 1.5rem);
+    --font-body-l-fontsize-18: clamp(1rem, calc(0.714041rem + 0.342466vw), 1.125rem);
+    --font-body-l-lineheight-28: clamp(1.5rem, calc(0.928082rem + 0.684932vw), 1.75rem);
+    --font-body-sm-fontsize-15: clamp(0.875rem, calc(0.732021rem + 0.171233vw), 0.9375rem);
+    --font-navigation-l-fontsize-18: clamp(1rem, calc(0.714041rem + 0.342466vw), 1.125rem);
+    --font-navigation-s-lineheight-24: clamp(0.875rem, calc(0.589041rem + 0.342466vw), 1rem);
+    --font-inputs-l-fontsize-18: clamp(1.125rem, calc(0.839041rem + 0.342466vw), 1.25rem);
+    --font-button-m-fontsize-16: clamp(0.9375rem, calc(0.794521rem + 0.171233vw), 1rem);
+    --font-button-m-lineheight-24: clamp(1.25rem, calc(0.678082rem + 0.684932vw), 1.5rem);
+    --font-caption-l-fontsize-15: clamp(0.875rem, calc(0.732021rem + 0.171233vw), 0.9375rem);
+    --font-badge-l-fontsize-14: clamp(0.8125rem, calc(0.383562rem + 0.513699vw), 1rem);
+    --font-helper-l-fontsize-14: clamp(0.8125rem, calc(0.669521rem + 0.171233vw), 0.875rem);
+    --font-helper-l-lineheight-20: clamp(1.125rem, calc(0.839041rem + 0.342466vw), 1.25rem);
+    --font-navigation-sm-fontsize-15: clamp(0.875rem, calc(0.732021rem + 0.171233vw), 0.9375rem);
+    --font-navigation-sm-lineheight-24: clamp(1.25rem, calc(0.678082rem + 0.684932vw), 1.5rem);
+    --font-button-xs-fontsize-13: clamp(0.8125rem, calc(0.669521rem + 0.171233vw), 0.875rem);
+    --font-body-xl-fontsize-20: clamp(1rem, calc(0.428082rem + 0.684932vw), 1.25rem);
+    --font-body-xl-lineheight-32: clamp(1.5rem, calc(1.214041rem + 0.342466vw), 1.625rem);
+    --font-title-xxl-fontsize-40: clamp(2rem, calc(0.856164rem + 1.369863vw), 2.5rem);
+    --font-title-xxl-lineheight-48: clamp(2.5rem, calc(1.356164rem + 1.369863vw), 3rem);
+    --font-display-s-fontsize-52: clamp(2.875rem, calc(2.017123rem + 1.027397vw), 3.25rem);
+    --font-display-s-lineheight-58: clamp(3.5rem, calc(2.928082rem + 0.684932vw), 3.75rem);
+    --font-navigation-xl-fontsize-22: clamp(1.25rem, calc(0.964041rem + 0.342466vw), 1.375rem);
+    --font-title-xl-fontsize-28: clamp(1.5rem, calc(1.214041rem + 0.342466vw), 1.625rem);
+    --font-title-xl-lineheight-36: clamp(2rem, calc(1.428082rem + 0.684932vw), 2.25rem);
+    --font-numbers-m-fontsize-16: clamp(0.9375rem, calc(0.794521rem + 0.171233vw), 1rem);
+    --font-helper-xs-fontsize-11: clamp(0.6875rem, calc(0.544521rem + 0.171233vw), 0.75rem);
+    --font-numbers-l-fontsize-16: clamp(1.125rem, calc(0.839041rem + 0.342466vw), 1.25rem);
+  }
+}
 :root {
   --color-foundation-teal-50: #edf4ff;
   --color-foundation-teal-100: #d9e9ff;
@@ -450,6 +570,12 @@
   --color-component-field-legacy-border: #7594c1;
 }
 
+:root {
+  --layout-page-gutter: clamp(1rem, calc(.815574rem + .819672vw), 1.5rem);
+  --layout-content-max: 100rem;
+  --layout-section-space: clamp(4rem, calc(3.480769rem + 2.307692vw), 6.25rem);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -538,7 +664,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .wrap {
-  width: min(100% - 3rem, 100rem);
+  width: min(100% - 2 * var(--layout-page-gutter), var(--layout-content-max));
   margin-inline: auto;
 }
 
@@ -630,7 +756,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   gap: 3rem;
 }
 
-.header nav a:hover, .footer a:hover {
+.header nav a:hover, .header nav [aria-current=page], .footer a:hover {
   color: var(--color-semantic-primary-300);
 }
 
@@ -871,7 +997,7 @@ textarea {
 
 .contact {
   display: block;
-  padding: 6.25rem 0;
+  padding: var(--layout-section-space) 0;
   background: linear-gradient(113deg, var(--color-alias-surface-dark2) 38.64%, var(--color-alias-surface-dark) 102.77%);
   position: relative;
   z-index: 3;
@@ -1073,20 +1199,46 @@ input::placeholder, textarea::placeholder {
   .header__right {
     justify-self: end;
   }
+  body.menu-open {
+    overflow: hidden;
+  }
+  .menu-open .story__hero, .has-mobile-story body.menu-open .story__hero {
+    transform: none !important;
+    will-change: auto;
+  }
+  .header__menu, .header .brand, .header .language {
+    position: relative;
+    z-index: 5;
+  }
+  .header__menu[aria-expanded=true] img {
+    content: url("../images/burger-close.svg");
+  }
   .header nav {
     display: none;
-    position: absolute;
+    position: fixed;
     z-index: 4;
-    left: 0;
-    right: 0;
-    top: 100%;
-    padding: 1.5rem;
+    inset: 0;
+    padding: 7.5rem 1.5rem 1rem;
+    overflow-y: auto;
     background: var(--color-alias-surface-dark);
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0;
   }
   .header nav.is-open {
     display: flex;
+  }
+  .header nav a {
+    font-family: var(--font-font-family-michroma);
+    font-size: var(--font-subheading-l-fontsize-24);
+    line-height: var(--font-subheading-l-lineheight-36);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    flex-shrink: 0;
   }
 }
 @media (min-width: 48.0625rem) and (max-width: 60rem) and (prefers-reduced-motion: no-preference) {
@@ -1355,7 +1507,7 @@ input::placeholder, textarea::placeholder {
 }
 @media (max-width: 48rem) {
   .contact {
-    padding-block: 4rem;
+    padding-block: var(--layout-section-space);
     background: linear-gradient(93.021deg, var(--color-alias-surface-dark2) 38.641%, var(--color-alias-surface-dark) 102.77%);
   }
   .contact__layout {
@@ -1398,7 +1550,6 @@ input::placeholder, textarea::placeholder {
     min-height: 3rem;
   }
   .footer__inner {
-    width: calc(100% - 2rem);
     display: flex;
     flex-direction: column;
     padding-block: 2rem 1.5rem;
@@ -1692,13 +1843,6 @@ input::placeholder, textarea::placeholder {
   letter-spacing: 0;
 }
 
-.header nav [aria-current=page] {
-  color: var(--color-semantic-primary-300);
-  background: linear-gradient(-83deg, var(--color-semantic-primary-300) 1.3%, color-mix(in srgb, var(--color-alias-text-inverse) 80%, transparent) 105.25%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 @media (max-width: 48rem) {
   .contact-page__intro {
     min-height: 0;
@@ -1712,6 +1856,21 @@ input::placeholder, textarea::placeholder {
   background: var(--color-alias-surface-dark);
 }
 
+.service-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--color-alias-surface-dark);
+  opacity: var(--service-hero-shade, 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-hero::after {
+    display: none;
+  }
+}
 .service-hero__art {
   position: absolute;
   inset: 0;
@@ -1779,7 +1938,7 @@ input::placeholder, textarea::placeholder {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3rem;
-  padding-block: 6.25rem;
+  padding-block: var(--layout-section-space);
 }
 
 .service-card {
@@ -1870,7 +2029,7 @@ input::placeholder, textarea::placeholder {
   .service-cards {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    padding-block: 4rem;
+    padding-block: var(--layout-section-space);
   }
   .service-card {
     min-height: 25rem;
@@ -1890,7 +2049,7 @@ input::placeholder, textarea::placeholder {
 }
 .about-hero {
   position: relative;
-  min-height: 67.5rem;
+  min-height: min(67.5rem, max(42rem, 100svh - 6.875rem));
   overflow: clip;
   background: #05114b;
 }
@@ -1909,6 +2068,7 @@ input::placeholder, textarea::placeholder {
   max-width: none;
   left: 26.56%;
   top: -28.89%;
+  transform-origin: 80% 45%;
 }
 
 .about-hero__cover {
@@ -2041,7 +2201,7 @@ input::placeholder, textarea::placeholder {
 
 @media (max-width: 60rem) {
   .about-hero {
-    min-height: 52rem;
+    min-height: min(52rem, max(42rem, 100svh - 6.5rem));
   }
   .about-hero__image {
     width: 120%;
@@ -2054,10 +2214,11 @@ input::placeholder, textarea::placeholder {
 }
 @media (max-width: 48rem) {
   .about-hero {
-    min-height: 50rem;
+    min-height: max(42rem, 100svh - 6.5rem);
   }
   .about-hero__inner {
     padding-top: 4rem;
+    padding-bottom: 3rem;
     gap: 1.5rem;
   }
   .about-hero__inner h1 {
@@ -2078,7 +2239,7 @@ input::placeholder, textarea::placeholder {
   }
   .about-approach__content {
     gap: 2rem;
-    padding: 4rem 1.5rem;
+    padding: 4rem var(--layout-page-gutter);
   }
   .about-approach__content h2 {
     font-size: clamp(2rem, 8vw, 3rem);
@@ -2117,7 +2278,7 @@ input::placeholder, textarea::placeholder {
     transform: translateY(var(--mobile-hero-y, 0px)) !important;
   }
   .has-mobile-story .hero {
-    width: calc(100% - 2rem);
+    width: min(100% - 2 * var(--layout-page-gutter), var(--layout-content-max));
     min-height: 0;
     height: auto;
     padding: 1rem 0 0;
