@@ -24,11 +24,11 @@
       vec2 p = vec2(uv.x, 1.0 - uv.y);
       float edge = 0.515 + abs(p.x - 0.51) * 0.275;
       float distanceToEdge = abs(p.y - edge);
-      float band = exp(-distanceToEdge * distanceToEdge / 0.0007);
-      float n = noise(vec2(p.x * 11.0 - time * 0.07, p.y * 22.0 + time * 0.025));
-      n = 0.65 * n + 0.35 * noise(vec2(p.x * 24.0 + time * 0.03, p.y * 38.0));
+      float band = exp(-distanceToEdge * distanceToEdge / 0.0015);
+      float n = noise(vec2(p.x * 11.0 - time * 0.42, p.y * 22.0 + time * 0.105));
+      n = 0.65 * n + 0.35 * noise(vec2(p.x * 24.0 + time * 0.22, p.y * 38.0 - time * 0.08));
       float ends = smoothstep(0.02, 0.19, p.x) * (1.0 - smoothstep(0.81, 0.98, p.x));
-      float alpha = band * smoothstep(0.27, 0.72, n) * ends * 0.19;
+      float alpha = band * smoothstep(0.25, 0.68, n) * ends * 0.34;
       gl_FragColor = vec4(0.48, 0.73, 1.0, alpha);
     }`;
 
