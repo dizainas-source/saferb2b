@@ -17,5 +17,5 @@
       button.focus();
     }
   });
-  matchMedia('(min-width: 60.0625rem)').addEventListener('change', event => { if (event.matches) setOpen(false); });
+  matchMedia('(min-width: 75.0625rem)').addEventListener('change', event => { if (event.matches) setOpen(false); });
 })();

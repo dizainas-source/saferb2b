@@ -1159,7 +1159,7 @@ input::placeholder, textarea::placeholder {
   height: 0.875rem;
 }
 
-@media (min-width: 60.0625rem) {
+@media (min-width: 75.0625rem) {
   .header nav {
     display: flex;
   }
@@ -1172,7 +1172,7 @@ input::placeholder, textarea::placeholder {
     gap: 1rem;
   }
 }
-@media (max-width: 60rem) {
+@media (max-width: 75rem) {
   .header {
     height: 6.5rem;
     display: grid;
@@ -1188,7 +1188,7 @@ input::placeholder, textarea::placeholder {
     background: transparent;
     cursor: pointer;
   }
-  .header__menu img {
+  .header__menu svg {
     width: 2rem;
     height: 2rem;
   }
@@ -1210,24 +1210,19 @@ input::placeholder, textarea::placeholder {
     position: relative;
     z-index: 5;
   }
-  .header__menu img, .header__menu::after {
-    transition: opacity 0.25s ease, transform 0.3s ease;
+  .header__menu svg path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.2s ease;
   }
-  .header__menu::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("../images/burger-close.svg") center/contain no-repeat;
+  .header__menu[aria-expanded=true] svg path:nth-child(1) {
+    transform: translateY(0.5rem) rotate(45deg);
+  }
+  .header__menu[aria-expanded=true] svg path:nth-child(2) {
     opacity: 0;
-    transform: rotate(-90deg) scale(0.8);
   }
-  .header__menu[aria-expanded=true] img {
-    opacity: 0;
-    transform: rotate(90deg) scale(0.8);
-  }
-  .header__menu[aria-expanded=true]::after {
-    opacity: 1;
-    transform: rotate(0) scale(1);
+  .header__menu[aria-expanded=true] svg path:nth-child(3) {
+    transform: translateY(-0.5rem) rotate(-45deg);
   }
   .header nav {
     display: flex;
@@ -2352,8 +2347,65 @@ input::placeholder, textarea::placeholder {
     transform: translateY(var(--mobile-contact-offset, 0px)) !important;
   }
 }
-@media (max-width: 60rem) and (prefers-reduced-motion: reduce) {
-  .header nav, .header__menu img, .header__menu::after {
+@media (max-width: 75rem) and (prefers-reduced-motion: reduce) {
+  .header nav, .header__menu svg path {
     transition: none;
+  }
+}
+@media (min-width: 48.0625rem) and (max-width: 90rem) {
+  .story__hero .header, .story__hero .hero {
+    width: calc(100% - 2 * clamp(3rem, 1.339rem + 3.187vw, 4rem));
+  }
+  .story__hero .hero {
+    gap: 2rem;
+    height: max(25rem, 100dvh - 12.6875rem);
+  }
+  .story__hero .hero p {
+    max-width: 38.5rem;
+  }
+  .story__hero .hero .button {
+    width: 13.75rem;
+    min-height: 3.125rem;
+    height: 3.125rem;
+  }
+  .story__visual {
+    width: 95.66vw;
+  }
+  .story .services {
+    width: calc(100% - 2 * clamp(3rem, 1.339rem + 3.187vw, 4rem));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 48.0625rem) and (max-width: 60rem) {
+  .story__hero .hero {
+    height: clamp(22rem, 31.0737dvh, 27rem);
+    gap: 1.5rem;
+  }
+  .story__hero .hero p {
+    max-width: 40.625rem;
+  }
+  .story__hero .hero .button {
+    margin-top: 0.5rem;
+  }
+  .story__visual {
+    width: 157.554vw;
+    left: -28.777vw;
+    top: 51.08vw;
+  }
+  .story .services {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .story__stage::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: 50.96vw;
+    height: 13.429vw;
+    background: linear-gradient(to bottom, var(--color-alias-surface-dark), color-mix(in srgb, var(--color-alias-surface-dark) 65%, transparent) 42%, transparent);
+    pointer-events: none;
   }
 }

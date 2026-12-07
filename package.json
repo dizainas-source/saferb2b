@@ -1,1 +1,11 @@
-{"name":"saferb2b-frontend","private":true,"scripts":{"build":"node scripts/build-services.cjs && sass assets/scss/app.scss assets/css/app.css --no-source-map"},"devDependencies":{"sass":"^1.83.0"}}
+{
+  "name": "saferb2b-frontend",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-services.cjs && sass assets/scss/app.scss assets/css/app.css --no-source-map",
+    "check:figma-fonts": "node scripts/check-figma-fonts.cjs"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

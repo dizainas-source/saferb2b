@@ -1,0 +1,1115 @@
+{
+  "collection": "Font",
+  "modes": [
+    {
+      "name": "1920",
+      "modeId": "4:0"
+    },
+    {
+      "name": "1336/834",
+      "modeId": "2101:0"
+    },
+    {
+      "name": "390",
+      "modeId": "2101:1"
+    }
+  ],
+  "variables": [
+    {
+      "name": "Badge/L/fontSize - 14",
+      "values": {
+        "4:0": 16,
+        "2101:0": 13,
+        "2101:1": 13
+      }
+    },
+    {
+      "name": "Badge/L/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Badge/M/fontSize - 12",
+      "values": {
+        "4:0": 12,
+        "2101:0": 12,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Badge/M/lineHeight-20",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Badge/S/fontSize - 11",
+      "values": {
+        "4:0": 11,
+        "2101:0": 11,
+        "2101:1": 11
+      }
+    },
+    {
+      "name": "Badge/S/lineHeight-16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Body/L italic/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Body/L italic/lineHeight-28",
+      "values": {
+        "4:0": 28,
+        "2101:0": 28,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Body/L/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 16,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Body/L/lineHeight-28",
+      "values": {
+        "4:0": 28,
+        "2101:0": 24,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Body/M/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Body/M/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Body/S/fontSize - 14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 14,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Body/S/lineHeight-24",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Body/SM/fontSize - 15",
+      "values": {
+        "4:0": 15,
+        "2101:0": 14,
+        "2101:1": 13
+      }
+    },
+    {
+      "name": "Body/SM/lineHeight-24",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Body/XL/fontSize - 20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Body/XL/lineHeight-32",
+      "values": {
+        "4:0": 26,
+        "2101:0": 24,
+        "2101:1": 22
+      }
+    },
+    {
+      "name": "Body/XS/fontSize - 13",
+      "values": {
+        "4:0": 13,
+        "2101:0": 13,
+        "2101:1": 11
+      }
+    },
+    {
+      "name": "Body/XS/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Button/L/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Button/L/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Button/M/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 15,
+        "2101:1": 13
+      }
+    },
+    {
+      "name": "Button/M/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 20,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Button/S/fontSize - 14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 14,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Button/S/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Button/XS/fontSize - 13",
+      "values": {
+        "4:0": 14,
+        "2101:0": 13,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Button/XS/lineHeight-18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Caption/L/fontSize - 15",
+      "values": {
+        "4:0": 15,
+        "2101:0": 14,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Caption/L/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Caption/M/fontSize - 12",
+      "values": {
+        "4:0": 12,
+        "2101:0": 12,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Caption/M/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Caption/S/fontSize - 11",
+      "values": {
+        "4:0": 11,
+        "2101:0": 11,
+        "2101:1": 11
+      }
+    },
+    {
+      "name": "Caption/S/lineHeight-16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Display/L/fontSize - 90",
+      "values": {
+        "4:0": 100,
+        "2101:0": 90,
+        "2101:1": 90
+      }
+    },
+    {
+      "name": "Display/L/lineHeight-102",
+      "values": {
+        "4:0": 100,
+        "2101:0": 100,
+        "2101:1": 100
+      }
+    },
+    {
+      "name": "Display/LM/fontSize - 72",
+      "values": {
+        "4:0": 80,
+        "2101:0": 80,
+        "2101:1": 46
+      }
+    },
+    {
+      "name": "Display/LM/lineHeight-80",
+      "values": {
+        "4:0": 90,
+        "2101:0": 90,
+        "2101:1": 54
+      }
+    },
+    {
+      "name": "Display/M/fontSize - 80",
+      "values": {
+        "4:0": 68,
+        "2101:0": 56,
+        "2101:1": 38
+      }
+    },
+    {
+      "name": "Display/M/lineHeight-80",
+      "values": {
+        "4:0": 80,
+        "2101:0": 64,
+        "2101:1": 48
+      }
+    },
+    {
+      "name": "Display/S/fontSize - 52",
+      "values": {
+        "4:0": 52,
+        "2101:0": 46,
+        "2101:1": 40
+      }
+    },
+    {
+      "name": "Display/S/lineHeight-58",
+      "values": {
+        "4:0": 60,
+        "2101:0": 56,
+        "2101:1": 48
+      }
+    },
+    {
+      "name": "Display/XL/fontSize - 96",
+      "values": {
+        "4:0": 94,
+        "2101:0": 76,
+        "2101:1": 46
+      }
+    },
+    {
+      "name": "Display/XL/lineHeight-140",
+      "values": {
+        "4:0": 100,
+        "2101:0": 80,
+        "2101:1": 54
+      }
+    },
+    {
+      "name": "Font family/Michroma",
+      "values": {
+        "4:0": "Michroma",
+        "2101:0": "Michroma",
+        "2101:1": "Michroma"
+      }
+    },
+    {
+      "name": "Font family/Saira",
+      "values": {
+        "4:0": "Saira",
+        "2101:0": "Saira",
+        "2101:1": "Saira"
+      }
+    },
+    {
+      "name": "Heading/L/fontSize - 40",
+      "values": {
+        "4:0": 40,
+        "2101:0": 40,
+        "2101:1": 28
+      }
+    },
+    {
+      "name": "Heading/L/lineHeight-48",
+      "values": {
+        "4:0": 48,
+        "2101:0": 48,
+        "2101:1": 48
+      }
+    },
+    {
+      "name": "Heading/M/fontSize - 36",
+      "values": {
+        "4:0": 36,
+        "2101:0": 32,
+        "2101:1": 28
+      }
+    },
+    {
+      "name": "Heading/M/lineHeight-44",
+      "values": {
+        "4:0": 44,
+        "2101:0": 40,
+        "2101:1": 36
+      }
+    },
+    {
+      "name": "Heading/S/fontSize - 32",
+      "values": {
+        "4:0": 32,
+        "2101:0": 26,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Heading/S/lineHeight-40",
+      "values": {
+        "4:0": 40,
+        "2101:0": 32,
+        "2101:1": 32
+      }
+    },
+    {
+      "name": "Heading/XL/fontSize - 64",
+      "values": {
+        "4:0": 56,
+        "2101:0": 48,
+        "2101:1": 26
+      }
+    },
+    {
+      "name": "Heading/XL/lineHeight-56",
+      "values": {
+        "4:0": 64,
+        "2101:0": 54,
+        "2101:1": 32
+      }
+    },
+    {
+      "name": "Helper/L/fontSize - 14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 13,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Helper/L/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Helper/M/fontSize - 13",
+      "values": {
+        "4:0": 13,
+        "2101:0": 13,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Helper/M/lineHeight-20",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Helper/S/fontSize - 12",
+      "values": {
+        "4:0": 12,
+        "2101:0": 12,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Helper/S/lineHeight-16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Helper/XS/fontSize - 11",
+      "values": {
+        "4:0": 12,
+        "2101:0": 11,
+        "2101:1": 9
+      }
+    },
+    {
+      "name": "Helper/XS/lineHeight-14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 14,
+        "2101:1": 11
+      }
+    },
+    {
+      "name": "Inputs/L/fontSize - 18",
+      "values": {
+        "4:0": 20,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Inputs/L/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Inputs/M/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 15
+      }
+    },
+    {
+      "name": "Inputs/M/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Inputs/S/fontSize - 14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 14,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Inputs/S/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Inputs/SM/fontSize - 15",
+      "values": {
+        "4:0": 15,
+        "2101:0": 15,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Inputs/SM/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Label/L/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Label/L/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Label/M/fontSize - 14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 14,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Label/M/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Label/S/fontSize - 12",
+      "values": {
+        "4:0": 13,
+        "2101:0": 13,
+        "2101:1": 11
+      }
+    },
+    {
+      "name": "Label/S/lineHeight-16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Link/L/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Link/L/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Link/M/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Link/M/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Link/S/fontSize - 14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 14,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Link/S/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Link/XS/fontSize - 13",
+      "values": {
+        "4:0": 13,
+        "2101:0": 13,
+        "2101:1": 11
+      }
+    },
+    {
+      "name": "Link/XS/lineHeight-18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Navigation/L/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Navigation/L/lineHeight-28",
+      "values": {
+        "4:0": 28,
+        "2101:0": 28,
+        "2101:1": 28
+      }
+    },
+    {
+      "name": "Navigation/M/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Navigation/M/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Navigation/S/fontSize - 14",
+      "values": {
+        "4:0": 12,
+        "2101:0": 12,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Navigation/S/lineHeight-24",
+      "values": {
+        "4:0": 16,
+        "2101:0": 14,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Navigation/SM/fontSize - 15",
+      "values": {
+        "4:0": 15,
+        "2101:0": 14,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Navigation/SM/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Navigation/XL/fontSize - 22",
+      "values": {
+        "4:0": 22,
+        "2101:0": 20,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Navigation/XL/lineHeight-28",
+      "values": {
+        "4:0": 28,
+        "2101:0": 28,
+        "2101:1": 26
+      }
+    },
+    {
+      "name": "Numbers/L/fontSize - 16",
+      "values": {
+        "4:0": 20,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Numbers/L/lineHeight-20",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Numbers/M/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 15,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Numbers/M/lineHeight-20",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Overline/L/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Overline/L/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Overline/M/fontSize - 14",
+      "values": {
+        "4:0": 14,
+        "2101:0": 14,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Overline/M/lineHeight-20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Overline/S/fontSize - 12",
+      "values": {
+        "4:0": 12,
+        "2101:0": 12,
+        "2101:1": 12
+      }
+    },
+    {
+      "name": "Overline/S/lineHeight-16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Quote/L/fontSize - 24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Quote/L/lineHeight-32",
+      "values": {
+        "4:0": 32,
+        "2101:0": 32,
+        "2101:1": 32
+      }
+    },
+    {
+      "name": "Quote/M/fontSize - 20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Quote/M/lineHeight-28",
+      "values": {
+        "4:0": 28,
+        "2101:0": 28,
+        "2101:1": 28
+      }
+    },
+    {
+      "name": "Quote/S/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Quote/S/lineHeight-26",
+      "values": {
+        "4:0": 26,
+        "2101:0": 26,
+        "2101:1": 22
+      }
+    },
+    {
+      "name": "Subheading/L/fontSize - 24",
+      "values": {
+        "4:0": 28,
+        "2101:0": 22,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Subheading/L/lineHeight-36",
+      "values": {
+        "4:0": 36,
+        "2101:0": 28,
+        "2101:1": 28
+      }
+    },
+    {
+      "name": "Subheading/M/fontSize - 20",
+      "values": {
+        "4:0": 22,
+        "2101:0": 20,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Subheading/M/lineHeight-28",
+      "values": {
+        "4:0": 28,
+        "2101:0": 28,
+        "2101:1": 28
+      }
+    },
+    {
+      "name": "Subheading/S/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 18,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Subheading/S/lineHeight-26",
+      "values": {
+        "4:0": 28,
+        "2101:0": 28,
+        "2101:1": 28
+      }
+    },
+    {
+      "name": "Subheading/XL/fontSize - 32",
+      "values": {
+        "4:0": 32,
+        "2101:0": 32,
+        "2101:1": 32
+      }
+    },
+    {
+      "name": "Subheading/XL/lineHeight-48",
+      "values": {
+        "4:0": 48,
+        "2101:0": 48,
+        "2101:1": 48
+      }
+    },
+    {
+      "name": "Subheading/XS/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 14,
+        "2101:1": 13
+      }
+    },
+    {
+      "name": "Subheading/XS/lineHeight-24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 20,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Title/L/fontSize - 24",
+      "values": {
+        "4:0": 24,
+        "2101:0": 24,
+        "2101:1": 18
+      }
+    },
+    {
+      "name": "Title/L/lineHeight-32",
+      "values": {
+        "4:0": 34,
+        "2101:0": 28,
+        "2101:1": 26
+      }
+    },
+    {
+      "name": "Title/M/fontSize - 20",
+      "values": {
+        "4:0": 20,
+        "2101:0": 18,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Title/M/lineHeight-28",
+      "values": {
+        "4:0": 28,
+        "2101:0": 28,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Title/S/fontSize - 18",
+      "values": {
+        "4:0": 18,
+        "2101:0": 16,
+        "2101:1": 14
+      }
+    },
+    {
+      "name": "Title/S/lineHeight-26",
+      "values": {
+        "4:0": 26,
+        "2101:0": 24,
+        "2101:1": 20
+      }
+    },
+    {
+      "name": "Title/XL/fontSize - 28",
+      "values": {
+        "4:0": 26,
+        "2101:0": 24,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Title/XL/lineHeight-36",
+      "values": {
+        "4:0": 36,
+        "2101:0": 32,
+        "2101:1": 32
+      }
+    },
+    {
+      "name": "Title/XS/fontSize - 16",
+      "values": {
+        "4:0": 16,
+        "2101:0": 16,
+        "2101:1": 16
+      }
+    },
+    {
+      "name": "Title/XS/lineHeight-24",
+      "values": {
+        "4:0": 26,
+        "2101:0": 26,
+        "2101:1": 26
+      }
+    },
+    {
+      "name": "Title/XXL/fontSize - 40",
+      "values": {
+        "4:0": 40,
+        "2101:0": 32,
+        "2101:1": 24
+      }
+    },
+    {
+      "name": "Title/XXL/lineHeight-48",
+      "values": {
+        "4:0": 48,
+        "2101:0": 40,
+        "2101:1": 32
+      }
+    },
+    {
+      "name": "Weight/Bold",
+      "values": {
+        "4:0": 700,
+        "2101:0": 700,
+        "2101:1": 700
+      }
+    },
+    {
+      "name": "Weight/Light",
+      "values": {
+        "4:0": 300,
+        "2101:0": 300,
+        "2101:1": 300
+      }
+    },
+    {
+      "name": "Weight/Medium",
+      "values": {
+        "4:0": 500,
+        "2101:0": 500,
+        "2101:1": 500
+      }
+    },
+    {
+      "name": "Weight/Regular",
+      "values": {
+        "4:0": 400,
+        "2101:0": 400,
+        "2101:1": 400
+      }
+    },
+    {
+      "name": "Weight/Semibold",
+      "values": {
+        "4:0": 600,
+        "2101:0": 600,
+        "2101:1": 600
+      }
+    }
+  ]
+}

@@ -10,6 +10,7 @@ Agentui: šis failas yra įėjimo taškas, o ne nurodymas visada vykdyti visą p
 | Layout ar responsive | 00-ds-reuse, 00-responsive, 02-implementation ir layout 03-validation; 01-figma, jei yra dizainas. |
 | Naujas komponentas arba ekranas iš Figma | 01-figma, 00-ds-reuse, pagal poreikį 00-responsive, 02-implementation ir 03-validation. |
 | Elgesio, formos ar duomenų pakeitimas | Susiję įgyvendinimo etapai ir pilna 03-validation, įskaitant realų paveiktą srautą. |
+| DS šriftų patikra naudotojo prašymu | `assets/scss/design-system/README.md`: nuskaityk Figma Font kolekciją, palygink snapshot, prireikus atnaujink tokenus ir atlik build bei naršyklės patikrą. Nenaudok foninio stebėjimo be atskiro prašymo. |
 | Tik validacija | 03-validation ir tik tiek konteksto, kiek reikia nustatyti tikslą bei referenciją; nekeisk kodo, nebent to prašoma. |
 
 Jei darbas liečia ikoną, paveikslėlį ar kitą media, papildomai skaityk [assetų protokolą](04-assets-media-icons.md). Jei liečia tipografiją ar interaktyvias būsenas, taikyk atitinkamas 02 ir 03 etapų patikras. Vien analizės užduočiai rink tik jai reikalingus įrodymus.

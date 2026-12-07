@@ -53,7 +53,7 @@ function renderStory() {
   // Keep the service composition together on tall, narrow desktop viewports.
   const extraSpace = Math.max(0, innerHeight - innerWidth * 1080 / 1920);
   const verticalOffset = Math.min(extraSpace * .5, Math.max(0, innerHeight - innerWidth * 617 / 1920 - services.offsetHeight - 96)) * progress;
-  const heroOffset = extraSpace * .5 * (1 - progress);
+  const heroOffset = innerWidth <= 1440 ? 0 : extraSpace * .5 * (1 - progress);
   visual.style.transform = `translate(${-29.79 * progress}vw, calc(${-11.51 * progress}vw + ${verticalOffset + heroOffset}px)) scale(${scale})`;
   hero.style.transform = `translateY(${-718 / 1080 * innerHeight * progress}px)`;
   services.style.transform = `translate(-50%, ${(1 - progress) * innerWidth * 1072 / 1920 + verticalOffset}px)`;
