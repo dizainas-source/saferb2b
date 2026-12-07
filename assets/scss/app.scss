@@ -201,9 +201,9 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 
 // Figma Inner heading and Card, shared by the three static service pages.
 .service-hero { position: relative; min-height: 50rem; overflow: clip; background: var(--color-alias-surface-dark); }
-.service-hero__art { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
-.service-hero__column { position: absolute; width: 198.59375%; height: 99.3125rem; left: -42.0833%; top: 0; object-fit: cover; }
-.service-hero__lines { position: absolute; width: 115.0417%; height: 57.509rem; left: 13.5%; top: -1.5rem; object-fit: cover; transform: rotate(-6.94deg); }
+.service-hero__art { position: absolute; width: max(100%, 119.875rem); aspect-ratio: 1918 / 800; top: 0; right: 0; pointer-events: none; }
+.service-hero__column { position: absolute; width: 107.82%; height: auto; max-width: none; left: -7.82%; top: -32.125%; }
+.service-hero__lines { position: absolute; width: 115.16%; height: auto; max-width: none; left: 12.59%; top: 7.89%; transform: rotate(-6.94deg); }
 .service-hero__inner { position: relative; z-index: 1; padding-top: 8.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
 .service-hero__inner h1, .service-hero__inner p { width: min(60rem, 100%); margin: 0; }
 .service-hero__inner h1 { @include type.type-display-lm-600; background: linear-gradient(166deg,var(--color-semantic-primary-50),var(--color-semantic-primary-200) 44%,var(--color-semantic-primary-300) 78%,var(--color-semantic-primary-200)); color: transparent; background-clip: text; }
@@ -217,7 +217,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-card__image { position: absolute; width: max(100%, 32.333rem); aspect-ratio: 776 / 600; overflow: hidden; right: 0; top: 0; pointer-events: none; }
 .service-card__image img { position: absolute; width: 223.84%; max-width: none; height: auto; left: -25.13%; top: -17%; }
 @media (max-width: 60rem) { .service-cards { gap: 1.5rem; } .service-card { padding: 2rem; } }
-@media (max-width: 48rem) { .service-hero { min-height: 39rem; } .service-hero__inner { padding-top: 4rem; gap: 1.5rem; } .service-hero__column { width: 300%; height: auto; left: -65%; top: 12rem; } .service-hero__lines { width: 180%; height: auto; left: 0; top: 10rem; } .service-cards { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 4rem; } .service-card { min-height: 25rem; padding: 1.5rem; } .service-card h2 { margin-bottom: 1.5rem; } .service-card p { margin-bottom: 2rem; } }
+@media (max-width: 48rem) { .service-hero { min-height: 51rem; } .service-hero__inner { padding-top: 4rem; gap: 1.5rem; } .service-hero__inner h1 { font-size: clamp(1.5rem, 8vw, 3rem); } .service-hero__art { width: 260%; top: 26rem; right: -15%; } .service-cards { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 4rem; } .service-card { min-height: 25rem; padding: 1.5rem; } .service-card h2 { margin-bottom: 1.5rem; } .service-card p { margin-bottom: 2rem; } }
 @media (max-width: 48rem) { .service-card__image { top: 6rem; } }
 
 // Mobile story follows the two Figma frames; the non-animated layout remains the fallback.

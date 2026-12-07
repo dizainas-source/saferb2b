@@ -1698,27 +1698,29 @@ input::placeholder, textarea::placeholder {
 
 .service-hero__art {
   position: absolute;
-  inset: 0;
-  overflow: clip;
+  width: max(100%, 119.875rem);
+  aspect-ratio: 1918/800;
+  top: 0;
+  right: 0;
   pointer-events: none;
 }
 
 .service-hero__column {
   position: absolute;
-  width: 198.59375%;
-  height: 99.3125rem;
-  left: -42.0833%;
-  top: 0;
-  object-fit: cover;
+  width: 107.82%;
+  height: auto;
+  max-width: none;
+  left: -7.82%;
+  top: -32.125%;
 }
 
 .service-hero__lines {
   position: absolute;
-  width: 115.0417%;
-  height: 57.509rem;
-  left: 13.5%;
-  top: -1.5rem;
-  object-fit: cover;
+  width: 115.16%;
+  height: auto;
+  max-width: none;
+  left: 12.59%;
+  top: 7.89%;
   transform: rotate(-6.94deg);
 }
 
@@ -1849,23 +1851,19 @@ input::placeholder, textarea::placeholder {
 }
 @media (max-width: 48rem) {
   .service-hero {
-    min-height: 39rem;
+    min-height: 51rem;
   }
   .service-hero__inner {
     padding-top: 4rem;
     gap: 1.5rem;
   }
-  .service-hero__column {
-    width: 300%;
-    height: auto;
-    left: -65%;
-    top: 12rem;
+  .service-hero__inner h1 {
+    font-size: clamp(1.5rem, 8vw, 3rem);
   }
-  .service-hero__lines {
-    width: 180%;
-    height: auto;
-    left: 0;
-    top: 10rem;
+  .service-hero__art {
+    width: 260%;
+    top: 26rem;
+    right: -15%;
   }
   .service-cards {
     grid-template-columns: 1fr;
