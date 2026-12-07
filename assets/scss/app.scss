@@ -89,7 +89,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .contact__details { gap: 5rem; margin-top: 4rem; }
 .contact__details small {; }
 .contact__details a {; color: var(--color-semantic-primary-50); white-space: nowrap; }
-.form__row { gap: 2rem; }
+.form__row { gap: 2rem; align-items: start; }
 .form label { gap: .5rem; color: var(--color-alias-text-field-label); }
 .form input, .form textarea { padding: 0 0 1rem; min-height: 2.5rem; border-color: var(--color-alias-border-default-field); }
 .form textarea { min-height: 6.0625rem; }
@@ -104,8 +104,8 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .form__field textarea:focus { box-shadow: inset 0 -1px var(--color-alias-border-focus-field); }
 .form__field :is(input, textarea):user-invalid { border-color: var(--color-alias-border-error-field); }
 .form__field textarea:user-invalid:focus { box-shadow: inset 0 -1px var(--color-alias-border-error-field); }
-.form__error { display: none; color: var(--color-alias-text-field-error); font-family: var(--font-font-family-saira); font-size: .875rem; line-height: 1.25rem; }
-.form__field :user-invalid + .form__error { display: block; }
+.form__error { visibility: hidden; color: var(--color-alias-text-field-error); font-family: var(--font-font-family-saira); font-size: .875rem; line-height: 1.25rem; }
+.form__field :user-invalid + .form__error { visibility: visible; }
 .form__field:has(:disabled) > label { opacity: .58; }
 .form__field :disabled { opacity: 1; color: color-mix(in srgb, var(--color-alias-text-primary) 54%, transparent); border-color: color-mix(in srgb, var(--color-alias-border-default-field) 42%, transparent); cursor: not-allowed; }
 .form__field :disabled::placeholder { opacity: .54; }
@@ -218,6 +218,28 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 @media (max-width: 60rem) { .service-cards { gap: 1.5rem; } .service-card { padding: 2rem; } }
 @media (max-width: 48rem) { .service-hero { min-height: 51rem; } .service-hero__inner { padding-top: 4rem; gap: 1.5rem; } .service-hero__inner h1 { font-size: clamp(1.5rem, 8vw, 3rem); } .service-hero__art { inset: 26rem -15% auto auto; width: 260%; aspect-ratio: 12 / 5; } .service-cards { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 4rem; } .service-card { min-height: 25rem; padding: 1.5rem; } .service-card h2 { margin-bottom: 1.5rem; } .service-card p { margin-bottom: 2rem; } }
 @media (max-width: 48rem) { .service-card__image { top: 6rem; } }
+
+.about-hero { position: relative; min-height: 67.5rem; overflow: clip; background: #05114b; }
+.about-hero__art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.about-hero__image { position: absolute; width: 89.1146%; height: auto; max-width: none; left: 26.56%; top: -28.89%; }
+.about-hero__cover { position: absolute; left: 1.56%; width: 98.33%; height: auto; }
+.about-hero__cover--top { top: 0; }
+.about-hero__cover--bottom { bottom: 0; transform: scaleY(-1); }
+.about-hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; padding-top: 8.75rem; }
+.about-hero__inner h1, .about-hero__inner p { width: min(43.75rem, 100%); margin: 0; }
+.about-hero__inner h1 { @include type.type-display-lm-600; background: linear-gradient(146deg,var(--color-semantic-primary-50),var(--color-semantic-primary-200) 44%,var(--color-semantic-primary-300) 78%); color: transparent; background-clip: text; }
+.about-hero__subtitle, .about-approach__lead, .about-approach__card h3 { @include type.type-title-xl-600; font-family: var(--font-font-family-michroma); font-weight: 400; color: var(--color-alias-text-secondary-3); }
+.about-hero__description, .about-approach__copy > p:not(.about-approach__lead), .about-approach__card p { @include type.type-title-l-400; color: var(--color-alias-text-primary); }
+.about-approach { display: grid; grid-template-columns: minmax(0, 860fr) minmax(0, 1060fr); min-height: 62.5rem; align-items: center; background: var(--color-alias-surface-dark); }
+.about-approach__visual { position: relative; height: 100%; min-height: 62.5rem; overflow: hidden; background: #05114b; }
+.about-approach__visual img { position: absolute; width: 91.63%; height: auto; left: 6.51%; top: 6.8%; }
+.about-approach__content { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 2.5rem; padding: 4rem max(3rem, calc((100vw - 100rem) / 2)) 4rem 5rem; }
+.about-approach__content h2 { @include type.type-heading-xl-400; margin: 0; color: var(--color-semantic-primary-200); }
+.about-approach__copy { display: flex; flex-direction: column; gap: 1.5rem; }
+.about-approach__copy p, .about-approach__card p, .about-approach__card h3 { margin: 0; }
+.about-approach__card { display: flex; flex-direction: column; gap: 1rem; padding: 3rem; border-radius: .75rem; background: linear-gradient(40deg,var(--color-semantic-primary-600),var(--color-semantic-secondary-800) 60%,var(--color-semantic-secondary-900)); }
+@media (max-width: 60rem) { .about-hero { min-height: 52rem; } .about-hero__image { width: 120%; left: 10%; top: 0; } .about-approach__content { padding-inline: 2rem; } }
+@media (max-width: 48rem) { .about-hero { min-height: 50rem; } .about-hero__inner { padding-top: 4rem; gap: 1.5rem; } .about-hero__inner h1 { font-size: clamp(2rem, 9vw, 3.5rem); line-height: 1.2; } .about-hero__image { width: 210%; left: -40%; top: 17rem; } .about-approach { grid-template-columns: 1fr; } .about-approach__visual { min-height: 0; aspect-ratio: 860 / 1000; } .about-approach__content { gap: 2rem; padding: 4rem 1.5rem; } .about-approach__content h2 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.2; } .about-approach__card { padding: 1.5rem; } }
 
 // Mobile story follows the two Figma frames; the non-animated layout remains the fallback.
 @media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
