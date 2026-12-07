@@ -1,0 +1,1330 @@
+// Generated from SaferB2B Figma Font collection: modes 1920, 1336/834 and 360.
+// Breakpoints are implementation choices between provided design anchors.
+:root {
+  --font-display-xl-lineheight-140: 6.25rem;
+  --font-display-xl-fontsize-96: 5.875rem;
+  --font-weight-light: 300;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-font-family-saira: "Saira", sans-serif;
+  --font-heading-xl-fontsize-64: 3.5rem;
+  --font-heading-xl-lineheight-56: 4rem;
+  --font-overline-l-fontsize-16: 1rem;
+  --font-overline-l-lineheight-24: 1.5rem;
+  --font-overline-m-fontsize-14: 0.875rem;
+  --font-overline-m-lineheight-20: 1.25rem;
+  --font-overline-s-fontsize-12: 0.75rem;
+  --font-overline-s-lineheight-16: 1rem;
+  --font-display-l-fontsize-90: 6.25rem;
+  --font-display-l-lineheight-102: 6.25rem;
+  --font-display-m-fontsize-80: 4.25rem;
+  --font-display-m-lineheight-80: 5rem;
+  --font-heading-l-fontsize-40: 2.5rem;
+  --font-heading-l-lineheight-48: 3rem;
+  --font-heading-m-fontsize-36: 2.25rem;
+  --font-heading-m-lineheight-44: 2.75rem;
+  --font-heading-s-fontsize-32: 2rem;
+  --font-heading-s-lineheight-40: 2.5rem;
+  --font-title-l-fontsize-24: 1.5rem;
+  --font-title-l-lineheight-32: 2.125rem;
+  --font-title-m-fontsize-20: 1.25rem;
+  --font-title-m-lineheight-28: 1.75rem;
+  --font-title-s-fontsize-18: 1.125rem;
+  --font-title-s-lineheight-26: 1.625rem;
+  --font-title-xs-fontsize-16: 1rem;
+  --font-title-xs-lineheight-24: 1.625rem;
+  --font-subheading-l-fontsize-24: 1.75rem;
+  --font-subheading-l-lineheight-36: 2.25rem;
+  --font-subheading-m-fontsize-20: 1.375rem;
+  --font-subheading-m-lineheight-28: 1.75rem;
+  --font-subheading-s-fontsize-18: 1.125rem;
+  --font-subheading-s-lineheight-26: 1.75rem;
+  --font-subheading-xs-fontsize-16: 1rem;
+  --font-subheading-xs-lineheight-24: 1.5rem;
+  --font-body-l-fontsize-18: 1.125rem;
+  --font-body-l-lineheight-28: 1.75rem;
+  --font-body-m-fontsize-16: 1rem;
+  --font-body-m-lineheight-24: 1.5rem;
+  --font-body-s-fontsize-14: 0.875rem;
+  --font-body-s-lineheight-24: 1.125rem;
+  --font-body-xs-fontsize-13: 0.8125rem;
+  --font-body-xs-lineheight-20: 1.25rem;
+  --font-body-sm-fontsize-15: 0.9375rem;
+  --font-body-sm-lineheight-24: 1.25rem;
+  --font-navigation-l-fontsize-18: 1.125rem;
+  --font-navigation-l-lineheight-28: 1.75rem;
+  --font-navigation-m-fontsize-16: 1rem;
+  --font-navigation-m-lineheight-24: 1.5rem;
+  --font-navigation-s-fontsize-14: 0.75rem;
+  --font-navigation-s-lineheight-24: 1rem;
+  --font-inputs-l-fontsize-18: 1.25rem;
+  --font-inputs-l-lineheight-24: 1.5rem;
+  --font-inputs-m-fontsize-16: 1rem;
+  --font-inputs-m-lineheight-24: 1.5rem;
+  --font-inputs-s-fontsize-14: 0.875rem;
+  --font-inputs-s-lineheight-20: 1.25rem;
+  --font-button-l-fontsize-18: 1.125rem;
+  --font-button-l-lineheight-24: 1.5rem;
+  --font-button-m-fontsize-16: 1rem;
+  --font-button-m-lineheight-24: 1.5rem;
+  --font-button-s-fontsize-14: 0.875rem;
+  --font-button-s-lineheight-20: 1.25rem;
+  --font-label-l-fontsize-16: 1rem;
+  --font-label-l-lineheight-24: 1.5rem;
+  --font-label-m-fontsize-14: 0.875rem;
+  --font-label-m-lineheight-20: 1.25rem;
+  --font-label-s-fontsize-12: 0.8125rem;
+  --font-label-s-lineheight-16: 1rem;
+  --font-caption-l-fontsize-15: 0.9375rem;
+  --font-caption-l-lineheight-20: 1.25rem;
+  --font-caption-m-fontsize-12: 0.75rem;
+  --font-caption-m-lineheight-20: 1.25rem;
+  --font-caption-s-fontsize-11: 0.6875rem;
+  --font-caption-s-lineheight-16: 1rem;
+  --font-badge-l-fontsize-14: 1rem;
+  --font-badge-l-lineheight-20: 1.25rem;
+  --font-badge-m-fontsize-12: 0.75rem;
+  --font-badge-m-lineheight-20: 1rem;
+  --font-badge-s-fontsize-11: 0.6875rem;
+  --font-badge-s-lineheight-16: 1rem;
+  --font-helper-l-fontsize-14: 0.875rem;
+  --font-helper-l-lineheight-20: 1.25rem;
+  --font-helper-m-fontsize-13: 0.8125rem;
+  --font-helper-m-lineheight-20: 1.125rem;
+  --font-helper-s-fontsize-12: 0.75rem;
+  --font-helper-s-lineheight-16: 1rem;
+  --font-quote-l-fontsize-24: 1.5rem;
+  --font-quote-l-lineheight-32: 2rem;
+  --font-quote-m-fontsize-20: 1.25rem;
+  --font-quote-m-lineheight-28: 1.75rem;
+  --font-quote-s-fontsize-18: 1.125rem;
+  --font-quote-s-lineheight-26: 1.625rem;
+  --font-link-l-fontsize-18: 1.125rem;
+  --font-link-l-lineheight-24: 1.5rem;
+  --font-link-m-fontsize-16: 1rem;
+  --font-link-m-lineheight-24: 1.5rem;
+  --font-link-s-fontsize-14: 0.875rem;
+  --font-link-s-lineheight-20: 1.25rem;
+  --font-link-xs-fontsize-13: 0.8125rem;
+  --font-link-xs-lineheight-18: 1.125rem;
+  --font-navigation-sm-fontsize-15: 0.9375rem;
+  --font-navigation-sm-lineheight-24: 1.5rem;
+  --font-button-xs-fontsize-13: 0.875rem;
+  --font-button-xs-lineheight-18: 1.125rem;
+  --font-subheading-xl-fontsize-32: 2rem;
+  --font-subheading-xl-lineheight-48: 3rem;
+  --font-body-xl-fontsize-20: 1.25rem;
+  --font-body-xl-lineheight-32: 1.625rem;
+  --font-title-xxl-fontsize-40: 2.5rem;
+  --font-title-xxl-lineheight-48: 3rem;
+  --font-display-s-fontsize-52: 3.25rem;
+  --font-display-s-lineheight-58: 3.75rem;
+  --font-navigation-xl-fontsize-22: 1.375rem;
+  --font-navigation-xl-lineheight-28: 1.75rem;
+  --font-display-lm-fontsize-72: 5rem;
+  --font-display-lm-lineheight-80: 5.625rem;
+  --font-body-l-italic-fontsize-18: 1.125rem;
+  --font-body-l-italic-lineheight-28: 1.75rem;
+  --font-title-xl-fontsize-28: 1.625rem;
+  --font-title-xl-lineheight-36: 2.25rem;
+  --font-numbers-m-fontsize-16: 1rem;
+  --font-numbers-m-lineheight-20: 1.125rem;
+  --font-inputs-sm-fontsize-15: 0.9375rem;
+  --font-inputs-sm-lineheight-20: 1.25rem;
+  --font-helper-xs-fontsize-11: 0.75rem;
+  --font-helper-xs-lineheight-14: 0.875rem;
+  --font-numbers-l-fontsize-16: 1.25rem;
+  --font-numbers-l-lineheight-20: 1.125rem;
+  --font-font-family-michroma: "Michroma", sans-serif;
+}
+@media (max-width: 90rem) {
+  :root {
+    --font-display-xl-lineheight-140: 5.625rem;
+    --font-display-xl-fontsize-96: 5rem;
+    --font-heading-xl-fontsize-64: 3rem;
+    --font-heading-xl-lineheight-56: 3.375rem;
+    --font-display-l-fontsize-90: 5.625rem;
+    --font-display-m-fontsize-80: 3.5rem;
+    --font-display-m-lineheight-80: 4rem;
+    --font-heading-m-fontsize-36: 2rem;
+    --font-heading-m-lineheight-44: 2.5rem;
+    --font-heading-s-fontsize-32: 1.625rem;
+    --font-heading-s-lineheight-40: 2rem;
+    --font-title-l-lineheight-32: 1.75rem;
+    --font-title-m-fontsize-20: 1.125rem;
+    --font-title-s-fontsize-18: 1rem;
+    --font-title-s-lineheight-26: 1.5rem;
+    --font-subheading-l-fontsize-24: 1.375rem;
+    --font-subheading-l-lineheight-36: 1.75rem;
+    --font-subheading-m-fontsize-20: 1.25rem;
+    --font-subheading-xs-fontsize-16: 0.875rem;
+    --font-subheading-xs-lineheight-24: 1.25rem;
+    --font-body-l-fontsize-18: 1rem;
+    --font-body-l-lineheight-28: 1.5rem;
+    --font-body-sm-fontsize-15: 0.875rem;
+    --font-navigation-l-fontsize-18: 1rem;
+    --font-navigation-s-lineheight-24: 0.875rem;
+    --font-inputs-l-fontsize-18: 1.125rem;
+    --font-button-m-fontsize-16: 0.9375rem;
+    --font-button-m-lineheight-24: 1.25rem;
+    --font-caption-l-fontsize-15: 0.875rem;
+    --font-badge-l-fontsize-14: 0.8125rem;
+    --font-helper-l-fontsize-14: 0.8125rem;
+    --font-helper-l-lineheight-20: 1.125rem;
+    --font-navigation-sm-fontsize-15: 0.875rem;
+    --font-navigation-sm-lineheight-24: 1.25rem;
+    --font-button-xs-fontsize-13: 0.8125rem;
+    --font-body-xl-fontsize-20: 1rem;
+    --font-body-xl-lineheight-32: 1.5rem;
+    --font-title-xxl-fontsize-40: 2rem;
+    --font-title-xxl-lineheight-48: 2.5rem;
+    --font-display-s-fontsize-52: 2.875rem;
+    --font-display-s-lineheight-58: 3.5rem;
+    --font-navigation-xl-fontsize-22: 1.25rem;
+    --font-title-xl-fontsize-28: 1.5rem;
+    --font-title-xl-lineheight-36: 2rem;
+    --font-numbers-m-fontsize-16: 0.9375rem;
+    --font-helper-xs-fontsize-11: 0.6875rem;
+    --font-numbers-l-fontsize-16: 1.125rem;
+  }
+}
+@media (max-width: 48rem) {
+  :root {
+    --font-display-xl-lineheight-140: 3.375rem;
+    --font-display-xl-fontsize-96: 2.875rem;
+    --font-heading-xl-fontsize-64: 1.625rem;
+    --font-heading-xl-lineheight-56: 2rem;
+    --font-display-l-fontsize-90: 5.625rem;
+    --font-display-m-fontsize-80: 2.375rem;
+    --font-display-m-lineheight-80: 3rem;
+    --font-heading-l-fontsize-40: 1.75rem;
+    --font-heading-m-fontsize-36: 1.75rem;
+    --font-heading-m-lineheight-44: 2.25rem;
+    --font-heading-s-fontsize-32: 1.25rem;
+    --font-heading-s-lineheight-40: 2rem;
+    --font-title-l-fontsize-24: 1.125rem;
+    --font-title-l-lineheight-32: 1.625rem;
+    --font-title-m-fontsize-20: 0.875rem;
+    --font-title-m-lineheight-28: 1.25rem;
+    --font-title-s-fontsize-18: 0.875rem;
+    --font-title-s-lineheight-26: 1.25rem;
+    --font-subheading-l-fontsize-24: 1.25rem;
+    --font-subheading-l-lineheight-36: 1.75rem;
+    --font-subheading-m-fontsize-20: 1.125rem;
+    --font-subheading-xs-fontsize-16: 0.8125rem;
+    --font-subheading-xs-lineheight-24: 1.25rem;
+    --font-body-l-fontsize-18: 0.875rem;
+    --font-body-l-lineheight-28: 1.25rem;
+    --font-body-m-fontsize-16: 0.875rem;
+    --font-body-m-lineheight-24: 1.25rem;
+    --font-body-s-fontsize-14: 0.75rem;
+    --font-body-s-lineheight-24: 1rem;
+    --font-body-xs-fontsize-13: 0.6875rem;
+    --font-body-xs-lineheight-20: 1rem;
+    --font-body-sm-fontsize-15: 0.8125rem;
+    --font-body-sm-lineheight-24: 1rem;
+    --font-navigation-l-fontsize-18: 1rem;
+    --font-navigation-s-lineheight-24: 0.875rem;
+    --font-inputs-l-fontsize-18: 1rem;
+    --font-inputs-m-fontsize-16: 0.9375rem;
+    --font-button-m-fontsize-16: 0.8125rem;
+    --font-button-m-lineheight-24: 1.125rem;
+    --font-label-l-fontsize-16: 0.875rem;
+    --font-label-l-lineheight-24: 1.25rem;
+    --font-label-s-fontsize-12: 0.6875rem;
+    --font-caption-l-fontsize-15: 0.875rem;
+    --font-badge-l-fontsize-14: 0.8125rem;
+    --font-helper-l-fontsize-14: 0.75rem;
+    --font-helper-l-lineheight-20: 1rem;
+    --font-helper-m-fontsize-13: 0.75rem;
+    --font-quote-s-fontsize-18: 1rem;
+    --font-quote-s-lineheight-26: 1.375rem;
+    --font-link-l-fontsize-18: 1rem;
+    --font-link-l-lineheight-24: 1.25rem;
+    --font-link-s-fontsize-14: 0.75rem;
+    --font-link-s-lineheight-20: 1rem;
+    --font-link-xs-fontsize-13: 0.6875rem;
+    --font-link-xs-lineheight-18: 1rem;
+    --font-navigation-sm-fontsize-15: 0.875rem;
+    --font-navigation-sm-lineheight-24: 1.25rem;
+    --font-button-xs-fontsize-13: 0.75rem;
+    --font-button-xs-lineheight-18: 1rem;
+    --font-body-xl-fontsize-20: 1rem;
+    --font-body-xl-lineheight-32: 1.375rem;
+    --font-title-xxl-fontsize-40: 1.5rem;
+    --font-title-xxl-lineheight-48: 2rem;
+    --font-display-s-fontsize-52: 2.5rem;
+    --font-display-s-lineheight-58: 3rem;
+    --font-navigation-xl-fontsize-22: 1.125rem;
+    --font-navigation-xl-lineheight-28: 1.625rem;
+    --font-display-lm-fontsize-72: 2.875rem;
+    --font-display-lm-lineheight-80: 3.375rem;
+    --font-body-l-italic-fontsize-18: 1rem;
+    --font-body-l-italic-lineheight-28: 1.5rem;
+    --font-title-xl-fontsize-28: 1.5rem;
+    --font-title-xl-lineheight-36: 2rem;
+    --font-numbers-m-fontsize-16: 0.875rem;
+    --font-inputs-sm-fontsize-15: 0.875rem;
+    --font-helper-xs-fontsize-11: 0.5625rem;
+    --font-helper-xs-lineheight-14: 0.6875rem;
+    --font-numbers-l-fontsize-16: 1rem;
+  }
+}
+@mixin type-overline-l-l-regular {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-overline-l-fontsize-16);
+  line-height: var(--font-overline-l-lineheight-24);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-overline-m-m-regular {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-overline-m-fontsize-14);
+  line-height: var(--font-overline-m-lineheight-20);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-overline-s-s-regular {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-overline-s-fontsize-12);
+  line-height: var(--font-overline-s-lineheight-16);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-xl-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-display-xl-fontsize-96);
+  line-height: var(--font-display-xl-lineheight-140);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-xl-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-display-xl-fontsize-96);
+  line-height: var(--font-display-xl-lineheight-140);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-xl-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-display-xl-fontsize-96);
+  line-height: var(--font-display-xl-lineheight-140);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-xl-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-display-xl-fontsize-96);
+  line-height: var(--font-display-xl-lineheight-140);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-lm-600 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-display-lm-fontsize-72);
+  line-height: var(--font-display-lm-lineheight-80);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-display-l-fontsize-90);
+  line-height: var(--font-display-l-lineheight-102);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-display-l-fontsize-90);
+  line-height: var(--font-display-l-lineheight-102);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-m-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-display-m-fontsize-80);
+  line-height: var(--font-display-m-lineheight-80);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-s-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-display-s-fontsize-52);
+  line-height: var(--font-display-s-lineheight-58);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-display-s-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-display-s-fontsize-52);
+  line-height: var(--font-display-s-lineheight-58);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-xl-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-xl-fontsize-64);
+  line-height: var(--font-heading-xl-lineheight-56);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-xl-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-xl-fontsize-64);
+  line-height: var(--font-heading-xl-lineheight-56);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-xl-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-xl-fontsize-64);
+  line-height: var(--font-heading-xl-lineheight-56);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-xl-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-xl-fontsize-64);
+  line-height: var(--font-heading-xl-lineheight-56);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-xl-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-xl-fontsize-64);
+  line-height: var(--font-heading-xl-lineheight-56);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-l-fontsize-40);
+  line-height: var(--font-heading-l-lineheight-48);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-l-fontsize-40);
+  line-height: var(--font-heading-l-lineheight-48);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-l-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-l-fontsize-40);
+  line-height: var(--font-heading-l-lineheight-48);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-l-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-heading-l-fontsize-40);
+  line-height: var(--font-heading-l-lineheight-48);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-l-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-l-fontsize-40);
+  line-height: var(--font-heading-l-lineheight-48);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-m-fontsize-36);
+  line-height: var(--font-heading-m-lineheight-44);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-m-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-m-fontsize-36);
+  line-height: var(--font-heading-m-lineheight-44);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-m-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-m-fontsize-36);
+  line-height: var(--font-heading-m-lineheight-44);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-m-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-heading-m-fontsize-36);
+  line-height: var(--font-heading-m-lineheight-44);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-m-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-m-fontsize-36);
+  line-height: var(--font-heading-m-lineheight-44);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-s-fontsize-32);
+  line-height: var(--font-heading-s-lineheight-40);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-s-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-s-fontsize-32);
+  line-height: var(--font-heading-s-lineheight-40);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-s-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-s-fontsize-32);
+  line-height: var(--font-heading-s-lineheight-40);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-s-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-heading-s-fontsize-32);
+  line-height: var(--font-heading-s-lineheight-40);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-heading-s-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-heading-s-fontsize-32);
+  line-height: var(--font-heading-s-lineheight-40);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-xxl-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-xxl-fontsize-40);
+  line-height: var(--font-title-xxl-lineheight-48);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-xxl-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-xxl-fontsize-40);
+  line-height: var(--font-title-xxl-lineheight-48);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-xl-600 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-title-xl-fontsize-28);
+  line-height: var(--font-title-xl-lineheight-36);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-l-fontsize-24);
+  line-height: var(--font-title-l-lineheight-32);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-l-fontsize-24);
+  line-height: var(--font-title-l-lineheight-32);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-l-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-l-fontsize-24);
+  line-height: var(--font-title-l-lineheight-32);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-l-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-l-fontsize-24);
+  line-height: var(--font-title-l-lineheight-32);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-l-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-l-fontsize-24);
+  line-height: var(--font-title-l-lineheight-32);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-m-fontsize-20);
+  line-height: var(--font-title-m-lineheight-28);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-m-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-m-fontsize-20);
+  line-height: var(--font-title-m-lineheight-28);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-m-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-m-fontsize-20);
+  line-height: var(--font-title-m-lineheight-28);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-m-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-m-fontsize-20);
+  line-height: var(--font-title-m-lineheight-28);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-m-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-m-fontsize-20);
+  line-height: var(--font-title-m-lineheight-28);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-s-fontsize-18);
+  line-height: var(--font-title-s-lineheight-26);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-s-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-s-fontsize-18);
+  line-height: var(--font-title-s-lineheight-26);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-s-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-s-fontsize-18);
+  line-height: var(--font-title-s-lineheight-26);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-s-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-s-fontsize-18);
+  line-height: var(--font-title-s-lineheight-26);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-s-300 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-s-fontsize-18);
+  line-height: var(--font-title-s-lineheight-26);
+  font-weight: var(--font-weight-light);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-title-xs-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-xs-fontsize-16);
+  line-height: var(--font-title-xs-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-l-fontsize-24);
+  line-height: var(--font-subheading-l-lineheight-36);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-l-fontsize-24);
+  line-height: var(--font-subheading-l-lineheight-36);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-l-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-l-fontsize-24);
+  line-height: var(--font-subheading-l-lineheight-36);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-l-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-subheading-l-fontsize-24);
+  line-height: var(--font-subheading-l-lineheight-36);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-m-fontsize-20);
+  line-height: var(--font-subheading-m-lineheight-28);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-m-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-m-fontsize-20);
+  line-height: var(--font-subheading-m-lineheight-28);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-m-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-m-fontsize-20);
+  line-height: var(--font-subheading-m-lineheight-28);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-s-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: 1.125rem;
+  line-height: var(--font-subheading-s-lineheight-26);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-xs-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-xs-fontsize-16);
+  line-height: var(--font-subheading-xs-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-subheading-xs-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-subheading-xs-fontsize-16);
+  line-height: var(--font-subheading-xs-lineheight-24);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-xl-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-xl-fontsize-20);
+  line-height: var(--font-body-xl-lineheight-32);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-xl-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-xl-fontsize-20);
+  line-height: var(--font-body-xl-lineheight-32);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-xl-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-xl-fontsize-20);
+  line-height: var(--font-body-xl-lineheight-32);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-l-italic-400 {
+  font-family: "Montserrat", sans-serif;
+  font-size: var(--font-body-l-italic-fontsize-18);
+  line-height: var(--font-body-l-italic-lineheight-28);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0;
+}
+@mixin type-body-l-italic-700 {
+  font-family: "Montserrat", sans-serif;
+  font-size: var(--font-body-l-italic-fontsize-18);
+  line-height: 2rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0;
+}
+@mixin type-body-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-l-fontsize-18);
+  line-height: var(--font-body-l-lineheight-28);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-l-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-l-fontsize-18);
+  line-height: var(--font-body-l-lineheight-28);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-l-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-l-fontsize-18);
+  line-height: var(--font-body-l-lineheight-28);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-m-fontsize-16);
+  line-height: var(--font-body-m-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-m-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-m-fontsize-16);
+  line-height: var(--font-body-m-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-m-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-m-fontsize-16);
+  line-height: var(--font-body-m-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-sm-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-sm-fontsize-15);
+  line-height: var(--font-body-sm-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-sm-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-sm-fontsize-15);
+  line-height: var(--font-body-sm-lineheight-24);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-sm-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-sm-fontsize-15);
+  line-height: var(--font-body-sm-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-sm-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-sm-fontsize-15);
+  line-height: var(--font-body-sm-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-s-fontsize-14);
+  line-height: var(--font-body-s-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-s-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-s-fontsize-14);
+  line-height: var(--font-body-s-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-s-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-s-fontsize-14);
+  line-height: var(--font-body-s-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-body-xs-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-xs-fontsize-13);
+  line-height: var(--font-body-xs-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-xl-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-xl-fontsize-22);
+  line-height: var(--font-navigation-xl-lineheight-28);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-xl-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-xl-fontsize-22);
+  line-height: var(--font-navigation-xl-lineheight-28);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-l-fontsize-18);
+  line-height: var(--font-navigation-l-lineheight-28);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-l-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-l-fontsize-18);
+  line-height: var(--font-navigation-l-lineheight-28);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-m-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-m-fontsize-16);
+  line-height: var(--font-navigation-m-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-sm-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-sm-fontsize-15);
+  line-height: var(--font-navigation-sm-lineheight-24);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-sm-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-sm-fontsize-15);
+  line-height: var(--font-navigation-sm-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-sm-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-navigation-sm-fontsize-15);
+  line-height: var(--font-navigation-sm-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-s-fontsize-14);
+  line-height: var(--font-navigation-s-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-s-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-s-fontsize-14);
+  line-height: var(--font-navigation-s-lineheight-24);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-s-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-s-fontsize-14);
+  line-height: var(--font-navigation-s-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-navigation-s-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-s-fontsize-14);
+  line-height: var(--font-navigation-s-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-inputs-l-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-l-fontsize-18);
+  line-height: var(--font-inputs-l-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-inputs-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-m-fontsize-16);
+  line-height: var(--font-inputs-m-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-inputs-m-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-m-fontsize-16);
+  line-height: var(--font-inputs-m-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-inputs-m-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-m-fontsize-16);
+  line-height: var(--font-inputs-m-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-inputs-sm-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-sm-fontsize-15);
+  line-height: var(--font-inputs-sm-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-inputs-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-s-fontsize-14);
+  line-height: var(--font-inputs-s-lineheight-20);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-l-fontsize-18);
+  line-height: var(--font-button-l-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-l-fontsize-18);
+  line-height: var(--font-button-l-lineheight-24);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-m-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-button-m-fontsize-16);
+  line-height: var(--font-button-m-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-m-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-m-fontsize-16);
+  line-height: var(--font-button-m-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-s-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-s-fontsize-14);
+  line-height: var(--font-button-s-lineheight-20);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-s-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-s-fontsize-14);
+  line-height: var(--font-button-s-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-s-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-s-fontsize-14);
+  line-height: var(--font-button-s-lineheight-20);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-button-xs-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-xs-fontsize-13);
+  line-height: var(--font-button-xs-lineheight-18);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-label-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-label-l-fontsize-16);
+  line-height: var(--font-label-l-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-label-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-label-l-fontsize-16);
+  line-height: var(--font-label-l-lineheight-24);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-label-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-label-m-fontsize-14);
+  line-height: var(--font-label-m-lineheight-20);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-label-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-label-s-fontsize-12);
+  line-height: var(--font-label-s-lineheight-16);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-caption-l-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-caption-l-fontsize-15);
+  line-height: var(--font-caption-l-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-caption-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-caption-m-fontsize-12);
+  line-height: var(--font-caption-m-lineheight-20);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-caption-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-caption-s-fontsize-11);
+  line-height: var(--font-caption-s-lineheight-16);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-badge-l-500 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-badge-l-fontsize-14);
+  line-height: var(--font-badge-l-lineheight-20);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-badge-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-badge-m-fontsize-12);
+  line-height: var(--font-badge-m-lineheight-20);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-badge-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-badge-s-fontsize-11);
+  line-height: var(--font-badge-s-lineheight-16);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-helper-xs-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-helper-xs-fontsize-11);
+  line-height: var(--font-helper-xs-lineheight-14);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-helper-l-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-helper-l-fontsize-14);
+  line-height: var(--font-helper-l-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-helper-l-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-helper-l-fontsize-14);
+  line-height: var(--font-helper-l-lineheight-20);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-helper-m-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-helper-m-fontsize-13);
+  line-height: var(--font-helper-m-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-helper-s-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-helper-s-fontsize-12);
+  line-height: var(--font-helper-s-lineheight-16);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-quote-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-quote-l-fontsize-24);
+  line-height: var(--font-quote-l-lineheight-32);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-quote-m-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-quote-m-fontsize-20);
+  line-height: var(--font-quote-m-lineheight-28);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-quote-s-400 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-quote-s-fontsize-18);
+  line-height: var(--font-quote-s-lineheight-26);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-numbers-m-600 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-numbers-m-fontsize-16);
+  line-height: var(--font-numbers-m-lineheight-20);
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-numbers-l-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-numbers-l-fontsize-16);
+  line-height: var(--font-numbers-l-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-link-l-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-link-l-fontsize-18);
+  line-height: var(--font-link-l-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-link-m-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-link-m-fontsize-16);
+  line-height: var(--font-link-m-lineheight-24);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-link-s-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-link-s-fontsize-14);
+  line-height: var(--font-link-s-lineheight-20);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-link-s-400 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-link-s-fontsize-14);
+  line-height: var(--font-link-s-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+@mixin type-link-xs-700 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-link-xs-fontsize-13);
+  line-height: var(--font-link-xs-lineheight-18);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  letter-spacing: 0;
+}

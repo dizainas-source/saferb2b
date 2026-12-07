@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="480" height="660" viewBox="0 0 480 660" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 8">
+<g clip-path="url(#paint0_diamond_0_4_clip_path)" data-figma-skip-parse="true"><g transform="matrix(-0.432 -0.2245 0.163273 -0.314182 450 360)"><rect x="0" y="0" width="1163.92" height="1341.69" fill="url(#paint0_diamond_0_4)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1163.92" height="1341.69" transform="scale(1 -1)" fill="url(#paint0_diamond_0_4)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1163.92" height="1341.69" transform="scale(-1 1)" fill="url(#paint0_diamond_0_4)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1163.92" height="1341.69" transform="scale(-1)" fill="url(#paint0_diamond_0_4)" opacity="1" shape-rendering="crispEdges"/></g></g><rect width="480" height="660" data-figma-gradient-fill="{&#34;type&#34;:&#34;GRADIENT_DIAMOND&#34;,&#34;stops&#34;:[{&#34;color&#34;:{&#34;r&#34;:0.0,&#34;g&#34;:0.0,&#34;b&#34;:0.0,&#34;a&#34;:1.0},&#34;position&#34;:0.0},{&#34;color&#34;:{&#34;r&#34;:0.0,&#34;g&#34;:0.0,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:1.0}],&#34;transform&#34;:{&#34;m00&#34;:-864.00012207031250,&#34;m01&#34;:326.54556274414062,&#34;m02&#34;:718.72723388671875,&#34;m10&#34;:-449.00003051757812,&#34;m11&#34;:-628.36370849609375,&#34;m12&#34;:898.6818847656250},&#34;opacity&#34;:1.0,&#34;blendMode&#34;:&#34;NORMAL&#34;,&#34;stopsVar&#34;:[{&#34;color&#34;:{&#34;r&#34;:0.0,&#34;g&#34;:0.0,&#34;b&#34;:0.0,&#34;a&#34;:1.0},&#34;position&#34;:0.0},{&#34;color&#34;:{&#34;r&#34;:0.0,&#34;g&#34;:0.0,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:1.0}],&#34;visible&#34;:true}"/>
+</g>
+<defs>
+<clipPath id="paint0_diamond_0_4_clip_path"><rect width="480" height="660"/></clipPath><linearGradient id="paint0_diamond_0_4" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

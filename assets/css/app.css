@@ -1,3 +1,517 @@
+:root {
+  --font-display-xl-lineheight-140: 6.25rem;
+  --font-display-xl-fontsize-96: 5.875rem;
+  --font-weight-light: 300;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-font-family-saira: "Saira", sans-serif;
+  --font-heading-xl-fontsize-64: 3.5rem;
+  --font-heading-xl-lineheight-56: 4rem;
+  --font-overline-l-fontsize-16: 1rem;
+  --font-overline-l-lineheight-24: 1.5rem;
+  --font-overline-m-fontsize-14: 0.875rem;
+  --font-overline-m-lineheight-20: 1.25rem;
+  --font-overline-s-fontsize-12: 0.75rem;
+  --font-overline-s-lineheight-16: 1rem;
+  --font-display-l-fontsize-90: 6.25rem;
+  --font-display-l-lineheight-102: 6.25rem;
+  --font-display-m-fontsize-80: 4.25rem;
+  --font-display-m-lineheight-80: 5rem;
+  --font-heading-l-fontsize-40: 2.5rem;
+  --font-heading-l-lineheight-48: 3rem;
+  --font-heading-m-fontsize-36: 2.25rem;
+  --font-heading-m-lineheight-44: 2.75rem;
+  --font-heading-s-fontsize-32: 2rem;
+  --font-heading-s-lineheight-40: 2.5rem;
+  --font-title-l-fontsize-24: 1.5rem;
+  --font-title-l-lineheight-32: 2.125rem;
+  --font-title-m-fontsize-20: 1.25rem;
+  --font-title-m-lineheight-28: 1.75rem;
+  --font-title-s-fontsize-18: 1.125rem;
+  --font-title-s-lineheight-26: 1.625rem;
+  --font-title-xs-fontsize-16: 1rem;
+  --font-title-xs-lineheight-24: 1.625rem;
+  --font-subheading-l-fontsize-24: 1.75rem;
+  --font-subheading-l-lineheight-36: 2.25rem;
+  --font-subheading-m-fontsize-20: 1.375rem;
+  --font-subheading-m-lineheight-28: 1.75rem;
+  --font-subheading-s-fontsize-18: 1.125rem;
+  --font-subheading-s-lineheight-26: 1.75rem;
+  --font-subheading-xs-fontsize-16: 1rem;
+  --font-subheading-xs-lineheight-24: 1.5rem;
+  --font-body-l-fontsize-18: 1.125rem;
+  --font-body-l-lineheight-28: 1.75rem;
+  --font-body-m-fontsize-16: 1rem;
+  --font-body-m-lineheight-24: 1.5rem;
+  --font-body-s-fontsize-14: 0.875rem;
+  --font-body-s-lineheight-24: 1.125rem;
+  --font-body-xs-fontsize-13: 0.8125rem;
+  --font-body-xs-lineheight-20: 1.25rem;
+  --font-body-sm-fontsize-15: 0.9375rem;
+  --font-body-sm-lineheight-24: 1.25rem;
+  --font-navigation-l-fontsize-18: 1.125rem;
+  --font-navigation-l-lineheight-28: 1.75rem;
+  --font-navigation-m-fontsize-16: 1rem;
+  --font-navigation-m-lineheight-24: 1.5rem;
+  --font-navigation-s-fontsize-14: 0.75rem;
+  --font-navigation-s-lineheight-24: 1rem;
+  --font-inputs-l-fontsize-18: 1.25rem;
+  --font-inputs-l-lineheight-24: 1.5rem;
+  --font-inputs-m-fontsize-16: 1rem;
+  --font-inputs-m-lineheight-24: 1.5rem;
+  --font-inputs-s-fontsize-14: 0.875rem;
+  --font-inputs-s-lineheight-20: 1.25rem;
+  --font-button-l-fontsize-18: 1.125rem;
+  --font-button-l-lineheight-24: 1.5rem;
+  --font-button-m-fontsize-16: 1rem;
+  --font-button-m-lineheight-24: 1.5rem;
+  --font-button-s-fontsize-14: 0.875rem;
+  --font-button-s-lineheight-20: 1.25rem;
+  --font-label-l-fontsize-16: 1rem;
+  --font-label-l-lineheight-24: 1.5rem;
+  --font-label-m-fontsize-14: 0.875rem;
+  --font-label-m-lineheight-20: 1.25rem;
+  --font-label-s-fontsize-12: 0.8125rem;
+  --font-label-s-lineheight-16: 1rem;
+  --font-caption-l-fontsize-15: 0.9375rem;
+  --font-caption-l-lineheight-20: 1.25rem;
+  --font-caption-m-fontsize-12: 0.75rem;
+  --font-caption-m-lineheight-20: 1.25rem;
+  --font-caption-s-fontsize-11: 0.6875rem;
+  --font-caption-s-lineheight-16: 1rem;
+  --font-badge-l-fontsize-14: 1rem;
+  --font-badge-l-lineheight-20: 1.25rem;
+  --font-badge-m-fontsize-12: 0.75rem;
+  --font-badge-m-lineheight-20: 1rem;
+  --font-badge-s-fontsize-11: 0.6875rem;
+  --font-badge-s-lineheight-16: 1rem;
+  --font-helper-l-fontsize-14: 0.875rem;
+  --font-helper-l-lineheight-20: 1.25rem;
+  --font-helper-m-fontsize-13: 0.8125rem;
+  --font-helper-m-lineheight-20: 1.125rem;
+  --font-helper-s-fontsize-12: 0.75rem;
+  --font-helper-s-lineheight-16: 1rem;
+  --font-quote-l-fontsize-24: 1.5rem;
+  --font-quote-l-lineheight-32: 2rem;
+  --font-quote-m-fontsize-20: 1.25rem;
+  --font-quote-m-lineheight-28: 1.75rem;
+  --font-quote-s-fontsize-18: 1.125rem;
+  --font-quote-s-lineheight-26: 1.625rem;
+  --font-link-l-fontsize-18: 1.125rem;
+  --font-link-l-lineheight-24: 1.5rem;
+  --font-link-m-fontsize-16: 1rem;
+  --font-link-m-lineheight-24: 1.5rem;
+  --font-link-s-fontsize-14: 0.875rem;
+  --font-link-s-lineheight-20: 1.25rem;
+  --font-link-xs-fontsize-13: 0.8125rem;
+  --font-link-xs-lineheight-18: 1.125rem;
+  --font-navigation-sm-fontsize-15: 0.9375rem;
+  --font-navigation-sm-lineheight-24: 1.5rem;
+  --font-button-xs-fontsize-13: 0.875rem;
+  --font-button-xs-lineheight-18: 1.125rem;
+  --font-subheading-xl-fontsize-32: 2rem;
+  --font-subheading-xl-lineheight-48: 3rem;
+  --font-body-xl-fontsize-20: 1.25rem;
+  --font-body-xl-lineheight-32: 1.625rem;
+  --font-title-xxl-fontsize-40: 2.5rem;
+  --font-title-xxl-lineheight-48: 3rem;
+  --font-display-s-fontsize-52: 3.25rem;
+  --font-display-s-lineheight-58: 3.75rem;
+  --font-navigation-xl-fontsize-22: 1.375rem;
+  --font-navigation-xl-lineheight-28: 1.75rem;
+  --font-display-lm-fontsize-72: 5rem;
+  --font-display-lm-lineheight-80: 5.625rem;
+  --font-body-l-italic-fontsize-18: 1.125rem;
+  --font-body-l-italic-lineheight-28: 1.75rem;
+  --font-title-xl-fontsize-28: 1.625rem;
+  --font-title-xl-lineheight-36: 2.25rem;
+  --font-numbers-m-fontsize-16: 1rem;
+  --font-numbers-m-lineheight-20: 1.125rem;
+  --font-inputs-sm-fontsize-15: 0.9375rem;
+  --font-inputs-sm-lineheight-20: 1.25rem;
+  --font-helper-xs-fontsize-11: 0.75rem;
+  --font-helper-xs-lineheight-14: 0.875rem;
+  --font-numbers-l-fontsize-16: 1.25rem;
+  --font-numbers-l-lineheight-20: 1.125rem;
+  --font-font-family-michroma: "Michroma", sans-serif;
+}
+
+@media (max-width: 90rem) {
+  :root {
+    --font-display-xl-lineheight-140: 5.625rem;
+    --font-display-xl-fontsize-96: 5rem;
+    --font-heading-xl-fontsize-64: 3rem;
+    --font-heading-xl-lineheight-56: 3.375rem;
+    --font-display-l-fontsize-90: 5.625rem;
+    --font-display-m-fontsize-80: 3.5rem;
+    --font-display-m-lineheight-80: 4rem;
+    --font-heading-m-fontsize-36: 2rem;
+    --font-heading-m-lineheight-44: 2.5rem;
+    --font-heading-s-fontsize-32: 1.625rem;
+    --font-heading-s-lineheight-40: 2rem;
+    --font-title-l-lineheight-32: 1.75rem;
+    --font-title-m-fontsize-20: 1.125rem;
+    --font-title-s-fontsize-18: 1rem;
+    --font-title-s-lineheight-26: 1.5rem;
+    --font-subheading-l-fontsize-24: 1.375rem;
+    --font-subheading-l-lineheight-36: 1.75rem;
+    --font-subheading-m-fontsize-20: 1.25rem;
+    --font-subheading-xs-fontsize-16: 0.875rem;
+    --font-subheading-xs-lineheight-24: 1.25rem;
+    --font-body-l-fontsize-18: 1rem;
+    --font-body-l-lineheight-28: 1.5rem;
+    --font-body-sm-fontsize-15: 0.875rem;
+    --font-navigation-l-fontsize-18: 1rem;
+    --font-navigation-s-lineheight-24: 0.875rem;
+    --font-inputs-l-fontsize-18: 1.125rem;
+    --font-button-m-fontsize-16: 0.9375rem;
+    --font-button-m-lineheight-24: 1.25rem;
+    --font-caption-l-fontsize-15: 0.875rem;
+    --font-badge-l-fontsize-14: 0.8125rem;
+    --font-helper-l-fontsize-14: 0.8125rem;
+    --font-helper-l-lineheight-20: 1.125rem;
+    --font-navigation-sm-fontsize-15: 0.875rem;
+    --font-navigation-sm-lineheight-24: 1.25rem;
+    --font-button-xs-fontsize-13: 0.8125rem;
+    --font-body-xl-fontsize-20: 1rem;
+    --font-body-xl-lineheight-32: 1.5rem;
+    --font-title-xxl-fontsize-40: 2rem;
+    --font-title-xxl-lineheight-48: 2.5rem;
+    --font-display-s-fontsize-52: 2.875rem;
+    --font-display-s-lineheight-58: 3.5rem;
+    --font-navigation-xl-fontsize-22: 1.25rem;
+    --font-title-xl-fontsize-28: 1.5rem;
+    --font-title-xl-lineheight-36: 2rem;
+    --font-numbers-m-fontsize-16: 0.9375rem;
+    --font-helper-xs-fontsize-11: 0.6875rem;
+    --font-numbers-l-fontsize-16: 1.125rem;
+  }
+}
+@media (max-width: 48rem) {
+  :root {
+    --font-display-xl-lineheight-140: 3.375rem;
+    --font-display-xl-fontsize-96: 2.875rem;
+    --font-heading-xl-fontsize-64: 1.625rem;
+    --font-heading-xl-lineheight-56: 2rem;
+    --font-display-l-fontsize-90: 5.625rem;
+    --font-display-m-fontsize-80: 2.375rem;
+    --font-display-m-lineheight-80: 3rem;
+    --font-heading-l-fontsize-40: 1.75rem;
+    --font-heading-m-fontsize-36: 1.75rem;
+    --font-heading-m-lineheight-44: 2.25rem;
+    --font-heading-s-fontsize-32: 1.25rem;
+    --font-heading-s-lineheight-40: 2rem;
+    --font-title-l-fontsize-24: 1.125rem;
+    --font-title-l-lineheight-32: 1.625rem;
+    --font-title-m-fontsize-20: 0.875rem;
+    --font-title-m-lineheight-28: 1.25rem;
+    --font-title-s-fontsize-18: 0.875rem;
+    --font-title-s-lineheight-26: 1.25rem;
+    --font-subheading-l-fontsize-24: 1.25rem;
+    --font-subheading-l-lineheight-36: 1.75rem;
+    --font-subheading-m-fontsize-20: 1.125rem;
+    --font-subheading-xs-fontsize-16: 0.8125rem;
+    --font-subheading-xs-lineheight-24: 1.25rem;
+    --font-body-l-fontsize-18: 0.875rem;
+    --font-body-l-lineheight-28: 1.25rem;
+    --font-body-m-fontsize-16: 0.875rem;
+    --font-body-m-lineheight-24: 1.25rem;
+    --font-body-s-fontsize-14: 0.75rem;
+    --font-body-s-lineheight-24: 1rem;
+    --font-body-xs-fontsize-13: 0.6875rem;
+    --font-body-xs-lineheight-20: 1rem;
+    --font-body-sm-fontsize-15: 0.8125rem;
+    --font-body-sm-lineheight-24: 1rem;
+    --font-navigation-l-fontsize-18: 1rem;
+    --font-navigation-s-lineheight-24: 0.875rem;
+    --font-inputs-l-fontsize-18: 1rem;
+    --font-inputs-m-fontsize-16: 0.9375rem;
+    --font-button-m-fontsize-16: 0.8125rem;
+    --font-button-m-lineheight-24: 1.125rem;
+    --font-label-l-fontsize-16: 0.875rem;
+    --font-label-l-lineheight-24: 1.25rem;
+    --font-label-s-fontsize-12: 0.6875rem;
+    --font-caption-l-fontsize-15: 0.875rem;
+    --font-badge-l-fontsize-14: 0.8125rem;
+    --font-helper-l-fontsize-14: 0.75rem;
+    --font-helper-l-lineheight-20: 1rem;
+    --font-helper-m-fontsize-13: 0.75rem;
+    --font-quote-s-fontsize-18: 1rem;
+    --font-quote-s-lineheight-26: 1.375rem;
+    --font-link-l-fontsize-18: 1rem;
+    --font-link-l-lineheight-24: 1.25rem;
+    --font-link-s-fontsize-14: 0.75rem;
+    --font-link-s-lineheight-20: 1rem;
+    --font-link-xs-fontsize-13: 0.6875rem;
+    --font-link-xs-lineheight-18: 1rem;
+    --font-navigation-sm-fontsize-15: 0.875rem;
+    --font-navigation-sm-lineheight-24: 1.25rem;
+    --font-button-xs-fontsize-13: 0.75rem;
+    --font-button-xs-lineheight-18: 1rem;
+    --font-body-xl-fontsize-20: 1rem;
+    --font-body-xl-lineheight-32: 1.375rem;
+    --font-title-xxl-fontsize-40: 1.5rem;
+    --font-title-xxl-lineheight-48: 2rem;
+    --font-display-s-fontsize-52: 2.5rem;
+    --font-display-s-lineheight-58: 3rem;
+    --font-navigation-xl-fontsize-22: 1.125rem;
+    --font-navigation-xl-lineheight-28: 1.625rem;
+    --font-display-lm-fontsize-72: 2.875rem;
+    --font-display-lm-lineheight-80: 3.375rem;
+    --font-body-l-italic-fontsize-18: 1rem;
+    --font-body-l-italic-lineheight-28: 1.5rem;
+    --font-title-xl-fontsize-28: 1.5rem;
+    --font-title-xl-lineheight-36: 2rem;
+    --font-numbers-m-fontsize-16: 0.875rem;
+    --font-inputs-sm-fontsize-15: 0.875rem;
+    --font-helper-xs-fontsize-11: 0.5625rem;
+    --font-helper-xs-lineheight-14: 0.6875rem;
+    --font-numbers-l-fontsize-16: 1rem;
+  }
+}
+:root {
+  --color-foundation-teal-50: #edf4ff;
+  --color-foundation-teal-100: #d9e9ff;
+  --color-foundation-teal-200: #bad6fa;
+  --color-foundation-teal-300: #91bbef;
+  --color-foundation-teal-400: #639bdd;
+  --color-foundation-teal-500: #407ecf;
+  --color-foundation-teal-600: #2764bb;
+  --color-foundation-teal-700: #1e509c;
+  --color-foundation-teal-800: #173e7d;
+  --color-foundation-teal-900: #112d5c;
+  --color-foundation-red-50: #f9eaec;
+  --color-foundation-red-100: #f6e0e2;
+  --color-foundation-red-200: #edbfc3;
+  --color-foundation-red-300: #c62f3e;
+  --color-foundation-red-400: #b22a38;
+  --color-foundation-red-500: #9e2632;
+  --color-foundation-red-600: #95232f;
+  --color-foundation-red-700: #771c25;
+  --color-foundation-red-800: #59151c;
+  --color-foundation-red-900: #451016;
+  --color-foundation-navy-50: #edf1fa;
+  --color-foundation-navy-100: #dae3f4;
+  --color-foundation-navy-200: #b9cae9;
+  --color-foundation-navy-300: #8fa8d6;
+  --color-foundation-navy-400: #647fb8;
+  --color-foundation-navy-500: #435f99;
+  --color-foundation-navy-600: #2b4886;
+  --color-foundation-navy-700: #143172;
+  --color-foundation-navy-800: #0b215d;
+  --color-foundation-navy-900: #01104a;
+  --color-foundation-orange-50: #fef4eb;
+  --color-foundation-orange-100: #fdeee0;
+  --color-foundation-orange-200: #fadcc0;
+  --color-foundation-orange-300: #f08e33;
+  --color-foundation-orange-400: #d8802e;
+  --color-foundation-orange-500: #c07229;
+  --color-foundation-orange-600: #b46b26;
+  --color-foundation-orange-700: #90551f;
+  --color-foundation-orange-800: #6c4017;
+  --color-foundation-orange-900: #543212;
+  --color-foundation-mint-50: #edf9ff;
+  --color-foundation-mint-100: #daf4ff;
+  --color-foundation-mint-200: #b6eaff;
+  --color-foundation-mint-300: #92dbfa;
+  --color-foundation-mint-400: #65c7ef;
+  --color-foundation-mint-500: #3ea9d5;
+  --color-foundation-mint-600: #2284ae;
+  --color-foundation-mint-700: #19688a;
+  --color-foundation-mint-800: #114e69;
+  --color-foundation-mint-900: #0b374d;
+  --color-foundation-blue-50: #eff2f3;
+  --color-foundation-blue-100: #ced5da;
+  --color-foundation-blue-200: #b7c1c8;
+  --color-foundation-blue-300: #96a5af;
+  --color-foundation-blue-400: #81939f;
+  --color-foundation-blue-500: #627887;
+  --color-foundation-blue-600: #596d7b;
+  --color-foundation-blue-700: #465560;
+  --color-foundation-blue-800: #36424a;
+  --color-foundation-blue-900: #293239;
+  --color-foundation-neutral-1000: #000000;
+  --color-foundation-neutral-0: #ffffff;
+  --color-alias-text-inverse: var(--color-foundation-neutral-0);
+  --color-alias-text-primary: var(--color-semantic-secondary-100);
+  --color-alias-text-secondary: var(--color-semantic-secondary-700);
+  --color-alias-text-link: var(--color-semantic-accent-400);
+  --color-alias-text-error: var(--color-semantic-error-500);
+  --color-alias-text-success: var(--color-semantic-accent-500);
+  --color-alias-border-default-neutral: color-mix(in srgb, var(--color-semantic-neutral-400) 40%, transparent);
+  --color-alias-border-focus-neutral: var(--color-semantic-neutral-500);
+  --color-alias-border-error-neutral: var(--color-semantic-error-500);
+  --color-alias-buttons-primary-primary: var(--color-semantic-secondary-100);
+  --color-alias-buttons-primary-active: var(--color-semantic-primary-700);
+  --color-alias-buttons-primary-hover: var(--color-semantic-primary-300);
+  --color-alias-buttons-primary-disabled: var(--color-semantic-neutral-400);
+  --color-alias-surface-default: var(--color-semantic-base-color-0);
+  --color-alias-icons-inverse: var(--color-foundation-neutral-0);
+  --color-alias-icons-hover: var(--color-semantic-primary-400);
+  --color-alias-icons-strong: var(--color-semantic-secondary-900);
+  --color-alias-icons-primary: var(--color-semantic-primary-500);
+  --color-alias-surface-primary: var(--color-semantic-primary-500);
+  --color-alias-text-muted: var(--color-semantic-neutral-500);
+  --color-alias-surface-dark2: var(--color-semantic-primary-800);
+  --color-foundation-teal-25: #f7faff;
+  --color-alias-icons-soft: var(--color-semantic-neutral-200);
+  --color-alias-divider-inverse: var(--color-semantic-base-color-0);
+  --color-alias-divider-soft: color-mix(in srgb, var(--color-semantic-neutral-400) 40%, transparent);
+  --color-alias-icons-secondary-2: var(--color-semantic-accent-500);
+  --color-alias-icons-secondary: var(--color-semantic-secondary-600);
+  --color-alias-divider-strong: var(--color-semantic-base-color-1000);
+  --color-alias-divider-accent: var(--color-semantic-primary-500);
+  --color-alias-icons-error: var(--color-semantic-error-500);
+  --color-alias-buttons-primary-ghost: var(--color-foundation-neutral-0);
+  --color-alias-buttons-primary-soft: var(--color-semantic-primary-100);
+  --color-alias-text-secondary-2: var(--color-semantic-primary-700);
+  --color-alias-text-primary-2: var(--color-semantic-secondary-900);
+  --color-semantic-color: #ffffff;
+  --color-semantic-base-color-1000: var(--color-foundation-neutral-1000);
+  --color-semantic-neutral-800: var(--color-foundation-blue-800);
+  --color-semantic-neutral-700: var(--color-foundation-blue-700);
+  --color-semantic-neutral-600: var(--color-foundation-blue-600);
+  --color-semantic-neutral-300: var(--color-foundation-blue-300);
+  --color-semantic-neutral-200: var(--color-foundation-blue-200);
+  --color-semantic-neutral-50: var(--color-foundation-blue-50);
+  --color-semantic-warning-900: var(--color-foundation-red-900);
+  --color-semantic-warning-700: var(--color-foundation-red-700);
+  --color-semantic-warning-500: var(--color-foundation-red-500);
+  --color-semantic-secondary-200: var(--color-foundation-navy-200);
+  --color-semantic-warning-400: var(--color-foundation-red-400);
+  --color-semantic-warning-800: var(--color-foundation-red-800);
+  --color-semantic-warning-100: var(--color-foundation-red-100);
+  --color-semantic-error-800: var(--color-foundation-red-800);
+  --color-semantic-primary-100: var(--color-foundation-teal-50);
+  --color-semantic-error-700: var(--color-foundation-red-700);
+  --color-semantic-error-300: var(--color-foundation-red-300);
+  --color-semantic-error-100: var(--color-foundation-red-100);
+  --color-semantic-warning-50: var(--color-foundation-red-50);
+  --color-semantic-error-50: var(--color-foundation-red-50);
+  --color-semantic-error-200: var(--color-foundation-red-200);
+  --color-semantic-neutral-900: var(--color-foundation-blue-900);
+  --color-semantic-secondary-900: var(--color-foundation-navy-900);
+  --color-semantic-secondary-800: var(--color-foundation-navy-800);
+  --color-semantic-secondary-700: var(--color-foundation-navy-700);
+  --color-semantic-secondary-600: var(--color-foundation-navy-600);
+  --color-semantic-secondary-500: var(--color-foundation-navy-500);
+  --color-semantic-neutral-500: var(--color-foundation-blue-500);
+  --color-semantic-secondary-400: var(--color-foundation-navy-400);
+  --color-semantic-secondary-300: var(--color-foundation-navy-300);
+  --color-semantic-primary-700: var(--color-foundation-teal-700);
+  --color-semantic-secondary-100: var(--color-foundation-navy-100);
+  --color-semantic-base-color-0: var(--color-foundation-neutral-0);
+  --color-semantic-accent-900: var(--color-foundation-mint-900);
+  --color-semantic-accent-100: var(--color-foundation-mint-100);
+  --color-semantic-warning-600: var(--color-foundation-red-600);
+  --color-semantic-warning-300: var(--color-foundation-red-300);
+  --color-semantic-accent-800: var(--color-foundation-mint-800);
+  --color-semantic-error-500: var(--color-foundation-red-500);
+  --color-semantic-primary-500: var(--color-foundation-teal-500);
+  --color-semantic-neutral-100: var(--color-foundation-blue-100);
+  --color-semantic-accent-700: var(--color-foundation-mint-700);
+  --color-semantic-warning-200: var(--color-foundation-red-200);
+  --color-semantic-neutral-400: var(--color-foundation-blue-400);
+  --color-semantic-primary-300: var(--color-foundation-teal-300);
+  --color-semantic-accent-300: var(--color-foundation-mint-300);
+  --color-semantic-accent-50: var(--color-foundation-mint-50);
+  --color-semantic-accent-200: var(--color-foundation-mint-200);
+  --color-semantic-accent-500: var(--color-foundation-mint-500);
+  --color-semantic-error-900: var(--color-foundation-red-900);
+  --color-semantic-error-400: var(--color-foundation-red-400);
+  --color-semantic-accent-600: var(--color-foundation-mint-600);
+  --color-semantic-primary-200: var(--color-foundation-teal-200);
+  --color-semantic-primary-900: var(--color-foundation-teal-900);
+  --color-semantic-primary-400: var(--color-foundation-teal-400);
+  --color-semantic-secondary-50: var(--color-foundation-navy-50);
+  --color-semantic-primary-600: var(--color-foundation-teal-600);
+  --color-semantic-accent-400: var(--color-foundation-mint-400);
+  --color-semantic-error-600: var(--color-foundation-red-600);
+  --color-semantic-primary-50: var(--color-foundation-teal-25);
+  --color-semantic-primary-800: var(--color-foundation-teal-800);
+  --color-alias-text-secondary-3: var(--color-semantic-primary-300);
+  --color-alias-surface-error: var(--color-semantic-error-100);
+  --color-alias-surface-dark: var(--color-semantic-secondary-900);
+  --color-foundation-navy-25: #f8f9fd;
+  --color-foundation-ice-25: #f7fdff;
+  --color-alias-text-field-label: var(--color-semantic-primary-100);
+  --color-alias-text-placeholder: var(--color-semantic-secondary-300);
+  --color-alias-border-default-field: var(--color-semantic-secondary-400);
+  --color-alias-border-hover-field: var(--color-semantic-secondary-300);
+  --color-alias-border-focus-field: var(--color-semantic-primary-200);
+  --color-alias-border-error-field: var(--color-semantic-error-200);
+  --color-alias-text-field-error: var(--color-semantic-error-200);
+  --color-alias-surface-soft: var(--color-semantic-primary-200);
+  --color-alias-text-primary-3: var(--color-semantic-secondary-200);
+  --color-component-button-border: #6097e1;
+  --color-component-footer-background: #010d39;
+  --color-component-field-legacy-border: #7594c1;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 15.125rem;
+  min-height: 3.375rem;
+  padding: 0.25rem 0.625rem 0.25rem 1.25rem;
+  border: 1px solid var(--color-component-button-border);
+  background: linear-gradient(132.8368deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
+  color: var(--color-alias-text-primary-2);
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-m-fontsize-16);
+  line-height: var(--font-button-m-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: linear-gradient(132.8368deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+}
+
+.button--s {
+  min-height: 3rem;
+  background: linear-gradient(136.2086deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
+}
+
+.button--s:hover {
+  background: linear-gradient(136.2086deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+}
+
+.button__icon {
+  display: inline-flex;
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.button__icon img {
+  display: block;
+  width: 0.3643rem;
+  height: 0.5518rem;
+}
+
+.component-library {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.component-library__examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -8,9 +522,9 @@ html {
 
 body {
   margin: 0;
-  background: #01104a;
-  color: #dae3f4;
-  font-family: Saira, sans-serif;
+  background: var(--color-alias-surface-dark);
+  color: var(--color-alias-text-primary);
+  font-family: var(--font-font-family-saira);
 }
 
 a {
@@ -19,7 +533,7 @@ a {
 }
 
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-alias-text-inverse);
   outline-offset: 4px;
 }
 
@@ -50,6 +564,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   overflow: hidden;
   transform-origin: top left;
   will-change: transform;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 90%, transparent);
 }
 
 .story__visual img {
@@ -58,13 +573,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   height: auto;
   left: -0.94%;
   top: -19.75%;
+  filter: brightness(calc(1 + var(--edge-glow, 0) * 0.4));
 }
 
 .story__cover {
   position: absolute;
   inset: auto 0 0;
   height: 32%;
-  background: linear-gradient(transparent, #01104a);
+  background: linear-gradient(transparent, var(--color-alias-surface-dark));
   pointer-events: none;
 }
 
@@ -83,14 +599,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .brand {
-  font: 1.15rem Michroma, sans-serif;
   letter-spacing: 0.04em;
   display: inline-flex;
   flex-direction: column;
 }
 
 .brand span {
-  font: 0.5rem Saira, sans-serif;
   letter-spacing: 0.38em;
   text-align: center;
 }
@@ -98,15 +612,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .header nav, .footer nav {
   display: flex;
   gap: 3rem;
-  font: 0.9rem Michroma, sans-serif;
 }
 
 .header nav a:hover, .footer a:hover {
-  color: #91bbef;
-}
-
-.language {
-  font-size: 0.85rem;
+  color: var(--color-semantic-primary-300);
 }
 
 .hero {
@@ -119,48 +628,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .hero h1, .services h2, .contact h2 {
-  font-family: Michroma, sans-serif;
-  font-weight: 400;
-  background: linear-gradient(160deg, #f7faff, #bad6fa 44%, #91bbef 78%, #bad6fa);
+  background: linear-gradient(160deg, var(--color-semantic-primary-50), var(--color-semantic-primary-200) 44%, var(--color-semantic-primary-300) 78%, var(--color-semantic-primary-200));
   color: transparent;
   background-clip: text;
 }
 
 .hero h1 {
-  font-size: clamp(3rem, 4.9vw, 5.875rem);
-  line-height: 1.07;
   margin: 0;
 }
 
 .hero p {
-  font-size: 1.5rem;
-  line-height: 1.42;
   max-width: 43.75rem;
   margin: 0;
-}
-
-.button {
-  border: 1px solid #6097e1;
-  background: linear-gradient(133deg, #bad6fa, #91bbef 60%, #639bdd);
-  color: #01104a;
-  padding: 0.8rem 1rem 0.8rem 1.25rem;
-  min-width: 15.125rem;
-  display: inline-flex;
-  justify-content: space-between;
-  align-items: center;
-  font: 500 1rem Saira, sans-serif;
-  cursor: pointer;
 }
 
 .services {
   position: absolute;
   z-index: 2;
-  top: 57.13%;
-  left: 50%;
-  transform: translate(-50%, 70vh);
+  top: 32.1354167vw;
+  left: 50vw;
+  transform: translate(-50%, 55.8333333vw);
   display: grid;
-  grid-template-columns: repeat(3, 20.25rem);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 16.875vw);
+  gap: 1.25vw;
   text-align: center;
 }
 
@@ -169,14 +659,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .services h2 {
-  font-size: 1.75rem;
-  line-height: 2.25rem;
   margin: 0 0 1rem;
 }
 
 .services p {
-  font-size: 1.25rem;
-  line-height: 1.625rem;
   margin: 0;
 }
 
@@ -190,14 +676,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .contact h2 {
-  font-size: clamp(2rem, 2.9vw, 3rem);
-  line-height: 1.38;
   margin: 0 0 2rem;
 }
 
 .contact__intro > p {
-  font-size: 1.25rem;
-  line-height: 1.3;
   max-width: 45rem;
 }
 
@@ -213,11 +695,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .contact__details small {
-  color: #b9cae9;
-}
-
-.contact__details a {
-  font-size: 1.25rem;
+  color: var(--color-alias-text-primary-3);
 }
 
 .form {
@@ -226,7 +704,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .form h3 {
-  font: 1.75rem Michroma, sans-serif;
   margin: 0;
 }
 
@@ -239,16 +716,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 label {
   display: grid;
   gap: 0.5rem;
-  font-size: 0.9rem;
 }
 
 input, textarea {
   width: 100%;
   background: transparent;
-  color: #fff;
-  font: 1rem Saira, sans-serif;
+  color: var(--color-alias-text-inverse);
   border: 0;
-  border-bottom: 1px solid #7594c1;
+  border-bottom: 1px solid var(--color-component-field-legacy-border);
   padding: 0.75rem 0;
   border-radius: 0;
 }
@@ -262,7 +737,7 @@ textarea {
 }
 
 .footer {
-  background: #010d39;
+  background: var(--color-component-footer-background);
 }
 
 .footer__inner {
@@ -275,13 +750,12 @@ textarea {
 
 .footer p {
   margin-left: auto;
-  color: #b9cae9;
+  color: var(--color-alias-text-primary-3);
 }
 
 @media (max-width: 60rem) {
   .header nav {
     gap: 1rem;
-    font-size: 0.7rem;
   }
   .hero p {
     max-width: 32rem;
@@ -289,12 +763,6 @@ textarea {
   .services {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 90%;
-  }
-  .services h2 {
-    font-size: 1.1rem;
-  }
-  .services p {
-    font-size: 1rem;
   }
   .contact {
     gap: 3rem;
@@ -341,12 +809,6 @@ textarea {
     padding-bottom: 3rem;
     gap: 1.5rem;
   }
-  .hero h1 {
-    font-size: clamp(2.4rem, 10vw, 4rem);
-  }
-  .hero p {
-    font-size: 1.125rem;
-  }
   .services {
     position: relative;
     top: auto;
@@ -357,12 +819,6 @@ textarea {
     grid-template-columns: 1fr;
     gap: 2.5rem;
     padding: 4rem 1.5rem;
-  }
-  .services h2 {
-    font-size: 1.5rem;
-  }
-  .services p {
-    font-size: 1.1rem;
   }
   .contact {
     grid-template-columns: 1fr;
@@ -396,15 +852,10 @@ textarea {
   object-fit: contain;
 }
 
-.button img {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
 .contact {
   display: block;
   padding: 6.25rem 0;
-  background: linear-gradient(113deg, #173e7d 38.64%, #01104a 102.77%);
+  background: linear-gradient(113deg, var(--color-alias-surface-dark2) 38.64%, var(--color-alias-surface-dark) 102.77%);
   position: relative;
   z-index: 3;
 }
@@ -417,24 +868,12 @@ textarea {
 }
 
 .contact h2 {
-  line-height: 1;
   letter-spacing: -0.06rem;
   margin-bottom: 2rem;
 }
 
 .contact h2 span, .contact h2 strong {
   display: block;
-  font-weight: 400;
-}
-
-.contact h2 span {
-  font-size: 2.5rem;
-  line-height: 3rem;
-}
-
-.contact h2 strong {
-  font-size: 4.25rem;
-  line-height: 5rem;
 }
 
 .contact__details > div {
@@ -452,28 +891,19 @@ textarea {
   display: grid;
 }
 
-.contact__details a {
-  font-size: 1.5rem;
-}
-
 .form {
   gap: 2.5rem;
 }
 
-.form h3 {
-  font-size: 2rem;
-  line-height: 2.5rem;
-}
-
 input::placeholder, textarea::placeholder {
-  color: #8fa8d6;
+  color: var(--color-alias-text-placeholder);
   opacity: 1;
 }
 
 .footer {
   position: relative;
   z-index: 2;
-  background: #01104a;
+  background: var(--color-alias-surface-dark);
   overflow: hidden;
 }
 
@@ -484,7 +914,7 @@ input::placeholder, textarea::placeholder {
   top: 0;
   width: 34%;
   height: 100%;
-  background: linear-gradient(90deg, #01104a, transparent), url("../images/saferb2b-columns.png") center 40%/cover;
+  background: linear-gradient(90deg, var(--color-alias-surface-dark), transparent), url("../images/saferb2b-columns.png") center 40%/cover;
   pointer-events: none;
 }
 
@@ -511,12 +941,10 @@ input::placeholder, textarea::placeholder {
 
 .footer__inner p {
   margin: 0;
-  font: 1.125rem/1.6 Michroma, sans-serif;
 }
 
 .footer nav {
   gap: 8rem;
-  font: 0.875rem Saira, sans-serif;
 }
 
 .footer nav div {
@@ -528,7 +956,7 @@ input::placeholder, textarea::placeholder {
 .footer small {
   grid-column: 1/-1;
   align-self: end;
-  color: #b9cae9;
+  color: var(--color-alias-text-primary-3);
 }
 
 @media (max-width: 48rem), (prefers-reduced-motion: reduce) {
@@ -538,17 +966,6 @@ input::placeholder, textarea::placeholder {
   .contact__layout {
     grid-template-columns: 1fr;
     gap: 3rem;
-  }
-  .contact h2 span {
-    font-size: 1.65rem;
-    line-height: 2.2rem;
-  }
-  .contact h2 strong {
-    font-size: 2.5rem;
-    line-height: 3.2rem;
-  }
-  .contact__details a {
-    font-size: 1rem;
   }
   .footer__inner {
     display: flex;
@@ -576,9 +993,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .header nav {
-  font-size: 0.9375rem;
-  line-height: 1.5rem;
-  color: #fff;
+  color: var(--color-alias-text-inverse);
 }
 
 .header__menu {
@@ -591,9 +1006,8 @@ input::placeholder, textarea::placeholder {
   gap: 0.125rem;
   padding: 0.25rem 0.375rem;
   border-radius: 0.25rem;
-  background: linear-gradient(239deg, transparent 20.277%, rgba(255, 255, 255, 0.4) 155.39%);
-  color: #dae3f4;
-  font: 500 0.75rem/1rem Saira, sans-serif;
+  background: linear-gradient(239deg, transparent 20.277%, color-mix(in srgb, var(--color-alias-text-inverse) 40%, transparent) 155.39%);
+  color: var(--color-alias-text-primary);
 }
 
 .header .language img {
@@ -601,7 +1015,7 @@ input::placeholder, textarea::placeholder {
   height: 0.875rem;
 }
 
-@media (min-width: 48.0625rem) {
+@media (min-width: 60.0625rem) {
   .header nav {
     display: flex;
   }
@@ -612,10 +1026,9 @@ input::placeholder, textarea::placeholder {
   }
   .header nav {
     gap: 1rem;
-    font-size: 0.7rem;
   }
 }
-@media (max-width: 48rem) {
+@media (max-width: 60rem) {
   .header {
     height: 6.5rem;
     display: grid;
@@ -650,12 +1063,487 @@ input::placeholder, textarea::placeholder {
     right: 0;
     top: 100%;
     padding: 1.5rem;
-    background: #01104a;
+    background: var(--color-alias-surface-dark);
     flex-direction: column;
     align-items: flex-start;
-    font-size: 0.9375rem;
   }
   .header nav.is-open {
     display: flex;
   }
+}
+/* Contact and footer: Figma 8191:9384 / 8303:20477. */
+.contact__intro > p {
+  margin: 0;
+}
+
+.contact__details {
+  gap: 5rem;
+  margin-top: 4rem;
+}
+
+.contact__details a {
+  color: var(--color-semantic-primary-50);
+  white-space: nowrap;
+}
+
+.form__row {
+  gap: 2rem;
+}
+
+.form label {
+  gap: 0.5rem;
+  color: var(--color-alias-text-field-label);
+}
+
+.form input, .form textarea {
+  padding: 0 0 1rem;
+  min-height: 2.5rem;
+  border-color: var(--color-alias-border-default-field);
+}
+
+.form textarea {
+  min-height: 6.0625rem;
+}
+
+.form .button {
+  height: 3.375rem;
+}
+
+.form h3 {
+  background: linear-gradient(160deg, var(--color-semantic-primary-50), var(--color-semantic-primary-200) 44%, var(--color-semantic-primary-300) 78%, var(--color-semantic-primary-200));
+  color: transparent;
+  background-clip: text;
+}
+
+.footer::after {
+  display: none;
+}
+
+.footer__visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 41.25rem;
+  height: 18.75rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer__visual-image {
+  position: absolute;
+  top: -20rem;
+  left: 0;
+  width: 85.6875rem;
+  height: auto;
+}
+
+.footer__visual-cover {
+  position: absolute;
+  width: 100%;
+  height: 10.75rem;
+  bottom: 0;
+}
+
+.footer__visual-cover-top {
+  position: absolute;
+  width: 100%;
+  height: 7.8125rem;
+  top: 0;
+  transform: scaleY(-1);
+}
+
+.footer__inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44.875rem);
+  column-gap: 5rem;
+  row-gap: 0;
+  padding-block: 2.75rem 1.5rem;
+}
+
+.footer__inner > .footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.footer__brand-heading {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.footer__inner p {
+  background: linear-gradient(160deg, var(--color-semantic-primary-50), var(--color-semantic-primary-200) 44%, var(--color-semantic-primary-300) 78%, var(--color-semantic-primary-200));
+  color: transparent;
+  background-clip: text;
+}
+
+.footer__badges {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer__badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 11rem;
+  min-height: 4.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(111deg, color-mix(in srgb, var(--color-alias-surface-soft) 15%, transparent) 3%, color-mix(in srgb, var(--color-alias-surface-primary) 15%, transparent) 98%);
+}
+
+.footer__badge img {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+
+.footer__badge span {
+  color: var(--color-alias-text-primary-3);
+}
+
+.footer nav {
+  gap: 3rem;
+}
+
+.footer nav div {
+  width: 16.25rem;
+  gap: 0.5rem;
+  color: var(--color-alias-text-primary);
+}
+
+.footer nav strong {
+  color: var(--color-semantic-primary-300);
+}
+
+.footer small {
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 60.001rem) and (max-width: 75rem) {
+  .footer__inner {
+    grid-template-columns: minmax(35rem, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+  .footer nav {
+    gap: 1.5rem;
+  }
+  .footer nav div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .footer__visual {
+    mask-image: linear-gradient(to right, transparent 35%, #000 85%);
+  }
+}
+@media (max-width: 60rem) {
+  .contact__layout {
+    gap: 2rem;
+  }
+  .contact__details {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .footer__inner {
+    column-gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+  .footer nav {
+    gap: 1.5rem;
+  }
+  .footer nav div {
+    width: auto;
+  }
+}
+@media (max-width: 48rem) {
+  .contact {
+    padding-block: 4rem;
+  }
+  .contact__layout {
+    width: calc(100% - 2rem);
+    gap: 3rem;
+  }
+  .contact h2 {
+    margin-bottom: 1rem;
+  }
+  .contact__details {
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .form {
+    gap: 1.5rem;
+  }
+  .form h3 {
+    margin-bottom: 0.5rem;
+  }
+  .form__row {
+    gap: 1.5rem;
+  }
+  .form > label {
+    margin-bottom: 0.5rem;
+  }
+  .form .button {
+    width: 100%;
+    height: 3rem;
+    min-height: 3rem;
+  }
+  .footer__inner {
+    width: calc(100% - 2rem);
+    display: flex;
+    flex-direction: column;
+    padding-block: 2rem 1.5rem;
+    gap: 2rem;
+  }
+  .footer__inner > .footer__brand {
+    width: 100%;
+    min-width: 0;
+    gap: 2rem;
+  }
+  .footer__brand-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .footer__inner .brand img {
+    width: 7.4375rem;
+    height: 4.375rem;
+  }
+  .footer__badges {
+    gap: 1rem;
+    width: min(100%, 21.5rem);
+  }
+  .footer__badge {
+    width: 6.5rem;
+    min-width: 0;
+    flex: 1 1 0;
+    min-height: 6rem;
+    padding: 0.5rem;
+    gap: 0.25rem;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .footer__badge img {
+    width: 3rem;
+    height: 3rem;
+  }
+  .footer nav {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .footer nav div {
+    gap: 0.75rem;
+  }
+  .footer__visual {
+    width: 14rem;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    height: 19.25rem;
+    opacity: 1;
+    mask-image: radial-gradient(ellipse at 94% 55%, var(--color-semantic-base-color-1000) 10%, transparent 75%);
+  }
+  .footer__visual-image {
+    width: 57.1375rem;
+    left: -15.8375rem;
+    top: -11.8125rem;
+  }
+  .footer__visual-cover, .footer__visual-cover-top {
+    display: none;
+  }
+  .footer small {
+    padding-top: 0;
+    align-self: flex-start;
+  }
+}
+.hero h1 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-display-xl-fontsize-96);
+  line-height: var(--font-display-xl-lineheight-140);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.hero p {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-l-fontsize-24);
+  line-height: var(--font-title-l-lineheight-32);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.services h2 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-subheading-l-fontsize-24);
+  line-height: var(--font-subheading-l-lineheight-36);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.services p, .contact__intro > p {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-xl-fontsize-20);
+  line-height: var(--font-body-xl-lineheight-32);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.header nav {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-navigation-sm-fontsize-15);
+  line-height: var(--font-navigation-sm-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.header .language {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-navigation-s-fontsize-14);
+  line-height: var(--font-navigation-s-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.contact h2 span {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-heading-l-fontsize-40);
+  line-height: var(--font-heading-l-lineheight-48);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.contact h2 strong {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-display-m-fontsize-80);
+  line-height: var(--font-display-m-lineheight-80);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.contact__details small {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-m-fontsize-16);
+  line-height: var(--font-body-m-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.contact__details a {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-title-l-fontsize-24);
+  line-height: var(--font-title-l-lineheight-32);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.form h3 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-heading-s-fontsize-32);
+  line-height: var(--font-heading-s-lineheight-40);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.form label {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-m-fontsize-16);
+  line-height: var(--font-inputs-m-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.form input, .form textarea {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-inputs-l-fontsize-18);
+  line-height: var(--font-inputs-l-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.footer__inner p {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-quote-s-fontsize-18);
+  line-height: var(--font-quote-s-lineheight-26);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.footer__badge span {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-s-fontsize-14);
+  line-height: var(--font-body-s-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.footer nav div {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-link-s-fontsize-14);
+  line-height: var(--font-link-s-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.footer nav strong {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-s-fontsize-14);
+  line-height: var(--font-body-s-lineheight-24);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.footer small {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-xs-fontsize-13);
+  line-height: var(--font-body-xs-lineheight-20);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.component-library h1 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-heading-l-fontsize-40);
+  line-height: var(--font-heading-l-lineheight-48);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.component-library h2 {
+  font-family: var(--font-font-family-michroma);
+  font-size: var(--font-heading-s-fontsize-32);
+  line-height: var(--font-heading-s-lineheight-40);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.component-library h3 {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-body-s-fontsize-14);
+  line-height: var(--font-body-s-lineheight-24);
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  letter-spacing: 0;
 }

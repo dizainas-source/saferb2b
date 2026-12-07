@@ -1,0 +1,33 @@
+@use '../design-system/typography' as type;
+
+// Figma Button: M 8191:8324, hover 8303:22824, S 8276:16701.
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 15.125rem;
+  min-height: 3.375rem;
+  padding: .25rem .625rem .25rem 1.25rem;
+  border: 1px solid var(--color-component-button-border);
+  background: linear-gradient(132.8368deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
+  color: var(--color-alias-text-primary-2);
+  @include type.type-button-m-500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: linear-gradient(132.8368deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+}
+
+.button--s {
+  min-height: 3rem;
+  background: linear-gradient(136.2086deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
+}
+.button--s:hover {
+  background: linear-gradient(136.2086deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+}
+.button__icon { display: inline-flex; flex: 0 0 1.5rem; width: 1.5rem; height: 1.5rem; align-items: center; justify-content: center; }
+.button__icon img { display: block; width: .3643rem; height: .5518rem; }

@@ -21,23 +21,81 @@ menu.addEventListener('click', (event) => {
 });
 let scheduled = false;
 
-// Position is a pure function of scroll, so stopping and reversing never starts a timed animation.
+// Render the existing layers from the current page position.
 function renderStory() {
   scheduled = false;
-  if (!motion.matches) return;
+  if (!motion.matches) {
+    [visual, hero, services, contact, footer].forEach((element) => element.style.removeProperty('transform'));
+    services.style.removeProperty('opacity');
+    visual.style.removeProperty('--edge-glow');
+    footer.style.removeProperty('margin-top');
+    return;
+  }
   const distance = Math.max(1, story.offsetHeight - innerHeight);
-  const raw = Math.max(0, Math.min(1, -story.getBoundingClientRect().top / distance));
-  const progress = raw * raw * (3 - 2 * raw);
+  const scroll = -story.getBoundingClientRect().top;
+  const progress = Math.max(0, Math.min(1, scroll / distance));
   const scale = 1 + (1920 / 1800 - 1) * progress;
   visual.style.transform = `translate(${-29.79 * progress}vw, ${-11.51 * progress}vw) scale(${scale})`;
   hero.style.transform = `translateY(${-718 / 1080 * innerHeight * progress}px)`;
-  services.style.transform = `translate(-50%, ${(1 - progress) * innerHeight * .7}px)`;
-  const second = Math.max(0, Math.min(1, (-story.getBoundingClientRect().top - distance) / (647 / 1080 * innerHeight)));
-  const easedSecond = second * second * (3 - 2 * second);
-  const contactOffset = (234 - 301 * easedSecond) / 1080 * innerHeight;
+  services.style.transform = `translate(-50%, ${(1 - progress) * innerWidth * 1072 / 1920}px)`;
+  services.style.opacity = progress;
+  const second = Math.max(0, Math.min(1, (scroll - distance) / (647 / 1080 * innerHeight)));
+  const glow = Math.max(Math.sin(Math.PI * progress), Math.sin(Math.PI * second));
+  visual.style.setProperty('--edge-glow', (glow * .7).toFixed(3));
+  const contactOffset = (234 - 301 * second) / 1080 * innerHeight;
   contact.style.transform = `translateY(${contactOffset}px)`;
-  footer.style.transform = `translateY(${contactOffset}px)`;
+  footer.style.marginTop = `${contactOffset}px`;
 }
+
+// Keep each wheel gesture within one transition; never queue trackpad inertia.
+let lastWheelTime = -Infinity;
+let animationFrame = 0;
+let animationDirection = 0;
+const gesturePause = 220;
+const transitionDuration = 800;
+
+function storyStops() {
+  const start = story.getBoundingClientRect().top + scrollY;
+  const servicesStop = start + Math.max(1, story.offsetHeight - innerHeight);
+  return [start, servicesStop, servicesStop + 647 / 1080 * innerHeight];
+}
+
+function animateToStoryStop(target) {
+  cancelAnimationFrame(animationFrame);
+  const start = scrollY;
+  const began = performance.now();
+  animationDirection = Math.sign(target - start);
+  function frame(now) {
+    if (!motion.matches) { animationFrame = 0; return; }
+    const time = Math.min(1, (now - began) / transitionDuration);
+    const eased = time * time * (3 - 2 * time);
+    scrollTo(0, start + (target - start) * eased);
+    animationFrame = time < 1 ? requestAnimationFrame(frame) : 0;
+  }
+  animationFrame = requestAnimationFrame(frame);
+}
+
+addEventListener('wheel', (event) => {
+  if (!motion.matches || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const now = performance.now();
+  const sameGesture = now - lastWheelTime < gesturePause;
+  lastWheelTime = now;
+  const stops = storyStops();
+  const position = scrollY;
+  if ((position < stops[0] - 2 || position > stops[2] + 2) && !animationFrame) return;
+  const direction = Math.sign(event.deltaY);
+  if (sameGesture || (animationFrame && direction === animationDirection)) {
+    event.preventDefault();
+    return;
+  }
+  const target = direction > 0
+    ? stops.find((stop) => stop > position + 2)
+    : [...stops].reverse().find((stop) => stop < position - 2);
+  if (target === undefined) return;
+  event.preventDefault();
+  animateToStoryStop(target);
+}, { passive: false });
+
 function requestRender() { if (!scheduled) { scheduled = true; requestAnimationFrame(renderStory); } }
 addEventListener('scroll', requestRender, { passive: true });
 addEventListener('resize', requestRender);
