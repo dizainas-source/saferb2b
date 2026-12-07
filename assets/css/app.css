@@ -577,6 +577,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   filter: brightness(calc(1 + var(--edge-glow, 0) * 0.4));
 }
 
+.story__fog {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2480/2364;
+  left: -0.94%;
+  top: -19.75%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story__fog {
+    display: none;
+  }
+}
 .story__cover {
   position: absolute;
   inset: auto 0 0;

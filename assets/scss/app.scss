@@ -20,6 +20,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .story__stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
 .story__visual { position: absolute; width: 93.75vw; aspect-ratio: 3 / 2; left: 29.74vw; top: -1.4vw; overflow: hidden; transform-origin: top left; will-change: transform; mask-image: linear-gradient(to right, transparent, #000 14%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 82%, transparent); mask-composite: intersect; }
 .story__visual img { position: absolute; width: 100%; height: auto; left: -0.94%; top: -19.75%; filter: brightness(calc(1 + var(--edge-glow, 0) * .4)); }
+.story__fog { position: absolute; width: 100%; height: auto; aspect-ratio: 2480 / 2364; left: -.94%; top: -19.75%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .story__fog { display: none; } }
 .story__cover { position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, $background); pointer-events: none; }
 .story__hero { position: relative; z-index: 1; will-change: transform; }
 .header { height: 6.875rem; display: flex; align-items: center; gap: 3rem; justify-content: space-between; }
