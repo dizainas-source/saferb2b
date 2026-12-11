@@ -46,7 +46,8 @@ const serviceHero = document.querySelector('.service-hero');
 const serviceCards = document.querySelector('.service-cards');
 if (serviceHero && serviceCards && contactForm) {
   const cards = [...serviceCards.querySelectorAll('.service-card')];
-  const animatedItems = [...cards, contactForm];
+  const animateForm = !document.body.classList.contains('service-page--saferai');
+  const animatedItems = animateForm ? [...cards, contactForm] : cards;
   function renderService() {
     if (reducedMotion.matches) {
       serviceHero.style.removeProperty('--service-hero-shade');
@@ -56,7 +57,7 @@ if (serviceHero && serviceCards && contactForm) {
     const distance = Math.max(1, Math.min(serviceHero.offsetHeight, innerHeight));
     serviceHero.style.setProperty('--service-hero-shade', String(ease(clamp(scrollY / distance))));
     cards.forEach(card => reveal(card, 4, .55));
-    reveal(contactForm, 4, .55);
+    if (animateForm) reveal(contactForm, 4, .55);
   }
   onScrollMotion(renderService, animatedItems);
   installSectionGestures(serviceCards, contact, 0);
@@ -66,25 +67,27 @@ if (serviceHero && serviceCards && contactForm) {
 const aboutHero = document.querySelector('.about-hero');
 const aboutImage = document.querySelector('.about-hero__image');
 const aboutIntro = document.querySelector('.about-hero__inner');
-const aboutVisual = document.querySelector('.about-approach__visual img');
+const aboutVisualFrame = document.querySelector('.about-approach__visual');
+const aboutVisual = aboutVisualFrame?.querySelector('img');
 const aboutContent = document.querySelector('.about-approach__content');
 const approach = document.querySelector('.about-approach');
 if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent && approach && contactForm) {
   function renderAbout() {
     if (reducedMotion.matches) {
       aboutHero.style.removeProperty('--about-hero-shade');
-      aboutVisual.parentElement.style.removeProperty('--edge-glow');
-      aboutVisual.parentElement.style.removeProperty('--approach-glow-y');
+      aboutVisualFrame.style.removeProperty('--edge-glow');
+      aboutVisualFrame.style.removeProperty('--approach-glow-y');
       [aboutImage, aboutIntro, aboutVisual, aboutContent, contactForm].forEach(clearReveal);
       return;
     }
     const progress = ease(clamp(scrollY / Math.max(1, Math.min(aboutHero.offsetHeight, innerHeight))));
     aboutHero.style.setProperty('--about-hero-shade', String(progress));
     const glowProgress = clamp((progress - .35) / .65);
-    aboutVisual.parentElement.style.setProperty('--edge-glow', (Math.sin(Math.PI * glowProgress) * .35).toFixed(3));
+    aboutVisualFrame.style.setProperty('--edge-glow', (Math.sin(Math.PI * glowProgress) * .35).toFixed(3));
     const visualOffset = reveal(aboutVisual, 4, .55);
-    aboutVisual.parentElement.style.setProperty('--approach-glow-y', `${visualOffset}px`);
-    reveal(aboutContent, 7, .3);
+    aboutVisualFrame.style.setProperty('--approach-glow-y', `${visualOffset}px`);
+    if (aboutContent.offsetWidth) reveal(aboutContent, 7, .3);
+    else clearReveal(aboutContent);
     reveal(contactForm, 4, .55);
   }
   onScrollMotion(renderAbout, [contactForm]);
@@ -93,6 +96,7 @@ if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent && appr
 
 // Keep the section stops in normal flow so longer content can still be scrolled.
 function installSectionGestures(middle, last, overflowAllowance) {
+  const transitionDuration = 900;
   let gestureTime = -Infinity;
   let transitionFrame = 0;
   let directionInFlight = 0;
@@ -122,9 +126,10 @@ function installSectionGestures(middle, last, overflowAllowance) {
     directionInFlight = Math.sign(target - start);
     function step(now) {
       if (reducedMotion.matches) { transitionFrame = 0; return; }
-      const p = clamp((now - started) / 1200);
-      scrollTo(0, start + (target - start) * ease(p));
-      transitionFrame = p < 1 ? requestAnimationFrame(step) : 0;
+      const progress = clamp((now - started) / transitionDuration);
+      const easedProgress = 1 - (1 - progress) ** 2;
+      scrollTo(0, start + (target - start) * easedProgress);
+      transitionFrame = progress < 1 ? requestAnimationFrame(step) : 0;
     }
     transitionFrame = requestAnimationFrame(step);
   }

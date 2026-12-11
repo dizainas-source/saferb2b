@@ -1,8 +1,21 @@
-// Shared page spacing: 16px at 360px, 24px at 1336px and above.
-// Wide screens retain the design's 1600px maximum content width.
+// Page chrome: 16px at 390px, 40px at 834px, 64px at 1336px, 160px at 1920px.
 :root {
-  --layout-page-gutter: clamp(1rem, calc(.815574rem + .819672vw), 1.5rem);
+  --layout-page-gutter: clamp(1rem, calc(1rem + (100vw - 24.375rem) * .054054054), 2.5rem);
+  --layout-content-gutter: clamp(1.25rem, calc(1.25rem + (100vw - 24.375rem) * .045045045), 2.5rem);
+  --layout-home-hero-gutter: clamp(1rem, calc(1rem + (100vw - 24.375rem) * .072072072), 3rem);
   --layout-content-max: 100rem;
   // Section spacing: 64px at 360px and 100px at 1920px.
   --layout-section-space: clamp(4rem, calc(3.480769rem + 2.307692vw), 6.25rem);
+}
+
+@media (min-width: 52.125rem) {
+  :root {
+    --layout-page-gutter: clamp(2.5rem, calc(2.5rem + (100vw - 52.125rem) * .047808765), 4rem);
+    --layout-content-gutter: var(--layout-page-gutter);
+    --layout-home-hero-gutter: clamp(3rem, calc(3rem + (100vw - 52.125rem) * .03187251), 4rem);
+  }
+}
+
+@media (min-width: 83.5rem) {
+  :root { --layout-page-gutter: clamp(4rem, calc(4rem + (100vw - 83.5rem) * .164383562), 10rem); }
 }

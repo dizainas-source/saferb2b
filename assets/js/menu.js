@@ -1,6 +1,7 @@
 (() => {
   const button = document.querySelector('.header__menu');
   const menu = document.querySelector('#main-navigation');
+  const brand = document.querySelector('.header .brand');
   const languages = document.querySelector('.language-switch');
   if (!button || !menu) return;
 
@@ -15,6 +16,7 @@
     setOpen(button.getAttribute('aria-expanded') !== 'true');
   });
   menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  brand?.addEventListener('click', () => setOpen(false));
   if (languages) {
     languages.addEventListener('toggle', () => {
       if (languages.open) setOpen(false);

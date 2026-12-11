@@ -31,7 +31,7 @@
   <script src="assets/js/contact-form.js" defer></script>
 </head>
 <body>
-  <main>
+  <main id="top">
     <section class="story" aria-label="SaferB2B paslaugos">
       <div class="story__stage">
         <div class="story__visual" aria-hidden="true"><img src="assets/images/saferb2b-columns.png" alt=""><canvas class="story__fog"></canvas></div>
@@ -68,12 +68,24 @@
 </defs>
 </svg>
 </button><a class="brand" href="#top" aria-label="SaferB2B pradžia"><img src="assets/images/logo-transparent.svg" alt=""></a><div class="header__right"><nav id="main-navigation" aria-label="Pagrindinė navigacija"><a href="safercode.html">SaferCode</a><a href="saferai.html">SaferAI</a><a href="saferuptime.html">SaferUptime</a><a href="apie.html">Apie SaferB2B</a><a href="kontaktai.html">Kontaktai</a></nav><details class="language-switch"><summary class="language" aria-label="Svetainės kalba: lietuvių"><span lang="lt">LT</span><img src="assets/images/language-arrow-figma.svg" alt=""></summary><ul class="language-switch__options" aria-label="Kitos svetainės kalbos"><li><button type="button" lang="en" aria-label="English" disabled>EN</button></li><li><button type="button" lang="lv" aria-label="Latviešu" disabled>LV</button></li><li><button type="button" lang="et" aria-label="Eesti" disabled>EE</button></li></ul></details></div></header>
-          <div class="hero wrap" id="top"><h1>SaferB2B</h1><p>Verslo naudojamos sistemos ir AI sprendimai gali tapti saugesni, jeigu tam skiriamas pakankamas dėmesys</p><a class="button" href="#services">Sužinok daugiau <span class="button__icon"><img src="assets/images/arrow.svg" alt=""></span></a></div>
+          <div class="hero wrap"><h1>SaferB2B</h1><p>Verslo naudojamos sistemos ir AI sprendimai gali tapti saugesni, jeigu tam skiriamas pakankamas dėmesys</p><a class="button" href="#services">Sužinok daugiau <span class="button__icon"><img src="assets/images/arrow.svg" alt=""></span></a></div>
         </div>
         <div class="services" id="services">
-          <article><h2>SaferCode</h2><p>Multiple layers of security for your website or online system</p></article>
-          <article><h2>SaferAI</h2><p>Saugi infrastruktūra AI modelių naudojimui tinklalapiuose ir IT sistemose</p></article>
-          <article><h2>SaferUptime</h2><p>Verslo procesų ir sistemų veikimo palaikymas ekstremalių situacijų metu</p></article>
+          <article>
+            <h2 id="service-code-title">SaferCode</h2>
+            <p>Multiple layers of security for your website or online system</p>
+            <a class="button button--s button--compact" href="safercode.html" aria-labelledby="service-code-cta service-code-title"><span id="service-code-cta">Sužinok daugiau</span><span class="button__icon"><img src="assets/images/arrow.svg" alt=""></span></a>
+          </article>
+          <article>
+            <h2 id="service-ai-title">SaferAI</h2>
+            <p>Saugi infrastruktūra AI modelių naudojimui tinklalapiuose ir IT sistemose</p>
+            <a class="button button--s button--compact" href="saferai.html" aria-labelledby="service-ai-cta service-ai-title"><span id="service-ai-cta">Sužinok daugiau</span><span class="button__icon"><img src="assets/images/arrow.svg" alt=""></span></a>
+          </article>
+          <article>
+            <h2 id="service-uptime-title">SaferUptime</h2>
+            <p>Verslo procesų ir sistemų veikimo palaikymas ekstremalių situacijų metu</p>
+            <a class="button button--s button--compact" href="saferuptime.html" aria-labelledby="service-uptime-cta service-uptime-title"><span id="service-uptime-cta">Sužinok daugiau</span><span class="button__icon"><img src="assets/images/arrow.svg" alt=""></span></a>
+          </article>
         </div>
       </div>
     </section>
