@@ -1,23 +1,65 @@
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = value => Math.max(0, Math.min(1, value));
+const ease = value => value * value * (3 - 2 * value);
 
+function clearReveal(element) {
+  element.style.removeProperty('transform');
+  element.style.removeProperty('opacity');
+  delete element.dataset.motionOffset;
+}
 
-// Darken only the service hero as it leaves the viewport, in both directions.
+function reveal(element, distance, minimumOpacity) {
+  // Measure from the untransformed position so the animation does not feed back into itself.
+  const previousOffset = Number(element.dataset.motionOffset || 0);
+  const top = element.getBoundingClientRect().top - previousOffset;
+  const progress = element.matches(':focus-within') ? 1 : ease(clamp((innerHeight - top) / Math.max(1, innerHeight * .7)));
+  const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const offset = (1 - progress) * distance * rootSize;
+  element.dataset.motionOffset = String(offset);
+  element.style.transform = `translateY(${offset}px)`;
+  element.style.opacity = String(minimumOpacity + (1 - minimumOpacity) * progress);
+  return offset;
+}
+
+function onScrollMotion(render, focusTargets) {
+  let frame = 0;
+  function requestRender() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      render();
+    });
+  }
+  addEventListener('scroll', requestRender, { passive: true });
+  addEventListener('resize', requestRender);
+  focusTargets.forEach(element => {
+    element.addEventListener('focusin', requestRender);
+    element.addEventListener('focusout', requestRender);
+  });
+  reducedMotion.addEventListener('change', requestRender);
+  requestRender();
+}
+
+const contact = document.querySelector('#contact');
+const contactForm = contact?.querySelector('.form');
 const serviceHero = document.querySelector('.service-hero');
-if (serviceHero) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let shadeFrame = 0;
-  function renderShade() {
-    shadeFrame = 0;
+const serviceCards = document.querySelector('.service-cards');
+if (serviceHero && serviceCards && contactForm) {
+  const cards = [...serviceCards.querySelectorAll('.service-card')];
+  const animatedItems = [...cards, contactForm];
+  function renderService() {
+    if (reducedMotion.matches) {
+      serviceHero.style.removeProperty('--service-hero-shade');
+      animatedItems.forEach(clearReveal);
+      return;
+    }
     const distance = Math.max(1, Math.min(serviceHero.offsetHeight, innerHeight));
-    const progress = Math.max(0, Math.min(1, scrollY / distance));
-    serviceHero.style.setProperty('--service-hero-shade', reducedMotion.matches ? '0' : String(progress * 0.8));
+    serviceHero.style.setProperty('--service-hero-shade', String(ease(clamp(scrollY / distance))));
+    cards.forEach(card => reveal(card, 4, .55));
+    reveal(contactForm, 4, .55);
   }
-  function requestShade() {
-    if (!shadeFrame) shadeFrame = requestAnimationFrame(renderShade);
-  }
-  addEventListener('scroll', requestShade, { passive: true });
-  addEventListener('resize', requestShade);
-  reducedMotion.addEventListener('change', requestShade);
-  requestShade();
+  onScrollMotion(renderService, animatedItems);
+  installSectionGestures(serviceCards, contact, 0);
 }
 
 // Match the home page's scroll-linked movement while keeping the existing layout.
@@ -26,53 +68,53 @@ const aboutImage = document.querySelector('.about-hero__image');
 const aboutIntro = document.querySelector('.about-hero__inner');
 const aboutVisual = document.querySelector('.about-approach__visual img');
 const aboutContent = document.querySelector('.about-approach__content');
-if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let aboutFrame = 0;
-  const clamp = value => Math.max(0, Math.min(1, value));
-  const ease = value => value * value * (3 - 2 * value);
-  const rootSize = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
-  function reveal(element, distance, minimumOpacity) {
-    // Offset is read from layout rather than the transformed rectangle to avoid feedback.
-    const previousOffset = Number(element.dataset.motionOffset || 0);
-    const top = element.getBoundingClientRect().top - previousOffset;
-    const progress = ease(clamp((innerHeight - top) / Math.max(1, innerHeight * .7)));
-    const offset = (1 - progress) * distance * rootSize();
-    element.dataset.motionOffset = String(offset);
-    if (element === aboutVisual) element.parentElement.style.setProperty('--approach-glow-y', `${offset}px`);
-    element.style.transform = `translateY(${offset}px)`;
-    element.style.opacity = String(minimumOpacity + (1 - minimumOpacity) * progress);
-  }
+const approach = document.querySelector('.about-approach');
+if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent && approach && contactForm) {
   function renderAbout() {
-    aboutFrame = 0;
     if (reducedMotion.matches) {
       aboutHero.style.removeProperty('--about-hero-shade');
       aboutVisual.parentElement.style.removeProperty('--edge-glow');
       aboutVisual.parentElement.style.removeProperty('--approach-glow-y');
-      [aboutImage, aboutIntro, aboutVisual, aboutContent].forEach(element => {
-        element.style.removeProperty('transform');
-        element.style.removeProperty('opacity');
-        delete element.dataset.motionOffset;
-      });
+      [aboutImage, aboutIntro, aboutVisual, aboutContent, contactForm].forEach(clearReveal);
       return;
     }
     const progress = ease(clamp(scrollY / Math.max(1, Math.min(aboutHero.offsetHeight, innerHeight))));
     aboutHero.style.setProperty('--about-hero-shade', String(progress));
     const glowProgress = clamp((progress - .35) / .65);
     aboutVisual.parentElement.style.setProperty('--edge-glow', (Math.sin(Math.PI * glowProgress) * .35).toFixed(3));
-    reveal(aboutVisual, 4, .55);
+    const visualOffset = reveal(aboutVisual, 4, .55);
+    aboutVisual.parentElement.style.setProperty('--approach-glow-y', `${visualOffset}px`);
     reveal(aboutContent, 7, .3);
+    reveal(contactForm, 4, .55);
   }
-  function requestAbout() {
-    if (!aboutFrame) aboutFrame = requestAnimationFrame(renderAbout);
-  }
-  // Match the home page: one gesture moves between the hero and the next section.
-  const approach = document.querySelector('.about-approach');
+  onScrollMotion(renderAbout, [contactForm]);
+  installSectionGestures(approach, contact, .2);
+}
+
+// Keep the section stops in normal flow so longer content can still be scrolled.
+function installSectionGestures(middle, last, overflowAllowance) {
   let gestureTime = -Infinity;
   let transitionFrame = 0;
   let directionInFlight = 0;
   let touch = null;
-  const stop = () => approach.getBoundingClientRect().top + scrollY;
+  const sectionTop = section => section.getBoundingClientRect().top + scrollY;
+  function gestureTarget(direction) {
+    const position = scrollY;
+    const middleTop = sectionTop(middle);
+    const lastTop = sectionTop(last);
+    const lastStop = Math.min(lastTop, document.scrollingElement.scrollHeight - innerHeight);
+    const middleOverflow = lastTop - middleTop - innerHeight;
+    const middleEnd = middleOverflow > innerHeight * overflowAllowance ? lastTop - innerHeight : middleTop;
+
+    if (direction > 0) {
+      if (position < middleTop - 2) return middleTop;
+      if (position >= middleEnd - 2 && position < lastStop - 2) return lastStop;
+    } else {
+      if (position > middleEnd + 2 && position <= lastStop + 2) return middleEnd;
+      if (position > 2 && position <= middleTop + 2) return 0;
+    }
+    return null;
+  }
   function goTo(target) {
     cancelAnimationFrame(transitionFrame);
     const start = scrollY;
@@ -91,17 +133,15 @@ if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent) {
     const now = performance.now();
     const sameGesture = now - gestureTime < 220;
     gestureTime = now;
-    const end = stop();
-    if (scrollY > end + 2 && !transitionFrame) return;
     const direction = Math.sign(event.deltaY);
-    if (sameGesture || (transitionFrame && direction === directionInFlight)) { event.preventDefault(); return; }
-    const target = direction > 0 && scrollY < end - 2 ? end : direction < 0 && scrollY > 2 ? 0 : null;
+    if (transitionFrame && direction === directionInFlight) { event.preventDefault(); return; }
+    const target = gestureTarget(direction);
     if (target === null) return;
     event.preventDefault();
-    goTo(target);
+    if (!sameGesture) goTo(target);
   }, { passive: false });
   addEventListener('touchstart', event => {
-    if (reducedMotion.matches || innerWidth > 768 || event.touches.length !== 1 || document.body.classList.contains('menu-open') || event.target.closest('input, textarea, select, button, a, nav') || scrollY > stop() + 2) return;
+    if (reducedMotion.matches || event.touches.length !== 1 || document.body.classList.contains('menu-open') || event.target.closest('input, textarea, select, button, a, nav')) return;
     touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, handled: false };
   }, { passive: true });
   addEventListener('touchmove', event => {
@@ -109,9 +149,8 @@ if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent) {
     const dx = event.touches[0].clientX - touch.x;
     const dy = event.touches[0].clientY - touch.y;
     if (Math.abs(dx) > Math.abs(dy)) { touch = null; return; }
-    const end = stop();
     const direction = dy < 0 ? 1 : -1;
-    const target = direction > 0 && scrollY < end - 2 ? end : direction < 0 && scrollY > 2 ? 0 : null;
+    const target = gestureTarget(direction);
     if (target === null && !touch.handled && !transitionFrame) { touch = null; return; }
     if (event.cancelable) event.preventDefault();
     if (touch.handled || Math.abs(dy) < 10) return;
@@ -121,8 +160,4 @@ if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent) {
   }, { passive: false });
   addEventListener('touchend', () => { touch = null; }, { passive: true });
   addEventListener('touchcancel', () => { touch = null; }, { passive: true });
-  addEventListener('scroll', requestAbout, { passive: true });
-  addEventListener('resize', requestAbout);
-  reducedMotion.addEventListener('change', requestAbout);
-  requestAbout();
 }
