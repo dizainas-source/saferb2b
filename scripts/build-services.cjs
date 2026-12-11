@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, '..');
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const header = homepage.match(/<header class="header wrap">[\s\S]*?<\/header>/)[0].replace('href="#top"', 'href="index.html"');
 const contact = homepage.match(/<section class="contact"[\s\S]*?<\/section>/)[0];
-const footer = homepage.match(/<footer class="footer">[\s\S]*?<\/footer>/)[0].replace('href="#top"', 'href="index.html"');
+const footer = homepage.match(/<footer class="footer">[\s\S]*?<\/footer>\s*<a class="footer__back-to-top"[\s\S]*?<\/a>/)[0].replace('href="#top"', 'href="index.html"');
 function serviceHeroMotion({ heroHoldTime }) {
   const playbackMode = heroHoldTime ? ` data-hold-time="${heroHoldTime}"` : ' loop';
   return `<div class="service-hero__motion"><video muted playsinline${playbackMode} preload="none" data-src="assets/video/service-hero.mp4" data-playback-rate="1.25"></video></div>`;

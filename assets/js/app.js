@@ -15,13 +15,15 @@ function renderStory() {
   story.classList.toggle('story--animated', motion.matches || mobileMotion.matches);
   document.documentElement.classList.toggle('has-mobile-story', mobileMotion.matches);
   if (mobileMotion.matches) {
+    story.style.removeProperty('--story-extra-height');
     [visual, hero, services, contact].forEach((element) => element.style.removeProperty('transform'));
     services.style.removeProperty('opacity');
     const distance = Math.max(1, innerHeight * .6);
     const raw = Math.max(0, Math.min(1, -story.getBoundingClientRect().top / distance));
     const progress = raw;
     services.inert = progress < .85;
-    const servicesTop = Math.max(0, Math.min(innerHeight * .4305, innerHeight - services.offsetHeight - 16));
+    const bottomSpace = parseFloat(getComputedStyle(services).rowGap) || 32;
+    const servicesTop = Math.max(0, Math.min(innerHeight * .4305, innerHeight - services.offsetHeight - bottomSpace));
     const visualWidth = visual.offsetWidth;
     // Fit the towers above the copy when there is less vertical room.
     const finalScale = Math.min(732 / 936, Math.max(.25, (servicesTop - 24) / (.34 * visualWidth)));
@@ -41,14 +43,23 @@ function renderStory() {
     const contactDistance = Math.max(1, story.offsetHeight - innerHeight * .25 - distance);
     const second = Math.max(0, Math.min(1, (scroll - distance) / contactDistance));
     const glow = Math.max(Math.sin(Math.PI * progress), Math.sin(Math.PI * second));
-    const contactOffset = 96 * (1 - second);
+    let contactOffset = 96 * (1 - second);
     story.style.setProperty('--mobile-contact-offset', `${contactOffset}px`);
     contact.style.setProperty('--mobile-contact-offset', `${contactOffset}px`);
+    if (progress >= .99) {
+      const lastButton = services.querySelector('article:last-child .button');
+      const desiredGap = parseFloat(getComputedStyle(contact).paddingTop) || 0;
+      const currentGap = contact.getBoundingClientRect().top - lastButton.getBoundingClientRect().bottom;
+      contactOffset += Math.max(0, desiredGap - currentGap);
+      story.style.setProperty('--mobile-contact-offset', `${contactOffset}px`);
+      contact.style.setProperty('--mobile-contact-offset', `${contactOffset}px`);
+    }
     footer.style.marginTop = `${contactOffset}px`;
     visual.style.setProperty('--edge-glow', (glow * .7).toFixed(3));
     return;
   }
   if (!motion.matches) {
+    story.style.removeProperty('--story-extra-height');
     [visual, hero, services, contact, footer].forEach((element) => element.style.removeProperty('transform'));
     services.style.removeProperty('opacity');
     services.inert = false;
@@ -57,32 +68,36 @@ function renderStory() {
     story.style.removeProperty('--story-progress');
     return;
   }
-  const distance = Math.max(1, story.offsetHeight - innerHeight);
+  const serviceStyles = getComputedStyle(services);
+  const stacked = serviceStyles.getPropertyValue('--services-stacked').trim() === '1';
+  const bottomSpace = stacked ? parseFloat(serviceStyles.rowGap) || 32 : 16;
+  const extraSpace = Math.max(0, innerHeight - innerWidth * 1080 / 1920);
+  const freeSpace = innerHeight - services.offsetTop - services.offsetHeight - bottomSpace;
+  const artOffset = Math.min(freeSpace, extraSpace * .5, Math.max(0, freeSpace - 80));
+  const visualWidth = visual.offsetWidth;
+  const visualLeft = visual.offsetLeft;
+  const stackedArtWidth = Math.min(visualWidth * 1920 / 1800, innerHeight * 1.05, 732 + Math.max(0, innerWidth - 768) * .69);
+  const artWidth = stacked ? stackedArtWidth : parseFloat(serviceStyles.width) * 1920 / 1020;
+  const artTop = stacked
+    ? Math.max(services.offsetTop - artWidth * .48, -artWidth * .08 - artOffset)
+    : -artWidth * 248 / 1920;
+  // Keep the first heading at the same relative point on the artwork at every width.
+  const serviceOffset = stacked ? artTop + artOffset + artWidth * .5 - services.offsetTop : artOffset;
+  const extraHeight = stacked ? Math.max(0, services.offsetTop + serviceOffset + services.offsetHeight + bottomSpace - innerHeight) : 0;
+  story.style.setProperty('--story-extra-height', `${extraHeight}px`);
+  const stage = story.querySelector('.story__stage');
+  const distance = Math.max(1, story.offsetHeight - stage.offsetHeight);
   const scroll = -story.getBoundingClientRect().top;
   const progress = Math.max(0, Math.min(1, scroll / distance));
   story.style.setProperty('--story-progress', progress);
-  const serviceStyles = getComputedStyle(services);
-  const stacked = serviceStyles.getPropertyValue('--services-stacked').trim() === '1';
-  const visualWidth = visual.offsetWidth;
-  const visualLeft = visual.offsetLeft;
   // Move the art and copy together when the viewport has less room below them.
-  const extraSpace = Math.max(0, innerHeight - innerWidth * 1080 / 1920);
-  const freeSpace = innerHeight - services.offsetTop - services.offsetHeight - 16;
-  const serviceOffset = Math.min(freeSpace, extraSpace * .5, Math.max(0, freeSpace - 80));
   const verticalOffset = serviceOffset * progress;
   const heroOffset = innerWidth <= 1440 ? 0 : extraSpace * .5 * (1 - progress);
-  // The desktop grid is 1020px wide on the 1920px service artwork in Figma.
-  // Leave room for the tower peaks above the stacked services on shorter screens.
-  const stackedArtLimit = Math.max(1, (services.offsetTop + serviceOffset - 32) / .34);
-  const artWidth = stacked
-    ? Math.min(visualWidth * 1920 / 1800, stackedArtLimit)
-    : parseFloat(serviceStyles.width) * 1920 / 1020;
   const scale = 1 + (artWidth / visualWidth - 1) * progress;
   const artX = (innerWidth - artWidth) / 2 - visualLeft - .0005 * innerWidth;
   // In the stacked layout, fade the base of the towers behind the first service.
-  const artTop = stacked ? services.offsetTop - artWidth * .48 : -artWidth * 248 / 1920;
   const artY = artTop - visual.offsetTop;
-  visual.style.transform = `translate(${artX * progress}px, ${artY * progress + verticalOffset + heroOffset}px) scale(${scale})`;
+  visual.style.transform = `translate(${artX * progress}px, ${artY * progress + artOffset * progress + heroOffset}px) scale(${scale})`;
   hero.style.transform = `translateY(${-718 / 1080 * innerHeight * progress}px)`;
   const horizontalOffset = stacked ? 0 : (1 - progress) * (visualLeft + visualWidth / 2 - innerWidth / 2);
   services.style.transform = `translate(calc(-50% + ${horizontalOffset}px), ${(1 - progress) * innerWidth * 1072 / 1920 + verticalOffset}px)`;
@@ -93,8 +108,15 @@ function renderStory() {
   const glow = Math.max(Math.sin(Math.PI * progress), Math.sin(Math.PI * second));
   visual.style.setProperty('--edge-glow', (glow * .7).toFixed(3));
   const contactOffset = (234 - 301 * second) / 1080 * innerHeight;
-  const contactPosition = `calc(${contactOffset}px + var(--home-contact-spacing, 0rem))`;
+  let contactPosition = `calc(${contactOffset}px + var(--home-contact-spacing, 0rem))`;
   contact.style.transform = `translateY(${contactPosition})`;
+  if (stacked && progress >= .99) {
+    const lastButton = services.querySelector('article:last-child .button');
+    const desiredGap = parseFloat(getComputedStyle(contact).paddingTop) || 0;
+    const currentGap = contact.getBoundingClientRect().top - lastButton.getBoundingClientRect().bottom;
+    contactPosition = `calc(${contactOffset + Math.max(0, desiredGap - currentGap)}px + var(--home-contact-spacing, 0rem))`;
+    contact.style.transform = `translateY(${contactPosition})`;
+  }
   footer.style.marginTop = contactPosition;
 }
 
@@ -111,7 +133,7 @@ function storyStops() {
     const servicesStop = start + innerHeight * .6;
     return [start, servicesStop, start + story.offsetHeight - innerHeight * .25];
   }
-  const servicesStop = start + Math.max(1, story.offsetHeight - innerHeight);
+  const servicesStop = start + Math.max(1, story.offsetHeight - story.querySelector('.story__stage').offsetHeight);
   return [start, servicesStop, servicesStop + 647 / 1080 * innerHeight];
 }
 

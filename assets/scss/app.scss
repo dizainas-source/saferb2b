@@ -141,7 +141,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   .header__menu[aria-expanded="true"] svg path:nth-child(1) { transform: translateY(.5rem) rotate(45deg); }
   .header__menu[aria-expanded="true"] svg path:nth-child(2) { opacity: 0; }
   .header__menu[aria-expanded="true"] svg path:nth-child(3) { transform: translateY(-.5rem) rotate(-45deg); }
-  .header nav { display: flex; position: fixed; z-index: 4; inset: 0; padding: 7.5rem 1.5rem 1rem; overflow-y: auto; background: var(--color-alias-surface-dark); flex-direction: column; align-items: stretch; gap: 0; visibility: hidden; opacity: 0; transform: translateY(-1rem); pointer-events: none; transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
+  .header nav { display: flex; position: fixed; z-index: 4; inset: 0; padding: 7.5rem var(--layout-wrap-gutter, var(--layout-page-gutter)) 1rem; overflow-y: auto; background: linear-gradient(to top, var(--color-semantic-secondary-800), var(--color-alias-surface-dark) 72%); flex-direction: column; align-items: stretch; gap: 0; visibility: hidden; opacity: 0; transform: translateY(-1rem); pointer-events: none; transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
   .header nav.is-open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; transition-delay: 0s; }
   .header nav a { @include type.type-subheading-l-400; display: flex; align-items: center; min-height: 4rem; flex-shrink: 0; }
 }
@@ -151,7 +151,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 
 /* Contact and footer: Figma 8191:9384 / 8303:20477. */
 .contact__intro > p { margin: 0; }
-.contact__details { gap: 5rem; margin-top: 4rem; }
+.contact__details { flex-wrap: wrap; column-gap: 5rem; row-gap: 2rem; margin-top: 4rem; }
 .contact__details small {; }
 .contact__details a {; color: var(--color-semantic-primary-50); white-space: nowrap; }
 .form__row { gap: 2rem; align-items: start; }
@@ -195,6 +195,10 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .footer nav div { width: 16.25rem; gap: .5rem; color: var(--color-alias-text-primary); }
 .footer nav strong { color: var(--color-semantic-primary-300); }
 .footer small { padding-top: 1.5rem; }
+.footer__back-to-top { position: fixed; z-index: 4; right: .75rem; bottom: 2rem; display: inline-flex; align-items: center; justify-content: center; width: clamp(1.75rem, calc(1.75rem + (100vw - 24.375rem) * .012685), 2.5rem); height: clamp(1.75rem, calc(1.75rem + (100vw - 24.375rem) * .012685), 2.5rem); border: 1px solid color-mix(in srgb, var(--color-semantic-primary-700) 45%, transparent); border-radius: 50%; background: var(--color-semantic-secondary-800); opacity: .8; transition: opacity .2s ease, visibility .2s ease; }
+.footer__back-to-top img { width: .3643rem; height: .5518rem; transform: rotate(-90deg); filter: brightness(0) invert(90%); }
+.back-to-top-ready .footer__back-to-top:not(.is-visible), .menu-open .footer__back-to-top { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (hover: hover) { .footer__back-to-top:hover { background: var(--color-semantic-primary-800); opacity: 1; } }
 @media (min-width: 60.001rem) and (max-width: 75rem) {
   .footer__inner { grid-template-columns: minmax(35rem, 1fr) minmax(0, 1fr); column-gap: 2rem; }
   .footer nav { gap: 1.5rem; }
@@ -204,6 +208,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 @media (max-width: 60rem) { .contact__layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .contact__details { flex-wrap: wrap; gap: 2rem; } .footer__inner { column-gap: 2rem; grid-template-columns: 1fr; } .footer nav { gap: 1.5rem; } .footer nav div { width: auto; } }
 @media (max-width: 48rem) {
   .contact { padding-block: var(--layout-section-space); background: linear-gradient(93.021deg, var(--color-alias-surface-dark2) 38.641%, var(--color-alias-surface-dark) 102.77%); }
+  .story + .contact { padding-block: 4rem; }
   .contact__layout { gap: 3rem; }
   .contact h2 { margin-bottom: 1rem; }
   .contact .contact__intro h2 span { line-height: 2.75rem; }
@@ -215,6 +220,8 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   .contact__details small {; }
   .form { gap: 1.5rem; }.form h3 {; margin-bottom: .5rem; }
   .form__row { gap: 1.5rem; }.form label {; }
+  .form__field .form__error { display: none; }
+  .form__field :user-invalid + .form__error { display: block; }
   .form input, .form textarea {; }
   .form textarea { height: 5.3125rem; min-height: 5.3125rem; }
   .form > .form__field { margin-bottom: .5rem; }.form .button { width: 100%; height: 3rem; min-height: 3rem; }
@@ -788,7 +795,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   .has-mobile-story .story__hero { transform: translateY(var(--mobile-hero-y, 0px)) !important; }
   .has-mobile-story .hero { min-height: 0; height: auto; padding: 1rem 0 0; gap: 1rem; }
   .has-mobile-story .hero .button { width: 12.5rem; height: 3rem; min-height: 3rem; margin-top: 1rem; }
-  .has-mobile-story .services { position: absolute; top: var(--mobile-services-top, 43.05%); left: 50%; width: min(20.25rem, calc(100% - 2rem)); padding: 0; gap: clamp(1.5rem, calc(1.5rem + (100dvh - 40rem) * .075), 3rem); transform: translate(-50%, var(--mobile-services-y, 100dvh)) !important; opacity: var(--mobile-services-opacity, 0); }
+  .has-mobile-story .services { position: absolute; top: var(--mobile-services-top, 43.05%); left: 50%; width: min(20.25rem, calc(100% - 2rem)); padding: 0; gap: clamp(2rem, calc(1.125rem + 4.5vw), 4rem); transform: translate(-50%, var(--mobile-services-y, 100dvh)) !important; opacity: var(--mobile-services-opacity, 0); }
   .has-mobile-story .services h2 { margin-bottom: .75rem; }
   .has-mobile-story .contact { transform: translateY(var(--mobile-contact-offset, 0px)) !important; }
 
@@ -803,30 +810,18 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   .story__hero .hero .button { width: 13.75rem; min-height: 3.125rem; height: 3.125rem; }
   .story__visual { width: 95.66vw; }
 }
+@media (min-width: 60.0625rem) {
+  .story__hero .hero p { max-width: min(43.75rem, calc(52vw - var(--layout-wrap-gutter))); }
+}
+@media (60.0625rem <= width < 83.5rem) {
+  .story__visual { left: calc(29.74vw + clamp(0rem, (83.5rem - 100vw) * .36, 8rem)); }
+  .story__hero .hero p { max-width: min(43.75rem, calc(48vw - var(--layout-wrap-gutter))); }
+}
 @media (min-width: 48.0625rem) and (max-width: 60rem) {
   .story__hero .hero { height: clamp(22rem, 31.0737dvh, 27rem); gap: 1.5rem; }
   .story__hero .hero p { max-width: 40.625rem; }
   .story__hero .hero .button { margin-top: .5rem; }
-  .story__visual { width: 157.554vw; left: -28.777vw; top: 51.08vw; }
-}
-
-@media (48rem < width <= 60rem) {
-  .story--animated .story__stage::before {
-    --hero-cover-opacity: calc(1 - var(--story-progress, 0));
-    content: '';
-    position: absolute;
-    z-index: 1;
-    inset: 44vw 0 auto;
-    height: 20.389vw;
-    background: linear-gradient(to bottom,
-      transparent,
-      color-mix(in srgb, var(--color-alias-surface-dark) 55%, transparent) 21%,
-      var(--color-alias-surface-dark) 34%,
-      color-mix(in srgb, var(--color-alias-surface-dark) 65%, transparent) 62%,
-      transparent);
-    opacity: calc(var(--hero-cover-opacity) * var(--hero-cover-opacity));
-    pointer-events: none;
-  }
+  .story__visual { --tablet-visual-width: clamp(62rem, 135vw, 81rem); width: var(--tablet-visual-width); left: calc((100vw - var(--tablet-visual-width)) / 2); top: clamp(19rem, 38vw, 23rem); }
 }
 
 // The service artwork spans 94rem at 1336px and reaches the viewport width at 1920px.
@@ -848,11 +843,13 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 }
 
 @media (48rem < width < 83.5rem) {
+  .story--animated { height: calc(190dvh + var(--story-extra-height, 0px)); }
+  .story--animated .story__stage { height: calc(100dvh + var(--story-extra-height, 0px)); }
   .story .services {
     --services-stacked: 1;
-    width: min(calc(100% - 3rem), 46.125rem);
+    width: min(calc(100% - 3rem), 27rem);
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2.5rem, calc(2.5rem + (100dvh - 40rem) * .075), 3.5rem);
+    gap: clamp(2rem, calc(1.125rem + 4.5vw), 4rem);
   }
 
 }
@@ -897,4 +894,42 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
       gap: 2rem;
     }
   }
+}
+
+@media (width < 83.5rem) {
+  .story:not(.story--animated) .services { gap: clamp(2rem, calc(1.125rem + 4.5vw), 4rem); padding-bottom: clamp(2rem, calc(1.125rem + 4.5vw), 4rem); }
+}
+
+// Shared footer: keep the tablet and desktop layouts consistent on every page.
+@media (48rem < width < 70rem) {
+  .footer .footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+    min-height: 30.75rem;
+    padding-block: 2rem 4rem;
+  }
+  .footer .footer__brand-heading { width: 100%; }
+  .footer .footer__brand-heading p { flex: 1; }
+  .footer nav { width: 100%; flex-direction: row; gap: 1.5rem; margin-top: 0; }
+  .footer nav div { flex: 1 1 0; min-width: 0; width: auto; gap: .5rem; }
+  .footer small { padding-top: 0; }
+  .footer .footer__inner nav { margin-top: 0; }
+  .footer .footer__inner nav div { line-height: 1.25rem; }
+  .footer .footer__inner nav strong { line-height: 1.125rem; }
+  .footer .footer__inner small { padding-top: 0; line-height: 1.25rem; }
+  .footer .footer__visual { top: auto; right: 0; bottom: 0; width: 32.175rem; height: 14.625rem; }
+  .footer .footer__visual-image { width: 66.83625rem; top: -15.6rem; }
+  .footer .footer__visual-cover { height: 8.385rem; }
+  .footer .footer__visual-cover-top { height: 6.09375rem; }
+}
+
+@media (70rem <= width < 100rem) {
+  .footer .footer__inner { grid-template-columns: minmax(35rem, 1fr) minmax(0, 1fr); column-gap: 3rem; }
+  .footer nav { width: 100%; gap: 1.5rem; }
+  .footer nav div { flex: 1 1 0; min-width: 0; width: auto; }
+}
+
+@media (70rem <= width <= 90rem) {
+  .footer .footer__inner { min-height: 21rem; padding-block: 2.5rem 3rem; }
 }

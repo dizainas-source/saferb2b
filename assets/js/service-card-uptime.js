@@ -5,10 +5,9 @@ function makeUptime(plate){
   const clamp=x=>max(0,min(1,x)),blend=(a,b,f)=>a+(b-a)*f;
   const smooth=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
   const bump=(t,center,sigma)=>exp(-(((t-center)/sigma)**2));
-  // The repeated attempts weaken, then fall silent before ignition.
+  // One smooth dimming leads directly into ignition.
   const cycle=[
-    [0,1],[.14,.99],[.53,.215],[.81,.735],[.94,.665],[1.26,.072],
-    [1.50,.358],[1.58,.31],[1.84,.018],[2.12,.012],[2.24,.012],
+    [0,1],[.14,.99],[2.12,.012],[2.24,.012],
     [2.55,1],[3.52,1],[4.28,.884],[5.19,1],[5.75,.978],[6,1]
   ];
   function power(t){
@@ -92,9 +91,7 @@ function makeUptime(plate){
     c.clearRect(0,0,W,H);c.drawImage(plate,0,0,W,H);
     shadow(c,t);
     c.globalCompositeOperation='lighter';
-    // Two diminishing attempts at the front conductor.
-    const tries=.51*bump(t,.805,.15)+.37*bump(t,1.50,.117);
-    const ambient=tries+.14*bump(t,5.19,.36)+.047*bump(t,3.35,.34);
+    const ambient=.14*bump(t,5.19,.36)+.047*bump(t,3.35,.34);
     if(ambient>.002){
       glow(c,681.7,147,69,69,'83,154,255',.5*ambient);
       glow(c,681.7,147,23,23,'172,227,255',.49*ambient);
@@ -163,8 +160,13 @@ if (canvas && base && card && stillCanvas) {
     function tick(now) {
       if (!active) return;
       if (!started) started = now;
-      // Start near the first dimming so the interaction responds immediately.
-      animation.draw(ctx, .1 + (now - started) / 1000);
+      // Shorten the dimming attempts while keeping ignition and its glow unchanged.
+      const ignition = 2.24;
+      const fasterDimming = .8;
+      const cycle = animation.duration - ignition + fasterDimming;
+      const elapsed = (.1 + (now - started) / 1000) % cycle;
+      const time = elapsed < fasterDimming ? elapsed * 1.5 : ignition + elapsed - fasterDimming;
+      animation.draw(ctx, time);
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);

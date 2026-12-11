@@ -38,3 +38,19 @@
   });
   matchMedia('(min-width: 75.0625rem)').addEventListener('change', event => { if (event.matches) setOpen(false); });
 })();
+
+const backToTop = document.querySelector('.footer__back-to-top');
+if (backToTop) {
+  document.documentElement.classList.add('back-to-top-ready');
+  const updateBackToTop = () => {
+    const scrollable = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    backToTop.classList.toggle('is-visible', scrollable > 0 && scrollY >= scrollable * .45);
+  };
+  addEventListener('scroll', updateBackToTop, { passive: true });
+  addEventListener('resize', updateBackToTop);
+  backToTop.addEventListener('click', event => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+  updateBackToTop();
+}
