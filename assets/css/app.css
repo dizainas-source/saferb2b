@@ -1208,6 +1208,43 @@ input::placeholder, textarea::placeholder {
   position: relative;
 }
 
+.header.header--floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  isolation: isolate;
+  animation: header-reveal 0.2s ease-out;
+}
+
+@keyframes header-reveal {
+  from {
+    top: -0.75rem;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header.header--floating {
+    animation: none;
+  }
+}
+.header--floating::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--color-alias-surface-dark);
+}
+
 .header__right {
   display: flex;
   align-items: center;
@@ -1647,9 +1684,9 @@ input::placeholder, textarea::placeholder {
   justify-content: center;
   width: clamp(1.75rem, 1.75rem + (100vw - 24.375rem) * 0.012685, 2.5rem);
   height: clamp(1.75rem, 1.75rem + (100vw - 24.375rem) * 0.012685, 2.5rem);
-  border: 1px solid color-mix(in srgb, var(--color-semantic-primary-700) 45%, transparent);
+  border: 0;
   border-radius: 50%;
-  background: var(--color-semantic-secondary-800);
+  background: color-mix(in srgb, var(--color-semantic-primary-700) 40%, var(--color-semantic-secondary-800));
   opacity: 0.8;
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
@@ -2380,7 +2417,7 @@ input::placeholder, textarea::placeholder {
   opacity: 0;
 }
 
-.service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas {
+.service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__ai-still, .service-card__ai-canvas {
   transition: opacity 0.35s ease;
 }
 
@@ -2392,17 +2429,33 @@ input::placeholder, textarea::placeholder {
   max-width: none;
 }
 
-.service-card__image--uptime {
+.service-card__image--uptime, .service-card__image--ai {
   mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%);
   mask-composite: intersect;
 }
 
-.service-card__image--uptime .service-card__uptime-base, .service-card__uptime-still, .service-card__uptime-canvas {
+.service-card__image--uptime .service-card__uptime-base, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__image--ai .service-card__ai-base, .service-card__ai-still, .service-card__ai-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
+}
+
+.service-card__ai-still, .service-card__ai-canvas {
+  mix-blend-mode: screen;
+}
+
+.service-card__ai-canvas {
+  opacity: 0;
+}
+
+.service-card.is-ai-active .service-card__ai-still {
+  opacity: 0;
+}
+
+.service-card.is-ai-active .service-card__ai-canvas {
+  opacity: 1;
 }
 
 .service-card__uptime-canvas {
@@ -2418,7 +2471,7 @@ input::placeholder, textarea::placeholder {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas {
+  .service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__ai-still, .service-card__ai-canvas {
     transition: none;
   }
 }
@@ -3070,14 +3123,37 @@ input::placeholder, textarea::placeholder {
     aspect-ratio: 2/1;
   }
   .about-approach__visual img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    inset: -13.5% auto auto -23.165%;
+    width: 146.33%;
+    height: auto;
     mask-image: none;
   }
+  .about-approach__visual::before, .about-approach__visual::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .about-approach__visual::before {
+    top: 0.1667%;
+    width: 100%;
+    height: 6.833%;
+    background: url("../images/about-approach-figma-top.png") center/100% 100% no-repeat;
+  }
   .about-approach__visual::after {
-    display: none;
+    display: block;
+    top: auto;
+    bottom: 0;
+    width: 111.083%;
+    height: 33%;
+    aspect-ratio: auto;
+    background: url("../images/about-approach-figma-bottom.png") center/100% 100% no-repeat;
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 1;
+    transform: scaleY(-1);
+    mask-image: none;
   }
   .about-approach__details {
     grid-row: 3;
@@ -3086,6 +3162,23 @@ input::placeholder, textarea::placeholder {
   .about-approach__card {
     --about-card-angle: 37.251deg;
     padding: 1.5rem;
+  }
+}
+@media (60rem < width < 90rem) {
+  .about-hero__inner p {
+    width: min(43.75rem, 48vw - var(--layout-content-gutter));
+  }
+  .about-hero__image {
+    left: calc(28.982% + clamp(0rem, (83.5rem - 100vw) * 0.36, 8rem));
+  }
+}
+@media (max-width: 35rem) {
+  .about-hero {
+    --about-mobile-art-shift: clamp(0rem, (35rem - 100vw) * .4, 6rem);
+    min-height: calc(clamp(40rem, 40rem + (100vw - 24.375rem) * 0.774774775, 61.5rem) + var(--about-mobile-art-shift));
+  }
+  .about-hero__image {
+    top: calc(clamp(3.9125rem, 9.7625rem - (100vw - 24.375rem) * 0.210810811, 9.7625rem) + var(--about-mobile-art-shift));
   }
 }
 @media (max-width: 48rem) {
@@ -3162,6 +3255,33 @@ input::placeholder, textarea::placeholder {
 @media (max-width: 75rem) and (prefers-reduced-motion: reduce) {
   .header nav, .header__menu svg path {
     transition: none;
+  }
+}
+.header.header--floating {
+  height: 5rem;
+  padding-top: 0;
+}
+
+.header.header--floating .brand img {
+  width: 8.5rem;
+  height: 4.5rem;
+}
+
+@media (max-width: 75rem) {
+  .header.header--floating {
+    height: 4.5rem;
+  }
+  .header.header--floating .brand img {
+    width: 6.8rem;
+    height: 4rem;
+  }
+  .header.header--floating .header__menu {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  .header.header--floating .header__menu svg {
+    width: 1.5rem;
+    height: 1.5rem;
   }
 }
 @media (min-width: 48.0625rem) and (max-width: 90rem) {
@@ -3368,5 +3488,31 @@ input::placeholder, textarea::placeholder {
   .footer .footer__inner {
     min-height: 21rem;
     padding-block: 2.5rem 3rem;
+  }
+}
+@media (width > 48rem) {
+  .footer .footer__visual {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: clamp(24rem, 24rem + (100vw - 48rem) * 0.204225, 31.25rem);
+    height: auto;
+    aspect-ratio: 2.2;
+  }
+  .footer .footer__visual-image {
+    left: 0;
+    top: -106.6667%;
+    width: 207.7273%;
+  }
+  .footer .footer__visual-cover {
+    height: 57.3333%;
+  }
+  .footer .footer__visual-cover-top {
+    height: 41.6667%;
+  }
+}
+@media (min-width: 83.5rem) {
+  .footer .footer__visual {
+    width: clamp(31.25rem, 31.25rem + (100vw - 83.5rem) * 0.274, 41.25rem);
   }
 }

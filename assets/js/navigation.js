@@ -48,7 +48,7 @@ const heroExitScroll = hero => Math.max(0, hero.getBoundingClientRect().bottom +
 
 if (serviceHero && serviceCards && contactForm) {
   const cards = [...serviceCards.querySelectorAll('.service-card')];
-  const animateForm = !document.body.classList.contains('service-page--saferai');
+  const animateForm = document.body.classList.contains('service-page--safercode');
   const animatedItems = animateForm ? [...cards, contactForm] : cards;
   function renderService() {
     if (reducedMotion.matches) {

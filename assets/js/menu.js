@@ -39,6 +39,44 @@
   matchMedia('(min-width: 75.0625rem)').addEventListener('change', event => { if (event.matches) setOpen(false); });
 })();
 
+// Reveal the existing header when scrolling back up, even on the animated homepage.
+(() => {
+  const header = document.querySelector('.header');
+  if (!header) return;
+  const placeholder = document.createElement('div');
+  placeholder.setAttribute('aria-hidden', 'true');
+  let lastScroll = window.scrollY;
+
+  function restoreHeader() {
+    if (!header.classList.contains('header--floating')) return;
+    header.classList.remove('header--floating');
+    header.style.removeProperty('--layout-wrap-gutter');
+    placeholder.replaceWith(header);
+  }
+
+  function floatHeader() {
+    if (header.classList.contains('header--floating')) return;
+    const height = header.getBoundingClientRect().height;
+    const gutter = getComputedStyle(header).getPropertyValue('--layout-wrap-gutter');
+    placeholder.style.height = `${height}px`;
+    header.before(placeholder);
+    if (gutter.trim()) header.style.setProperty('--layout-wrap-gutter', gutter);
+    header.classList.add('header--floating');
+    document.body.append(header);
+  }
+
+  addEventListener('scroll', () => {
+    const current = Math.max(0, window.scrollY);
+    const delta = current - lastScroll;
+    if (current <= header.offsetHeight) restoreHeader();
+    else if (!document.body.classList.contains('menu-open') && !header.querySelector('.language-switch[open]')) {
+      if (delta < -1) floatHeader();
+      else if (delta > 1) restoreHeader();
+    }
+    lastScroll = current;
+  }, { passive: true });
+})();
+
 const backToTop = document.querySelector('.footer__back-to-top');
 if (backToTop) {
   document.documentElement.classList.add('back-to-top-ready');

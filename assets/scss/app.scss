@@ -80,6 +80,10 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 
 /* Heading: Figma 8261:1247, with the mobile component 8261:1452. */
 .header { position: relative; }
+.header.header--floating { position: fixed; top: 0; left: 0; right: 0; z-index: 100; isolation: isolate; animation: header-reveal .2s ease-out; }
+@keyframes header-reveal { from { top: -.75rem; opacity: 0; } to { top: 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .header.header--floating { animation: none; } }
+.header--floating::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--color-alias-surface-dark); }
 .header__right { display: flex; align-items: center; gap: 5rem; }
 .header nav {; color: var(--color-alias-text-inverse); }
 .header__menu { display: none; }
@@ -195,7 +199,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .footer nav div { width: 16.25rem; gap: .5rem; color: var(--color-alias-text-primary); }
 .footer nav strong { color: var(--color-semantic-primary-300); }
 .footer small { padding-top: 1.5rem; }
-.footer__back-to-top { position: fixed; z-index: 4; right: .75rem; bottom: 2rem; display: inline-flex; align-items: center; justify-content: center; width: clamp(1.75rem, calc(1.75rem + (100vw - 24.375rem) * .012685), 2.5rem); height: clamp(1.75rem, calc(1.75rem + (100vw - 24.375rem) * .012685), 2.5rem); border: 1px solid color-mix(in srgb, var(--color-semantic-primary-700) 45%, transparent); border-radius: 50%; background: var(--color-semantic-secondary-800); opacity: .8; transition: opacity .2s ease, visibility .2s ease; }
+.footer__back-to-top { position: fixed; z-index: 4; right: .75rem; bottom: 2rem; display: inline-flex; align-items: center; justify-content: center; width: clamp(1.75rem, calc(1.75rem + (100vw - 24.375rem) * .012685), 2.5rem); height: clamp(1.75rem, calc(1.75rem + (100vw - 24.375rem) * .012685), 2.5rem); border: 0; border-radius: 50%; background: color-mix(in srgb, var(--color-semantic-primary-700) 40%, var(--color-semantic-secondary-800)); opacity: .8; transition: opacity .2s ease, visibility .2s ease; }
 .footer__back-to-top img { width: .3643rem; height: .5518rem; transform: rotate(-90deg); filter: brightness(0) invert(90%); }
 .back-to-top-ready .footer__back-to-top:not(.is-visible), .menu-open .footer__back-to-top { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (hover: hover) { .footer__back-to-top:hover { background: var(--color-semantic-primary-800); opacity: 1; } }
@@ -429,14 +433,18 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-card__image img { position: absolute; width: 223.84%; max-width: none; height: auto; left: -25.13%; top: -17%; }
 .service-card__image--safercode .service-card__static, .service-card__rim { position: absolute; width: auto; height: 108%; aspect-ratio: 2048 / 1583; left: calc(50% - .6443%); top: -4.67%; transform: translateX(-50%); mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%); mask-composite: intersect; }
 .service-card__rim { opacity: 0; }
-.service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas { transition: opacity .35s ease; }
+.service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__ai-still, .service-card__ai-canvas { transition: opacity .35s ease; }
 .service-card__rim img, .service-card__shield { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.service-card__image--uptime { mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%); mask-composite: intersect; }
-.service-card__image--uptime .service-card__uptime-base, .service-card__uptime-still, .service-card__uptime-canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.service-card__image--uptime, .service-card__image--ai { mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%); mask-composite: intersect; }
+.service-card__image--uptime .service-card__uptime-base, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__image--ai .service-card__ai-base, .service-card__ai-still, .service-card__ai-canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.service-card__ai-still, .service-card__ai-canvas { mix-blend-mode: screen; }
+.service-card__ai-canvas { opacity: 0; }
+.service-card.is-ai-active .service-card__ai-still { opacity: 0; }
+.service-card.is-ai-active .service-card__ai-canvas { opacity: 1; }
 .service-card__uptime-canvas { opacity: 0; }
 .service-card.is-uptime-active .service-card__uptime-still { opacity: 0; }
 .service-card.is-uptime-active .service-card__uptime-canvas { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__ai-still, .service-card__ai-canvas { transition: none; } }
 .service-card.is-rim-active .service-card__static { opacity: 0; }
 .service-card.is-rim-active .service-card__rim { opacity: 1; }
 @media (max-width: 60rem) { .service-cards { gap: 1.5rem; } .service-card { padding: 2rem; } }
@@ -765,15 +773,50 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   .about-approach__intro { grid-row: 1; gap: 1.25rem; }
   .about-approach__visual { grid-row: 2; aspect-ratio: 2 / 1; }
   .about-approach__visual img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    inset: -13.5% auto auto -23.165%;
+    width: 146.33%;
+    height: auto;
     mask-image: none;
   }
-  .about-approach__visual::after { display: none; }
+  .about-approach__visual::before, .about-approach__visual::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .about-approach__visual::before {
+    top: .1667%;
+    width: 100%;
+    height: 6.833%;
+    background: url('../images/about-approach-figma-top.png') center / 100% 100% no-repeat;
+  }
+  .about-approach__visual::after {
+    display: block;
+    top: auto;
+    bottom: 0;
+    width: 111.083%;
+    height: 33%;
+    aspect-ratio: auto;
+    background: url('../images/about-approach-figma-bottom.png') center / 100% 100% no-repeat;
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 1;
+    transform: scaleY(-1);
+    mask-image: none;
+  }
   .about-approach__details { grid-row: 3; gap: 1.5rem; }
   .about-approach__card { --about-card-angle: 37.251deg; padding: 1.5rem; }
+}
+
+@media (60rem < width < 90rem) {
+  .about-hero__inner p { width: min(43.75rem, calc(48vw - var(--layout-content-gutter))); }
+  .about-hero__image { left: calc(28.982% + clamp(0rem, (83.5rem - 100vw) * .36, 8rem)); }
+}
+
+@media (max-width: 35rem) {
+  .about-hero { --about-mobile-art-shift: clamp(0rem, (35rem - 100vw) * .4, 6rem); min-height: calc(clamp(40rem, calc(40rem + (100vw - 24.375rem) * .774774775), 61.5rem) + var(--about-mobile-art-shift)); }
+  .about-hero__image { top: calc(clamp(3.9125rem, calc(9.7625rem - (100vw - 24.375rem) * .210810811), 9.7625rem) + var(--about-mobile-art-shift)); }
 }
 
 @media (max-width: 48rem) {
@@ -802,6 +845,15 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 }
 
 @media (max-width: 75rem) and (prefers-reduced-motion: reduce) { .header nav, .header__menu svg path { transition: none; } }
+
+.header.header--floating { height: 5rem; padding-top: 0; }
+.header.header--floating .brand img { width: 8.5rem; height: 4.5rem; }
+@media (max-width: 75rem) {
+  .header.header--floating { height: 4.5rem; }
+  .header.header--floating .brand img { width: 6.8rem; height: 4rem; }
+  .header.header--floating .header__menu { min-width: 2.75rem; min-height: 2.75rem; }
+  .header.header--floating .header__menu svg { width: 1.5rem; height: 1.5rem; }
+}
 
 // Home hero: Figma 8516:1288 and 8516:1525 responsive anchors.
 @media (min-width: 48.0625rem) and (max-width: 90rem) {
@@ -932,4 +984,14 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 
 @media (70rem <= width <= 90rem) {
   .footer .footer__inner { min-height: 21rem; padding-block: 2.5rem 3rem; }
+}
+
+@media (width > 48rem) {
+  .footer .footer__visual { top: auto; right: 0; bottom: 0; width: clamp(24rem, calc(24rem + (100vw - 48rem) * .204225), 31.25rem); height: auto; aspect-ratio: 2.2; }
+  .footer .footer__visual-image { left: 0; top: -106.6667%; width: 207.7273%; }
+  .footer .footer__visual-cover { height: 57.3333%; }
+  .footer .footer__visual-cover-top { height: 41.6667%; }
+}
+@media (min-width: 83.5rem) {
+  .footer .footer__visual { width: clamp(31.25rem, calc(31.25rem + (100vw - 83.5rem) * .274), 41.25rem); }
 }

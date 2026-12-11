@@ -3,6 +3,7 @@
   const video = hero.querySelector('.service-hero__motion video');
   const heroMotion = matchMedia('(prefers-reduced-motion: no-preference)');
   const holdTime = Number(video.dataset.holdTime);
+  const startTime = Number(video.dataset.startTime) || 0;
   let holdReached = false;
   if (video.dataset.playbackRate) video.defaultPlaybackRate = Number(video.dataset.playbackRate);
 
@@ -30,15 +31,18 @@
     hero.classList.add('has-hero-video');
   }
 
+  video.addEventListener('loadedmetadata', () => {
+    if (!heroMotion.matches) return;
+    if (holdReached) video.currentTime = holdTime;
+    else if (startTime > 0) video.currentTime = startTime;
+  });
+
   if (holdTime > 0) {
     video.addEventListener('timeupdate', () => {
       if (holdReached || video.currentTime < holdTime) return;
       holdReached = true;
       video.pause();
       video.currentTime = holdTime;
-    });
-    video.addEventListener('loadedmetadata', () => {
-      if (holdReached && heroMotion.matches) video.currentTime = holdTime;
     });
     video.addEventListener('seeked', () => {
       if (holdReached) showVideo();
