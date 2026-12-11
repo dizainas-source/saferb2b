@@ -1,16 +1,20 @@
 {
   const hero = document.querySelector('.service-hero');
   const video = hero.querySelector('.service-hero__motion video');
-  const desktopMotion = matchMedia('(width > 75rem) and (prefers-reduced-motion: no-preference)');
+  const heroMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const holdTime = Number(video.dataset.holdTime);
+  let holdReached = false;
+  if (video.dataset.playbackRate) video.defaultPlaybackRate = Number(video.dataset.playbackRate);
 
   function showPoster() {
     hero.classList.remove('has-hero-video');
   }
 
   function syncVideo() {
-    if (desktopMotion.matches) {
+    if (heroMotion.matches) {
+      video.preload = holdReached ? 'auto' : 'none';
       video.src = video.dataset.src;
-      video.play().catch(showPoster);
+      if (!holdReached) video.play().catch(showPoster);
     } else {
       showPoster();
       if (video.hasAttribute('src')) {
@@ -21,11 +25,28 @@
     }
   }
 
-  video.addEventListener('playing', () => {
-    if (!desktopMotion.matches) return;
+  function showVideo() {
+    if (!heroMotion.matches) return;
     hero.classList.add('has-hero-video');
-  });
+  }
+
+  if (holdTime > 0) {
+    video.addEventListener('timeupdate', () => {
+      if (holdReached || video.currentTime < holdTime) return;
+      holdReached = true;
+      video.pause();
+      video.currentTime = holdTime;
+    });
+    video.addEventListener('loadedmetadata', () => {
+      if (holdReached && heroMotion.matches) video.currentTime = holdTime;
+    });
+    video.addEventListener('seeked', () => {
+      if (holdReached) showVideo();
+    });
+  }
+
+  video.addEventListener('playing', showVideo);
   video.addEventListener('error', showPoster);
-  desktopMotion.addEventListener('change', syncVideo);
+  heroMotion.addEventListener('change', syncVideo);
   syncVideo();
 }

@@ -6,7 +6,10 @@ const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const header = homepage.match(/<header class="header wrap">[\s\S]*?<\/header>/)[0].replace('href="#top"', 'href="index.html"');
 const contact = homepage.match(/<section class="contact"[\s\S]*?<\/section>/)[0];
 const footer = homepage.match(/<footer class="footer">[\s\S]*?<\/footer>/)[0].replace('href="#top"', 'href="index.html"');
-const serviceHeroMotion = '<div class="service-hero__motion" aria-hidden="true"><video muted playsinline loop preload="none" data-src="assets/video/service-hero.mp4"></video></div>';
+function serviceHeroMotion({ heroHoldTime }) {
+  const playbackMode = heroHoldTime ? ` data-hold-time="${heroHoldTime}"` : ' loop';
+  return `<div class="service-hero__motion"><video muted playsinline${playbackMode} preload="none" data-src="assets/video/service-hero.mp4" data-playback-rate="1.25"></video></div>`;
+}
 
 const previewBase = 'https://dizainas-source.github.io/saferb2b/';
 function socialMetadata(title, description, page) {
@@ -21,12 +24,13 @@ const services = {
     description: 'Kūrėme SaferCode Jūsų sistemų saugumui užtikrinti',
     cardDescription: 'Saugumo ir atsparumo didinimo sprendimas, skirtas internetinėms sistemoms bei tinklalapiams.',
     heroImage: 'assets/images/service-hero-export.png',
-    responsiveHeroImage: 'assets/images/service-hero-visual-figma.png',
+    heroPictureBreakpoint: '90rem',
     mobileFooterImage: 'assets/images/safercode-footer-visual.png',
     cardImage: 'assets/images/service-card-figma-new.png'
   },
   saferai: {
     title: 'SaferAI', subtitle: 'Saugesnis dirbtinio intelekto modelių naudojimas',
+    heroHoldTime: 6.25,
     description: 'SaferAI – infrastruktūros sprendimas, skirtas saugesniam dirbtinio intelekto (AI) įrankių naudojimui ir privačių duomenų apsaugai, integruojant AI sprendimus į Jūsų naudojamas sistemas.',
     cardDescription: 'Saugesnis dirbtinio intelekto modelių naudojimas',
     heroImage: 'assets/images/service-hero-export.png', cardImage: 'assets/images/service-card-figma-new.png'
@@ -42,7 +46,10 @@ const services = {
 function card({ title, description, showButton = true, image, href, groupText }) {
   const text = `<h2>${title}</h2><p>${description}</p>`;
   const content = groupText ? `<div class="service-card__text">${text}</div>` : text;
-  return `<article class="service-card"><div class="service-card__content">${content}${showButton ? `<a class="button" href="${href}">Sužinok daugiau <span class="button__icon"><img src="assets/images/arrow.svg" alt=""></span></a>` : ''}</div><div class="service-card__image" aria-hidden="true"><img src="${image}" alt=""></div></article>`;
+  const isSaferCode = href === 'safercode.html';
+  const isSaferUptime = href === 'saferuptime.html';
+  const visual = isSaferCode ? `<img class="service-card__static" src="assets/images/service-card-safercode-static.png" alt=""><div class="service-card__rim"><img src="assets/images/service-card-rim-base.webp" alt=""><canvas class="service-card__shield"></canvas></div>` : isSaferUptime ? `<img class="service-card__uptime-base" src="assets/images/service-card-uptime-base.webp" alt=""><canvas class="service-card__uptime-still"></canvas><canvas class="service-card__uptime-canvas"></canvas>` : `<img src="${image}" alt="">`;
+  return `<article class="service-card"><div class="service-card__content">${content}${showButton ? `<a class="button" href="${href}">Sužinok daugiau <span class="button__icon"><img src="assets/images/arrow.svg" alt=""></span></a>` : ''}</div><div class="service-card__image${isSaferCode ? ' service-card__image--safercode' : ''}${isSaferUptime ? ' service-card__image--uptime' : ''}" aria-hidden="true">${visual}</div></article>`;
 }
 
 for (const [slug, service] of Object.entries(services)) {
@@ -51,20 +58,19 @@ for (const [slug, service] of Object.entries(services)) {
     description: item.cardDescription,
     image: item.cardImage,
     href: `${key}.html`,
-    groupText: slug === 'safercode'
+    groupText: true
   })).join('\n');
   const serviceHeader = header.replace(`href="${slug}.html"`, `href="${slug}.html" aria-current="page"`);
   const serviceClass = `service-page service-page--${slug}`;
   const heroImage = `<img class="service-hero__column" src="${service.heroImage}" alt="">`;
-  const heroArt = service.responsiveHeroImage
-    ? `<picture><source media="(max-width: 90rem)" srcset="${service.responsiveHeroImage}">${heroImage}</picture>`
-    : heroImage;
+  const heroPictureBreakpoint = service.heroPictureBreakpoint ?? '75rem';
+  const heroArt = `<picture><source media="(max-width: ${heroPictureBreakpoint})" srcset="assets/images/service-hero-visual-figma.png">${heroImage}</picture>`;
   const serviceFooter = service.mobileFooterImage
     ? footer.replace(/<img class="footer__visual-image"[^>]*>/, image => `<picture><source media="(max-width: 48rem)" srcset="${service.mobileFooterImage}">${image}</picture>`)
     : footer;
   const html = `<!doctype html>
 <html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${service.subtitle}"><title>${service.title} – SaferB2B</title>${socialMetadata(`${service.title} – SaferB2B`, service.subtitle, `${slug}.html`)}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@1,400;1,600&family=Saira:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/app.css"><script src="assets/js/menu.js" defer></script><script src="assets/js/navigation.js?v=2" defer></script><script src="assets/js/contact-form.js" defer></script></head>
-<body class="${serviceClass}">${serviceHeader}<main><section class="service-hero"><div class="service-hero__art" aria-hidden="true">${heroArt}</div>${serviceHeroMotion}<div class="wrap service-hero__inner"><h1>${service.title}</h1><p class="service-hero__subtitle">${service.subtitle}</p><p class="service-hero__description">${service.description}</p></div></section><section class="service-cards wrap" aria-label="Kitos paslaugos">${cards}</section>${contact}</main>${serviceFooter}<script src="assets/js/service-hero-video.js" defer></script></body></html>\n`;
+<body class="${serviceClass}">${serviceHeader}<main><section class="service-hero"><div class="service-hero__media" aria-hidden="true"><div class="service-hero__art">${heroArt}</div>${serviceHeroMotion(service)}</div><div class="wrap service-hero__inner"><div class="service-hero__copy"><h1>${service.title}</h1><p class="service-hero__subtitle">${service.subtitle}</p><p class="service-hero__description">${service.description}</p></div></div></section><section class="service-cards wrap" aria-label="Kitos paslaugos">${cards}</section>${contact}</main>${serviceFooter}<script src="assets/js/service-hero-video.js" defer></script>${slug !== 'safercode' ? '<script src="assets/js/service-card-shield.js" defer></script>' : ''}${slug !== 'saferuptime' ? '<script src="assets/js/service-card-uptime.js" defer></script>' : ''}</body></html>\n`;
   fs.writeFileSync(path.join(root, `${slug}.html`), html);
 }
 

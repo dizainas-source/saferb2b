@@ -44,6 +44,8 @@ const contact = document.querySelector('#contact');
 const contactForm = contact?.querySelector('.form');
 const serviceHero = document.querySelector('.service-hero');
 const serviceCards = document.querySelector('.service-cards');
+const heroExitScroll = hero => Math.max(0, hero.getBoundingClientRect().bottom + scrollY - innerHeight);
+
 if (serviceHero && serviceCards && contactForm) {
   const cards = [...serviceCards.querySelectorAll('.service-card')];
   const animateForm = !document.body.classList.contains('service-page--saferai');
@@ -55,12 +57,13 @@ if (serviceHero && serviceCards && contactForm) {
       return;
     }
     const distance = Math.max(1, Math.min(serviceHero.offsetHeight, innerHeight));
-    serviceHero.style.setProperty('--service-hero-shade', String(ease(clamp(scrollY / distance))));
+    const scrollPastHero = scrollY - heroExitScroll(serviceHero);
+    serviceHero.style.setProperty('--service-hero-shade', String(ease(clamp(scrollPastHero / distance))));
     cards.forEach(card => reveal(card, 4, .55));
     if (animateForm) reveal(contactForm, 4, .55);
   }
   onScrollMotion(renderService, animatedItems);
-  installSectionGestures(serviceCards, contact, 0);
+  installSectionGestures(serviceCards, contact, 0, serviceHero);
 }
 
 // Match the home page's scroll-linked movement while keeping the existing layout.
@@ -95,7 +98,7 @@ if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent && appr
 }
 
 // Keep the section stops in normal flow so longer content can still be scrolled.
-function installSectionGestures(middle, last, overflowAllowance) {
+function installSectionGestures(middle, last, overflowAllowance, first = null) {
   const transitionDuration = 900;
   let gestureTime = -Infinity;
   let transitionFrame = 0;
@@ -105,16 +108,20 @@ function installSectionGestures(middle, last, overflowAllowance) {
   function gestureTarget(direction) {
     const position = scrollY;
     const middleTop = sectionTop(middle);
+    const firstStop = first ? heroExitScroll(first) : 0;
     const lastTop = sectionTop(last);
     const lastStop = Math.min(lastTop, document.scrollingElement.scrollHeight - innerHeight);
     const middleOverflow = lastTop - middleTop - innerHeight;
     const middleEnd = middleOverflow > innerHeight * overflowAllowance ? lastTop - innerHeight : middleTop;
 
     if (direction > 0) {
+      if (position < firstStop - 2) return firstStop - position > innerHeight * .8 ? null : firstStop;
       if (position < middleTop - 2) return middleTop;
       if (position >= middleEnd - 2 && position < lastStop - 2) return lastStop;
     } else {
       if (position > middleEnd + 2 && position <= lastStop + 2) return middleEnd;
+      if (position > firstStop + 2 && position <= middleTop + 2) return firstStop;
+      if (position > innerHeight * .8 && position <= firstStop + 2) return null;
       if (position > 2 && position <= middleTop + 2) return 0;
     }
     return null;
@@ -127,7 +134,7 @@ function installSectionGestures(middle, last, overflowAllowance) {
     function step(now) {
       if (reducedMotion.matches) { transitionFrame = 0; return; }
       const progress = clamp((now - started) / transitionDuration);
-      const easedProgress = 1 - (1 - progress) ** 2;
+      const easedProgress = ease(progress);
       scrollTo(0, start + (target - start) * easedProgress);
       transitionFrame = progress < 1 ? requestAnimationFrame(step) : 0;
     }
@@ -136,14 +143,16 @@ function installSectionGestures(middle, last, overflowAllowance) {
   addEventListener('wheel', event => {
     if (reducedMotion.matches || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.body.classList.contains('menu-open')) return;
     const now = performance.now();
+    const lastStop = Math.min(sectionTop(last), document.scrollingElement.scrollHeight - innerHeight);
+    if (scrollY > lastStop + 2 && !transitionFrame) return;
     const sameGesture = now - gestureTime < 220;
     gestureTime = now;
     const direction = Math.sign(event.deltaY);
-    if (transitionFrame && direction === directionInFlight) { event.preventDefault(); return; }
+    if (sameGesture || (transitionFrame && direction === directionInFlight)) { event.preventDefault(); return; }
     const target = gestureTarget(direction);
     if (target === null) return;
     event.preventDefault();
-    if (!sameGesture) goTo(target);
+    goTo(target);
   }, { passive: false });
   addEventListener('touchstart', event => {
     if (reducedMotion.matches || event.touches.length !== 1 || document.body.classList.contains('menu-open') || event.target.closest('input, textarea, select, button, a, nav')) return;
