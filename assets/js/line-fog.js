@@ -4,7 +4,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!canvas) return;
 
-  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false, depth: false, stencil: false });
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) return;
 
   const vertexSource = `attribute vec2 position;
@@ -29,7 +29,7 @@
       n = 0.65 * n + 0.35 * noise(vec2(p.x * 24.0 + time * 0.22, p.y * 38.0 - time * 0.08));
       float ends = smoothstep(0.02, 0.19, p.x) * (1.0 - smoothstep(0.81, 0.98, p.x));
       float alpha = band * smoothstep(0.25, 0.68, n) * ends * 0.34;
-      gl_FragColor = vec4(0.48, 0.73, 1.0, alpha);
+      gl_FragColor = vec4(vec3(0.48, 0.73, 1.0) * alpha, alpha);
     }`;
 
   function shader(type, source) {
@@ -58,29 +58,34 @@
 
   let visible = false;
   let frame = 0;
-  let lastFrame = 0;
-  function resize() {
-    const width = Math.max(1, Math.round(canvas.clientWidth * 0.5));
-    const height = Math.max(1, Math.round(canvas.clientHeight * 0.5));
-    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-    gl.viewport(0, 0, width, height);
-  }
+  let lastFrame = -Infinity;
   function render(now) {
     frame = 0;
     if (!visible || document.hidden || motion.matches || gl.isContextLost()) return;
+    if (lastFrame === -Infinity) {
+      // Size the buffer once. CSS scales the masked layer during window resizing.
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * 0.5));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * 0.5));
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    }
     if (now - lastFrame >= 33) {
       lastFrame = now;
-      resize();
       gl.uniform1f(time, now / 1000);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     frame = requestAnimationFrame(render);
   }
   function update() {
+    if (gl.isContextLost()) return;
     if (visible && !document.hidden && !motion.matches && !frame) frame = requestAnimationFrame(render);
     if ((!visible || document.hidden || motion.matches) && frame) { cancelAnimationFrame(frame); frame = 0; }
     canvas.style.visibility = motion.matches ? 'hidden' : '';
   }
+  canvas.addEventListener('webglcontextlost', () => {
+    canvas.hidden = true;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  });
   new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; update(); }).observe(canvas);
   document.addEventListener('visibilitychange', update);
   motion.addEventListener('change', update);
