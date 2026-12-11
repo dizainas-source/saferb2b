@@ -4,8 +4,8 @@ const hero = document.querySelector('.story__hero');
 const services = document.querySelector('.services');
 const contact = document.querySelector('.contact');
 const footer = document.querySelector('.footer');
-const motion = matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
-const mobileMotion = matchMedia('(max-width: 768px) and (prefers-reduced-motion: no-preference)');
+const motion = matchMedia('(width > 48rem) and (height > 28rem) and (prefers-reduced-motion: no-preference)');
+const mobileMotion = matchMedia('(max-width: 48rem) and (height > 28rem) and (prefers-reduced-motion: no-preference)');
 
 let scheduled = false;
 
@@ -49,15 +49,25 @@ function renderStory() {
   const distance = Math.max(1, story.offsetHeight - innerHeight);
   const scroll = -story.getBoundingClientRect().top;
   const progress = Math.max(0, Math.min(1, scroll / distance));
-  const scale = 1 + (1920 / 1800 - 1) * progress;
-  // Keep the service composition together on tall, narrow desktop viewports.
+  const serviceStyles = getComputedStyle(services);
+  const stacked = serviceStyles.getPropertyValue('--services-stacked').trim() === '1';
+  const visualWidth = visual.offsetWidth;
+  const visualLeft = visual.offsetLeft;
+  // The desktop grid is 1020px wide on the 1920px service artwork in Figma.
+  const artWidth = stacked ? visualWidth * 1920 / 1800 : parseFloat(serviceStyles.width) * 1920 / 1020;
+  const scale = 1 + (artWidth / visualWidth - 1) * progress;
+  // Move the art and copy together when the viewport has less room below them.
   const extraSpace = Math.max(0, innerHeight - innerWidth * 1080 / 1920);
-  const verticalOffset = Math.min(extraSpace * .5, Math.max(0, innerHeight - innerWidth * 617 / 1920 - services.offsetHeight - 96)) * progress;
+  const freeSpace = innerHeight - services.offsetTop - services.offsetHeight - 16;
+  const verticalOffset = Math.min(freeSpace, extraSpace * .5, Math.max(0, freeSpace - 80)) * progress;
   const heroOffset = innerWidth <= 1440 ? 0 : extraSpace * .5 * (1 - progress);
-  visual.style.transform = `translate(${-29.79 * progress}vw, calc(${-11.51 * progress}vw + ${verticalOffset + heroOffset}px)) scale(${scale})`;
+  const artX = stacked ? -.2979 * innerWidth : (innerWidth - artWidth) / 2 - visualLeft - .0005 * innerWidth;
+  const artY = stacked ? -.1151 * innerWidth : -artWidth * 248 / 1920 - visual.offsetTop;
+  visual.style.transform = `translate(${artX * progress}px, ${artY * progress + verticalOffset + heroOffset}px) scale(${scale})`;
   hero.style.transform = `translateY(${-718 / 1080 * innerHeight * progress}px)`;
-  services.style.transform = `translate(-50%, ${(1 - progress) * innerWidth * 1072 / 1920 + verticalOffset}px)`;
-  services.style.opacity = progress;
+  const horizontalOffset = stacked ? 0 : (1 - progress) * (visualLeft + visualWidth / 2 - innerWidth / 2);
+  services.style.transform = `translate(calc(-50% + ${horizontalOffset}px), ${(1 - progress) * innerWidth * 1072 / 1920 + verticalOffset}px)`;
+  services.style.opacity = stacked ? progress : Math.max(0, (progress - .75) / .25);
   const second = Math.max(0, Math.min(1, (scroll - distance) / (647 / 1080 * innerHeight)));
   const glow = Math.max(Math.sin(Math.PI * progress), Math.sin(Math.PI * second));
   visual.style.setProperty('--edge-glow', (glow * .7).toFixed(3));
@@ -97,6 +107,12 @@ function animateToStoryStop(target) {
   }
   animationFrame = requestAnimationFrame(frame);
 }
+
+hero.querySelector('a[href="#services"]').addEventListener('click', event => {
+  if ((!motion.matches && !mobileMotion.matches) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  animateToStoryStop(storyStops()[1]);
+});
 
 addEventListener('wheel', (event) => {
   if ((!motion.matches && !mobileMotion.matches) || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
