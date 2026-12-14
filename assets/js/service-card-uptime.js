@@ -84,20 +84,25 @@ function makeUptime(plate){
       }
     }
   }
-  function draw(c,time){
+  function draw(c,time,options={}){
     let t=(time%duration+duration)%duration;
     const clock=t-start,dt=t-peak;
     c.save();c.globalAlpha=1;c.globalCompositeOperation='source-over';c.lineCap='round';
-    c.clearRect(0,0,W,H);c.drawImage(plate,0,0,W,H);
-    shadow(c,t);
+    c.clearRect(0,0,W,H);
+    if (!options.overlayOnly) { c.drawImage(plate,0,0,W,H); shadow(c,t); }
     c.globalCompositeOperation='lighter';
-    const ambient=.14*bump(t,5.19,.36)+.047*bump(t,3.35,.34);
+    const ambient=.14*bump(t,5.19,.36)+.047*bump(t,3.35,.34)+(options.ambient || 0);
     if(ambient>.002){
       glow(c,681.7,147,69,69,'83,154,255',.5*ambient);
       glow(c,681.7,147,23,23,'172,227,255',.49*ambient);
       glow(c,681.7,322,8,212,'96,179,255',ambient*.68);
       glow(c,513,384,7,122,'149,211,255',ambient*.59);
       glow(c,598,197,124,3,'126,204,255',ambient*.58,-.537);
+      if (options.overlayOnly) {
+        // The hero contains the entire right face, unlike the cropped card artwork.
+        glow(c,850,384,7,122,'149,211,255',ambient*.59);
+        glow(c,766,197,124,3,'126,204,255',ambient*.58,.537);
+      }
     }
     if(clock>-.3&&clock<1.62){
       const winding=bump(clock,.016,.088);
@@ -115,6 +120,18 @@ function makeUptime(plate){
         glow(c,730,y+17,67,13,'82,154,255',rise*.28,.335);
       }
       for(const seg of wires)seam(c,seg,clock);
+      if (options.overlayOnly) {
+        const extra = [
+          {a:top,b:[850,248],s:.295,e:.43,m:.82},
+          {a:[850,577],b:[850,248],s:.012,e:.25,m:.85},
+          {a:[850,577],b:foot,s:-.037,e:.08,m:.8}
+        ];
+        for (const seg of extra) {
+          seg.L=hypot(seg.b[0]-seg.a[0],seg.b[1]-seg.a[1]);
+          seg.angle=Math.atan2(seg.b[1]-seg.a[1],seg.b[0]-seg.a[0]);
+          seam(c,seg,clock);
+        }
+      }
       const flash=smooth(-.026,.017,dt)*exp(-max(0,dt)*9.8);
       const halo=smooth(-.04,.066,dt)*exp(-max(0,dt)*3.76);
       const span=1+.64*smooth(0,.35,dt);
@@ -137,9 +154,10 @@ function makeUptime(plate){
     }
     c.restore();
   }
-  return {W,H,duration,peak,steady,draw};
+  return {W,H,duration,peak,steady,draw,power};
 }
 
+window.createSaferUptimeEffect = makeUptime;
 const canvas = document.querySelector('.service-card__uptime-canvas');
 const card = canvas?.closest('.service-card');
 const base = card?.querySelector('.service-card__uptime-base');

@@ -149,6 +149,7 @@ function rimEffect(images,makeCanvas){
 
 
 
+window.createSaferCodeEffect = rimEffect;
 const canvas = document.querySelector('.service-card__shield');
 const card = canvas?.closest('.service-card');
 const canHover = matchMedia('(hover: hover)');

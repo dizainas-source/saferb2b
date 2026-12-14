@@ -26,7 +26,7 @@ function renderStory() {
     const servicesTop = Math.max(0, Math.min(innerHeight * .4305, innerHeight - services.offsetHeight - bottomSpace));
     const visualWidth = visual.offsetWidth;
     // Fit the towers above the copy when there is less vertical room.
-    const finalScale = Math.min(732 / 936, Math.max(.25, (servicesTop - 24) / (.34 * visualWidth)));
+    const finalScale = Math.min((732 / 936) * 1.12, Math.max(.25, (servicesTop - 24) / (.34 * visualWidth)));
     const finalWidth = visualWidth * finalScale;
     const artX = (innerWidth - finalWidth) / 2 - visual.offsetLeft;
     const artY = Math.min(-.54103 * innerWidth, servicesTop - finalWidth * .48 - visual.offsetTop);
