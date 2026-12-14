@@ -174,7 +174,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .form__consent a { color: var(--color-alias-text-secondary-3); text-decoration: underline; text-underline-offset: .15em; }
 .form__consent a:hover { color: var(--color-alias-text-primary); }
 .form__consent .form__error { display: none; margin-top: .5rem; }
-.form__consent:has(input:user-invalid) .form__error { display: block; visibility: visible; }
+.form__consent:has(input[aria-invalid="true"]) .form__error { display: block; visibility: visible; }
 .privacy-page main { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-semantic-primary-200) 15%, transparent)); }
 .privacy { padding-block: clamp(3rem, 6vw, 7rem); color: var(--color-alias-text-primary); }
 .privacy h1 { @include type.type-heading-xl-400; margin: 0 0 2rem; color: var(--color-alias-text-secondary-3); }
@@ -200,6 +200,10 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .form__field :is(input, textarea)[readonly], .form__field :is(input, textarea)[readonly]:focus { cursor: default; border-color: var(--color-alias-border-default-field); }
 .form__field :is(input, textarea)[readonly]:focus-visible { box-shadow: inset 0 -1px var(--color-alias-border-focus-field); }
 .form .button { height: 3.375rem; }
+.form:invalid .button[type="submit"] { opacity: .72; }
+@media (prefers-reduced-motion: no-preference) {
+  .form .button[type="submit"] { transition: opacity .2s ease; }
+}
 .form h3 { background: linear-gradient(160deg,var(--color-semantic-primary-50),var(--color-semantic-primary-200) 44%,var(--color-semantic-primary-300) 78%,var(--color-semantic-primary-200)); color: transparent; background-clip: text; }
 .footer::after { display: none; }
 .footer__visual { position: absolute; top: 0; right: 0; width: 41.25rem; height: 18.75rem; overflow: hidden; pointer-events: none; }

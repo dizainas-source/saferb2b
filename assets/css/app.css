@@ -1557,7 +1557,7 @@ input::placeholder, textarea::placeholder {
   margin-top: 0.5rem;
 }
 
-.form__consent:has(input:user-invalid) .form__error {
+.form__consent:has(input[aria-invalid=true]) .form__error {
   display: block;
   visibility: visible;
 }
@@ -1693,6 +1693,15 @@ input::placeholder, textarea::placeholder {
   height: 3.375rem;
 }
 
+.form:invalid .button[type=submit] {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .form .button[type=submit] {
+    transition: opacity 0.2s ease;
+  }
+}
 .form h3 {
   background: linear-gradient(160deg, var(--color-semantic-primary-50), var(--color-semantic-primary-200) 44%, var(--color-semantic-primary-300) 78%, var(--color-semantic-primary-200));
   color: transparent;
