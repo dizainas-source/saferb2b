@@ -106,10 +106,12 @@ function makeUptime(plate){
     }
     if(clock>-.3&&clock<1.62){
       const winding=bump(clock,.016,.088);
-      glow(c,...foot,113,80,'43,124,255',.68*winding);
-      glow(c,...foot,47,19,'131,203,255',.97*winding);
-      glow(c,...foot,15,12,'245,255,255',.98*winding);
-      glow(c,...foot,2.2,73,'172,230,255',.82*winding);
+      if (!options.overlayOnly) {
+        glow(c,...foot,113,80,'43,124,255',.68*winding);
+        glow(c,...foot,47,19,'131,203,255',.97*winding);
+        glow(c,...foot,15,12,'245,255,255',.98*winding);
+        glow(c,...foot,2.2,73,'172,230,255',.82*winding);
+      }
       // The leading front travels up the large column and sweeps across its cap.
       const rise=smooth(-.035,.04,clock)*(1-smooth(.22,.37,clock));
       if(rise>.003){
