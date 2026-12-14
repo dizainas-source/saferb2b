@@ -19,3 +19,5 @@ Taikyk tik užduotyje paliestiems assetams. Pirmiausia nustatyk tikslų Figma no
 Naršyklėje įsitikink, kad assetas realiai matomas, turi nenulinius matmenis, atitinka variantą ir nėra iškraipytas. Vaizdams patikrink `currentSrc`, `naturalWidth`, `naturalHeight`, rendered ir konteinerio matmenis, `object-fit` bei `object-position`, kai jie taikomi. Ikonoms palygink Figma konteinerį, SVG root ir rendered geometriją; patikrink spalvą bei aktualias būsenas. Kitiems assetų naudojimo būdams taikyk atitinkamą lygiavertę patikrą.
 
 Rezultate nurodyk Figma node, asseto šaltinį ir reikšmingus matmenis; jei ko nors patikrinti nepavyko, nurodyk likusią riziką.
+
+Paveikslėlių ir animuotų vizualų raiškos, suliejimo bei sluoksnių sutapimo patikrai taikyk [06-visual-quality](06-visual-quality.md).

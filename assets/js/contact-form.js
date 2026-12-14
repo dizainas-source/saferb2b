@@ -1,4 +1,4 @@
-// Keep native constraint validation and its mailto fallback; expose visible errors to assistive technology.
+// Keep native constraint validation and its mailto fallback while showing only the form's own errors.
 document.querySelectorAll('.form').forEach((form) => {
   const fields = form.querySelectorAll('[data-error]');
   function sync(field) {
@@ -11,7 +11,11 @@ document.querySelectorAll('.form').forEach((form) => {
     sync(field);
     field.addEventListener('blur', () => requestAnimationFrame(() => sync(field)));
     field.addEventListener('input', () => sync(field));
-    field.addEventListener('invalid', () => requestAnimationFrame(() => sync(field)));
+    field.addEventListener('invalid', (event) => {
+      event.preventDefault();
+      if (field === form.querySelector(':invalid')) field.focus();
+      requestAnimationFrame(() => sync(field));
+    });
   });
   form.addEventListener('reset', () => requestAnimationFrame(() => fields.forEach(sync)));
 });

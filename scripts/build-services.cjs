@@ -91,10 +91,10 @@ const aboutHeader = header.replace('href="apie.html">Apie SaferB2B', 'href="apie
 const aboutApproach = `<section class="about-approach" aria-labelledby="about-approach-title">
   <div class="about-approach__visual" aria-hidden="true">
     <picture>
-      <source media="(max-width: 48rem)" srcset="assets/images/about-approach-figma-base.png">
-      <source media="(max-width: 60rem)" srcset="assets/images/about-approach-tablet.png">
-      <img src="assets/images/about-approach.png" alt="">
+      <source media="(max-width: 60rem)" srcset="assets/images/about-approach-mobile-motion.png">
+      <img src="assets/images/about-approach-motion.png" alt="">
     </picture>
+    <canvas class="about-approach__motion"></canvas>
   </div>
   <div class="about-approach__content">
     <div class="about-approach__intro">
@@ -114,5 +114,5 @@ const aboutPage = `<!doctype html>
 <html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Sužinokite apie SaferB2B požiūrį į sistemų saugumą ir bendradarbiavimą."><title>Apie SaferB2B – SaferB2B</title>${socialMetadata('Apie SaferB2B – SaferB2B', 'Sužinokite apie SaferB2B požiūrį į sistemų saugumą ir bendradarbiavimą.', 'apie.html')}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@1,400;1,600&family=Saira:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/app.css"><script src="assets/js/menu.js" defer></script><script src="assets/js/navigation.js?v=2" defer></script><script src="assets/js/contact-form.js" defer></script></head>
 <body class="about-page">${aboutHeader}<main><section class="about-hero"><div class="about-hero__art" aria-hidden="true"><img class="about-hero__image" src="assets/images/about-hero.png" alt=""><img class="about-hero__cover about-hero__cover--top" src="assets/images/about-cover-top.png" alt=""><img class="about-hero__cover about-hero__cover--bottom" src="assets/images/about-cover-bottom.png" alt=""></div><div class="wrap about-hero__inner"><h1>Apie<br class="about-hero__break"> SaferB2B</h1><p class="about-hero__subtitle">Saugumo ir atsparumo didinimo sprendimas, skirtas internetinėms sistemoms bei tinklalapiams.</p><p class="about-hero__description">Kūrėme SaferCode Jūsų sistemų saugumui užtikrinti</p></div></section>
 ${aboutApproach}
-${contact}</main>${aboutFooter}</body></html>\n`;
+${contact}</main>${aboutFooter}<script src="assets/js/about-approach-motion.js" defer></script></body></html>\n`;
 fs.writeFileSync(path.join(root, 'apie.html'), aboutPage);

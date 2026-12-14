@@ -6,6 +6,8 @@ Pradėk nuo [routing](00-routing.md). Tuomet pagal užduotį naudok [DS ir reuse
 
 Ikonoms ir media papildomai taikyk [assetų protokolą](04-assets-media-icons.md). Etapai pasirenkami pagal užduotį; kiekvienam darbui nereikia vykdyti viso proceso.
 
+Paveikslėliams, animuotiems vizualams ir skundams dėl vaizdo kokybės vykdyk [vizualų kokybės patikrą](06-visual-quality.md). Tai tikslinė esamo darbo dalis, nereikalaujanti paleisti viso pipeline ar atskiro agento.
+
 Frontend kodo darbams taikyk [kodo architektūros taisykles](05-frontend-code.md), įskaitant SCSS build ir pakartotinai naudojamus komponentus.
 
 SaferB2B tipografijos tokenams sinchronizuoti naudok [`$saferb2b-design-system`](saferb2b-design-system/SKILL.md).

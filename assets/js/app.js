@@ -4,8 +4,8 @@ const hero = document.querySelector('.story__hero');
 const services = document.querySelector('.services');
 const contact = document.querySelector('.contact');
 const footer = document.querySelector('.footer');
-const motion = matchMedia('(width > 48rem) and (height > 38rem) and (prefers-reduced-motion: no-preference), (width >= 83.5rem) and (height > 28rem) and (prefers-reduced-motion: no-preference)');
-const mobileMotion = matchMedia('(max-width: 48rem) and (height > 38rem) and (prefers-reduced-motion: no-preference)');
+const motion = matchMedia('(width > 48rem) and (prefers-reduced-motion: no-preference)');
+const mobileMotion = matchMedia('(max-width: 48rem) and (prefers-reduced-motion: no-preference)');
 
 let scheduled = false;
 
@@ -23,7 +23,9 @@ function renderStory() {
     const progress = raw;
     services.inert = progress < .85;
     const bottomSpace = parseFloat(getComputedStyle(services).rowGap) || 32;
-    const servicesTop = Math.max(0, Math.min(innerHeight * .4305, innerHeight - services.offsetHeight - bottomSpace));
+    const stageHeight = Math.max(innerHeight, services.offsetHeight + bottomSpace + Math.max(140, innerWidth * .4));
+    story.style.setProperty('--mobile-stage-height', `${stageHeight}px`);
+    const servicesTop = Math.max(0, Math.min(stageHeight * .4305, stageHeight - services.offsetHeight - bottomSpace));
     const visualWidth = visual.offsetWidth;
     // Fit the towers above the copy when there is less vertical room.
     const finalScale = Math.min((732 / 936) * 1.12, Math.max(.25, (servicesTop - 24) / (.34 * visualWidth)));
@@ -33,15 +35,16 @@ function renderStory() {
     story.style.setProperty('--mobile-x', `${artX * progress}px`);
     story.style.setProperty('--mobile-y', `${artY * progress}px`);
     story.style.setProperty('--mobile-scale', 1 + (finalScale - 1) * progress);
-    story.style.setProperty('--mobile-hero-y', `${-347 / 390 * innerWidth * progress}px`);
+    story.style.setProperty('--mobile-hero-y', `${-(hero.offsetHeight + 16) * progress}px`);
     story.style.setProperty('--mobile-services-top', `${servicesTop}px`);
     story.style.setProperty('--mobile-services-y', `${(1 - progress) * innerHeight * 420 / 748}px`);
     story.style.setProperty('--mobile-services-opacity', progress);
     story.style.setProperty('--mobile-cover-y', `${-69.49 * progress}vw`);
     story.style.setProperty('--mobile-cover-fade', `${78.72 - (78.72 - 84 / 390 * 100) * progress}vw`);
     const scroll = -story.getBoundingClientRect().top;
-    const contactDistance = Math.max(1, story.offsetHeight - innerHeight * .25 - distance);
-    const second = Math.max(0, Math.min(1, (scroll - distance) / contactDistance));
+    const serviceStop = distance + Math.max(0, stageHeight - innerHeight);
+    const contactDistance = Math.max(1, story.offsetHeight - innerHeight * .25 - serviceStop);
+    const second = Math.max(0, Math.min(1, (scroll - serviceStop) / contactDistance));
     const glow = Math.max(Math.sin(Math.PI * progress), Math.sin(Math.PI * second));
     let contactOffset = 96 * (1 - second);
     story.style.setProperty('--mobile-contact-offset', `${contactOffset}px`);
@@ -130,7 +133,8 @@ const transitionDuration = 900;
 function storyStops() {
   const start = story.getBoundingClientRect().top + scrollY;
   if (mobileMotion.matches) {
-    const servicesStop = start + innerHeight * .6;
+    const stage = story.querySelector('.story__stage');
+    const servicesStop = start + innerHeight * .6 + Math.max(0, stage.offsetHeight - innerHeight);
     return [start, servicesStop, start + story.offsetHeight - innerHeight * .25];
   }
   const servicesStop = start + Math.max(1, story.offsetHeight - story.querySelector('.story__stage').offsetHeight);
