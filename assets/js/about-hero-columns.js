@@ -167,7 +167,70 @@ function glassLights() {
     }
     c.restore();return more;
   }
-  return {hit,select,draw,regions:surfaces.map(s=>s.loop)};
+  // One short invitation while the columns are visible. This does not select
+  // a column, move focus, or change the timing of the interactive effect.
+  const cue={delay:.65,spacing:.96,length:1.40};
+  const cueEnd=cue.delay+cue.spacing*2+cue.length;
+  function hint(c,seconds,opacity=1){
+    if(seconds<=cue.delay||seconds>=cueEnd||opacity<=0)return;
+    const rgba=(rgb,a)=>'rgba('+rgb+','+Math.min(1,a)+')';
+    for(const s of surfaces){
+      const t=(seconds-cue.delay-s.id*cue.spacing)/cue.length;
+      if(t<=0||t>=1)continue;
+      const S=s.scale, top=s.points[0][1],cx=s.points[0][0];
+      const half=Math.abs(s.points[1][0]-cx),bottom=s.points[4][1];
+      const front=s.points[3][1];
+      const progress=t*.65+.35*ease(t);
+      const envelope=opacity*ease(t/.32)*ease((1-t)/.37);
+      const x=cx+half*mix(-1.62,1.66,progress);
+      const slope=.19;
+      const along=(px,py)=>px-x+slope*(py-front);
+      c.save();
+      c.globalCompositeOperation='lighter';
+      c.beginPath();c.moveTo(...s.loop[0]);
+      for(let j=1;j<s.loop.length;j++)c.lineTo(...s.loop[j]);
+      c.closePath();c.clip();
+      // A faint glass reflection accompanies the moving edge highlights.
+      const offset=half*1.10/(1+slope*slope);
+      const field=c.createLinearGradient(x-offset,front-offset*slope,x+offset,front+offset*slope);
+      for(const [u,a] of [[0,0],[.22,.056],[.39,.118],[.5,.161],[.62,.105],[.83,.027],[1,0]])
+        field.addColorStop(u,rgba('72,150,252',1.22*a*envelope));
+      c.fillStyle=field;c.fillRect(cx-half-3,top-3,half*2+6,bottom-top+60);
+      for(let i=0;i<s.edges.length;i++){
+        const e=s.edges[i],l=e.len;
+        if(l<12)continue;
+        const isCap=i===6||i===7,outer=i<4;
+        const power=envelope*(isCap?1:i<2?.73:i<4?.70:i<6?.69:.36);
+        const extent=half*(isCap?.81:1.04);
+        const start=along(...e.a),step=along(...e.b)-start;
+        c.save();c.transform(e.dx,e.dy,-e.dy,e.dx,...e.a);
+        function ribbon(w,alpha,col){
+          const grad=c.createLinearGradient(0,0,l,0);
+          const parts=Math.max(8,Math.ceil(l/10));
+          for(let k=0;k<=parts;k++){
+            const u=k/parts,rel=(start+step*u)/extent;
+            const falloff=1-ease(Math.abs(rel));
+            const weight=.14+.86*falloff;
+            const end=.45+.55*ease(Math.min(u,1-u)*7);
+            grad.addColorStop(u,rgba(col,power*alpha*weight*end));
+          }
+          c.fillStyle=grad;c.fillRect(0,-w*S/2,l,w*S);
+        }
+        // Every stroke follows the existing edge and ends on the glass.
+        // Sample a smooth glow across the stroke, with no bright point at its ends.
+        for(let band=12;band>=1;band--){
+          const spread=Math.pow(band/12,1.52);
+          const power=.040*(1-spread*.95);
+          ribbon((outer?42:31)*spread+3,power,'87,167,255');
+        }
+        ribbon(outer?5:3.3,.33,'141,207,255');
+        ribbon(outer?2.9:1.65,.91,'211,240,255');
+        c.restore();
+      }
+      c.restore();
+    }
+  }
+  return {hit,select,draw,hint,cueEnd,regions:surfaces.map(s=>s.loop)};
 }
 function mount(root){
   if(root.hasAttribute('data-lit-ready'))return;
@@ -192,16 +255,36 @@ function mount(root){
     root.appendChild(b);
     return b;
   });
-  let current=-1,frame=0,visible=true,keyboard=false,touch=null,device='mouse';
+  let current=-1,frame=0,visible=!("IntersectionObserver" in window),keyboard=false,touch=null,device='mouse';
   const time=()=>performance.now()/1000;
+  let inView=!("IntersectionObserver" in window),ready=false,played=0,stamp=null,finished=false;
+  let cancelAt=null;
   function paint(){
     frame=0;
     if(!visible||document.hidden)return;
-    if(sim.draw(ctx,time(),reduce.matches))schedule();
+    const now=time();
+    let running=sim.draw(ctx,now,reduce.matches);
+    if(reduce.matches)finished=true;
+    if(ready&&!finished&&(inView||cancelAt!==null)){
+      if(cancelAt===null){
+        if(stamp!==null)played+=Math.max(0,Math.min(.10,now-stamp));
+        stamp=now;
+        if(played>=sim.cueEnd)finished=true;
+        else sim.hint(ctx,played);
+      }else{
+        const fade=Math.max(0,1-(now-cancelAt)/.155);
+        if(fade>0)sim.hint(ctx,played,fade*fade);
+        else finished=true;
+      }
+      running=running||!finished;
+    }
+    if(running)schedule();
   }
   function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(paint)}
   function show(index,x,y){
-    sim.select(index,x,y,time());
+    const now=time();
+    if(index>=0&&!finished&&cancelAt===null)cancelAt=now;
+    sim.select(index,x,y,now);
     if(current!==index){
       current=index;
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
@@ -263,15 +346,23 @@ function mount(root){
     b.addEventListener('click',e=>{if(e.detail===0)show(current===i?-1:i)});
   });
   window.addEventListener('blur',()=>{if(current>=0)show(-1)});
-  document.addEventListener('visibilitychange',schedule);
+  document.addEventListener('visibilitychange',()=>{stamp=null;schedule()});
   if(reduce.addEventListener)reduce.addEventListener('change',schedule);
   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
-    visible=e.isIntersecting;
+    stamp=null;visible=e.isIntersecting;
     if(!visible&&current>=0)show(-1);
     if(visible)schedule();
   }).observe(root);
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(root);
   window.addEventListener('resize',fit,{passive:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
+    stamp=null;inView=e.isIntersecting&&e.intersectionRatio>=.45;
+    if(!finished)schedule();
+  },{threshold:[0,.45]}).observe(buttons[1]);
+  const img=root.querySelector('img');
+  function start(){ready=true;stamp=null;schedule()}
+  if(img&&!img.complete)img.addEventListener('load',start,{once:true});
+  else start();
   fit();
 }
 document.querySelectorAll('[data-safer-columns]').forEach(mount);
