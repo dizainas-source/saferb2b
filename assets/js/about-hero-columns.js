@@ -1,0 +1,279 @@
+
+(()=>{
+"use strict";
+function glassLights() {
+  const width=2048, height=1152;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  // Coordinates follow only the visible glass. Neither of the two dark
+  // foreground walls belongs to an interactive surface.
+  const west=[[1126,370.1],[989,451.8],[1262.1,417.3],[1126,483.4],
+              [1126,665.2],[988.9,704.65],[1214.2,639.3],[1262.1,490.8],
+              [1214.2,510.8],[1117.2,487.2]];
+  const middle=[[1473.9,166.5],[1298.6,271.05],[1649.6,271.05],[1473.9,349.4],
+                [1473.9,564.7],[1298.6,614.9],[1649.6,614.9]];
+  const east=west.map(([x,y])=>[2948-x,y]);
+  const surfaces=[west,middle,east].map((points,id)=>{
+    const main=id===1;
+    const poly=(...ids)=>ids.map(i=>points[i]);
+    const loop=main?poly(0,2,6,4,5,1):poly(0,2,7,8,6,4,5,1);
+    const top=main?poly(0,2,3,1):poly(0,2,3,9,1);
+    const edge=(u,v,k=1)=>{
+      const a=points[u],b=points[v],len=distance(a,b);
+      const dx=(b[0]-a[0])/len,dy=(b[1]-a[1])/len;
+      return {a,b,u,v,k,len,dx,dy,
+        near(x,y){
+          const l=clamp(((x-a[0])*dx+(y-a[1])*dy)/len)*len;
+          const px=a[0]+l*dx,py=a[1]+l*dy;
+          return {l,px,py,d:Math.hypot(px-x,py-y)};
+        }};
+    };
+    const edges=[edge(0,1),edge(0,2),edge(1,5),edge(2,main?6:7),edge(0,3,.78),
+                 edge(3,4,1.08),edge(1,main?3:9,.59),edge(3,2,.61),edge(5,4,.72),edge(4,6,.72)];
+    if(!main)edges.push(edge(9,3,.62));
+    // Shortest paths on the edge network keep the entry highlight on the glass.
+    const paths=points.map((_,i)=>points.map((_,j)=>i===j?0:Infinity));
+    for(const e of edges)paths[e.u][e.v]=paths[e.v][e.u]=e.len;
+    for(let k=0;k<points.length;k++)for(let i=0;i<points.length;i++)for(let j=0;j<points.length;j++)
+      paths[i][j]=Math.min(paths[i][j],paths[i][k]+paths[k][j]);
+    return {points,loop,top,id,edges,paths,main,
+      center:main?[1474,402]:[points[0][0],538],
+      scale:main?1:.84, source:null, intensity:0, since:-100, at:[0,0], target:[0,0]};
+  });
+  const pointIn=(pts,x,y)=>{
+    let hit=false;
+    for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+      const [a,b]=pts[i],[c,d]=pts[j];
+      if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;
+    }
+    return hit;
+  };
+  function hit(x,y,tolerance=2.5){
+    for(const s of surfaces)if(pointIn(s.loop,x,y))return s.id;
+    for(const s of surfaces)if(s.edges.some(e=>e.near(x,y).d<tolerance))return s.id;
+    return -1;
+  }
+  let active=-1,previous=null;
+  function select(index,x,y,now) {
+    const s=surfaces[index];
+    if(s){
+      if(!Number.isFinite(x)||!Number.isFinite(y))[x,y]=s.center;
+      if(index!==active){
+        s.since=now;
+        s.at=[x,y];
+        const e=s.edges.reduce((a,b)=>a.near(x,y).d<=b.near(x,y).d?a:b);
+        const foot=e.near(x,y);
+        const dist=s.points.map((_,j)=>Math.min(s.paths[e.u][j]+foot.l,s.paths[e.v][j]+e.len-foot.l));
+        s.source={e,l:foot.l,dist};
+        s.startIntensity=s.intensity;
+        s.startXY=[x,y];
+      }
+      s.target=[x,y];
+    }
+    active=index;
+  }
+  function draw(c,now,reduced=false){
+    c.clearRect(0,0,width,height);
+    const dt=previous===null?1/60:Math.max(0,Math.min(.09,now-previous));previous=now;
+    let more=false;
+    c.save();c.globalCompositeOperation='lighter';
+    function glow(x,y,rx,ry,p,color='66,148,255',angle=0){
+      if(p<.002)return;
+      c.save();c.translate(x,y);c.rotate(angle);c.scale(rx,ry);
+      const g=c.createRadialGradient(0,0,0,0,0,1);
+      const alpha=Math.min(1,p);
+      for(const [t,f] of [[0,1],[.12,.92],[.32,.56],[.61,.145],[.83,.028],[1,0]])
+        g.addColorStop(t,'rgba('+color+','+alpha*f+')');
+      c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
+    }
+    function clip(pts){c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);c.closePath();c.clip()}
+    for(const s of surfaces){
+      const on=s.id===active,age=Math.max(0,now-s.since);
+      if(!on&&s.intensity===0)continue;
+      s.intensity=reduced?(on?1:0):mix(s.intensity,on?1:0,1-Math.exp(-dt/(on?.068:.135)));
+      if(s.intensity<.002&&!on){s.intensity=0;continue}
+      if(s.intensity>.999&&on)s.intensity=1;
+      for(let i=0;i<2;i++)s.at[i]=mix(s.at[i],s.target[i],reduced?1:1-Math.exp(-dt/.058));
+      const [x,y]=s.at, A=s.intensity,S=s.scale;
+      if(!reduced&&(!on||age<1.04||distance(s.at,s.target)>.15))more=true;
+      const travel=reduced?1e6:age*1150*S;
+      const reveal=d=>reduced?1:mix(s.startIntensity,1,ease((travel+84*S-d)/(160*S)));
+      const moving=!reduced&&age<1;
+      const q=s.source;
+      const where=s.edges.map(e=>e.near(x,y));
+      const closest=Math.min(...where.map(p=>p.d));
+      const activation=e=>e===q.e?0:Math.min(q.dist[e.u],q.dist[e.v]);
+      const fill=A*(reduced?1:.24+.76*ease(age/.42));
+      const [sx,sy]=s.center;
+      // Reflected light is clipped to the selected faces, including the occlusion.
+      c.save();clip(s.loop);
+      glow(sx,sy,253*S,344*S,.11*fill,'36,113,255');
+      glow(x,y,164*S,184*S,.18*fill,'67,163,255');
+      glow(x,y,34*S,194*S,.057*fill,'137,215,255');
+      for(const e of s.edges.slice(2,6)){
+        const bottom=e.b[1],top=e.a[1];
+        glow(e.a[0],(top+bottom)/2,52*S,(bottom-top)*.98,.20*fill*reveal(activation(e)),'70,158,255');
+      }
+      c.save();clip(s.top);
+      glow(s.points[0][0],s.points[0][1]+58*S,215*S,166*S,.29*fill*reveal(q.dist[0]),'112,190,255');
+      c.restore();c.restore();
+      // Multi-scale refraction and a fine bright core along each real edge.
+      for(let i=0;i<s.edges.length;i++){
+        const e=s.edges[i],n=where[i],p=A*e.k,l=e.len;
+        const dist=t=>e===q.e?Math.abs(t-q.l):Math.min(q.dist[e.u]+t,q.dist[e.v]+l-t);
+        const local=Math.exp(-Math.max(0,n.d-closest)/(36*S));
+        const follow=local*reveal(dist(n.l))*p;
+        if(!reduced&&travel+85*S<activation(e)&&s.startIntensity<.002)continue;
+        c.save();c.transform(e.dx,e.dy,-e.dy,e.dx,...e.a);
+        c.beginPath();c.rect(-1,-78,l+2,156);c.clip();
+        const divisions=Math.max(5,Math.round(l/(11*S)));
+        function band(w,alpha,rgb){
+          const g=c.createLinearGradient(0,0,l,0);
+          for(let j=0;j<=divisions;j++){
+            const t=j/divisions;
+            const a=p*alpha*reveal(dist(t*l));
+            g.addColorStop(t,'rgba('+rgb+','+Math.min(1,a)+')');
+          }
+          c.fillStyle=g;c.fillRect(-.28,-w*S/2,l+.56,w*S);
+        }
+        // A soft spill without a rectangular line endpoint.
+        const count=Math.ceil(l/(38*S));
+        for(let j=0;j<count;j++){
+          const a=(j+.5)*l/count;
+          const r=p*reveal(dist(a));
+          glow(a,0,80*S,44*S,.131*r,'44,120,255');
+          glow(a,0,58*S,14*S,.236*r,'81,172,255');
+        }
+        band(6,.175,'88,164,255');
+        band(2.5,.57,'125,205,255');
+        band(1.18,.86,'211,246,255');
+        glow(n.l,0,144*S,39*S,.43*follow,'69,161,255');
+        glow(n.l,0,83*S,10*S,.72*follow,'137,213,255');
+        glow(n.l,0,44*S,2.4*S,.87*follow,'237,253,255');
+        if(moving){
+          const flashes=e===q.e?[q.l+travel,q.l-travel]:[travel-q.dist[e.u],l-(travel-q.dist[e.v])];
+          for(let j=0;j<2;j++){
+            const a=flashes[j];
+            if(a<0||a>l||Math.abs(dist(a)-travel)>2)continue;
+            const power=p*(1-ease((age-.54)/.38));
+            glow(a,0,58*S,17*S,.54*power,'102,192,255');
+            glow(a,0,26*S,3.8*S,.9*power,'201,239,255');
+          }
+        }
+        c.restore();
+      }
+    }
+    c.restore();return more;
+  }
+  return {hit,select,draw,regions:surfaces.map(s=>s.loop)};
+}
+function mount(root){
+  if(root.hasAttribute('data-lit-ready'))return;
+  root.setAttribute('data-lit-ready','');
+  const sim=glassLights();
+  const layer=document.createElement('canvas');
+  layer.setAttribute('aria-hidden','true');
+  layer.style.cssText='position:absolute;left:43.75%;top:0;width:56.25%;height:75%;pointer-events:none;mix-blend-mode:screen;display:block';
+  const ctx=layer.getContext('2d',{alpha:true});
+  if(!ctx)return;
+  root.appendChild(layer);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons=sim.regions.map((coords,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label',['Kairioji kolona','Centrinė kolona','Dešinioji kolona'][i]);
+    b.setAttribute('aria-pressed','false');
+    const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]),a=Math.min(...xs),t=Math.min(...ys);
+    const w=Math.max(...xs)-a,h=Math.max(...ys)-t;
+    const poly=coords.map(([x,y])=>((x-a)/w*100)+'% '+((y-t)/h*100)+'%').join(',');
+    b.style.cssText='appearance:none;display:block;position:absolute;left:'+a/2048*100+'%;top:'+t/1152*100+'%;width:'+w/2048*100+'%;height:'+h/1152*100+'%;border:0;background:transparent;outline:0;box-shadow:none;padding:0;margin:0;cursor:pointer;clip-path:polygon('+poly+');touch-action:manipulation;-webkit-tap-highlight-color:transparent';
+    root.appendChild(b);
+    return b;
+  });
+  let current=-1,frame=0,visible=true,keyboard=false,touch=null,device='mouse';
+  const time=()=>performance.now()/1000;
+  function paint(){
+    frame=0;
+    if(!visible||document.hidden)return;
+    if(sim.draw(ctx,time(),reduce.matches))schedule();
+  }
+  function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(paint)}
+  function show(index,x,y){
+    sim.select(index,x,y,time());
+    if(current!==index){
+      current=index;
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    }
+    schedule();
+  }
+  function map(e){
+    const r=root.getBoundingClientRect();
+    const x=(e.clientX-r.left)*2048/r.width,y=(e.clientY-r.top)*1152/r.height;
+    const tol=e.pointerType==='touch'?Math.min(11,2.1*2048/r.width):2.25;
+    return [sim.hit(x,y,tol),x,y];
+  }
+  function fit(){
+    const r=root.getBoundingClientRect();
+    const s=Math.min(2,Math.max(.5,r.width*Math.max(1.15,window.devicePixelRatio||1)/2048));
+    const h=Math.round(288*s)*3,w=h*4/3;
+    if(layer.width!==w||layer.height!==h){
+      layer.width=w;layer.height=h;
+      const scale=w/1152;
+      ctx.setTransform(scale,0,0,scale,-896*scale,0);
+      schedule();
+    }
+  }
+  function mouse(e){
+    if(e.pointerType==='touch'||!e.isPrimary)return;
+    keyboard=false;device=e.pointerType;
+    const pos=map(e);
+    if(pos[0]!==-1||current!==-1)show(...pos);
+  }
+  root.addEventListener('pointermove',mouse);
+  root.addEventListener('pointerleave',e=>{
+    if(e.pointerType!=='touch'&&!keyboard&&current>=0)show(-1);
+  });
+  root.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary)return;
+    keyboard=false;device=e.pointerType;
+    if(e.pointerType==='touch')touch=[e.clientX,e.clientY,e.pointerId];
+    else mouse(e);
+  });
+  root.addEventListener('pointerup',e=>{
+    if(!touch||e.pointerType!=='touch'||e.pointerId!==touch[2])return;
+    if(Math.hypot(e.clientX-touch[0],e.clientY-touch[1])<12){
+      const pos=map(e);
+      if(pos[0]===current)show(-1);else show(...pos);
+    }
+    touch=null;
+  });
+  root.addEventListener('pointercancel',()=>{touch=null});
+  document.addEventListener('pointerdown',e=>{
+    if(!root.contains(e.target)&&current>=0)show(-1);
+  },{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Tab')keyboard=true;
+    if(e.key==='Escape'&&current>=0)show(-1);
+  });
+  buttons.forEach((b,i)=>{
+    b.addEventListener('focus',()=>{if(keyboard||device!=='touch'&&b.matches(':focus-visible')){keyboard=true;show(i)}});
+    b.addEventListener('blur',()=>{if(keyboard&&current===i)show(-1)});
+    b.addEventListener('click',e=>{if(e.detail===0)show(current===i?-1:i)});
+  });
+  window.addEventListener('blur',()=>{if(current>=0)show(-1)});
+  document.addEventListener('visibilitychange',schedule);
+  if(reduce.addEventListener)reduce.addEventListener('change',schedule);
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
+    visible=e.isIntersecting;
+    if(!visible&&current>=0)show(-1);
+    if(visible)schedule();
+  }).observe(root);
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(root);
+  window.addEventListener('resize',fit,{passive:true});
+  fit();
+}
+document.querySelectorAll('[data-safer-columns]').forEach(mount);
+
+})();

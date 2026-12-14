@@ -2069,6 +2069,11 @@ input::placeholder, textarea::placeholder {
   letter-spacing: 0;
 }
 
+@media (max-width: 48rem) {
+  :is(.service-page, .about-page, .contact-page) {
+    --inner-heading-content-gap: clamp(1rem, calc(1rem + (100vw - 24.375rem) * .009009009), 1.25rem);
+  }
+}
 .contact-page__intro {
   min-height: 14.375rem;
   padding-top: 8.75rem;
@@ -2106,6 +2111,9 @@ input::placeholder, textarea::placeholder {
   .contact-page__intro {
     min-height: 0;
     padding-block: 1.5rem 0;
+  }
+  .contact-page .contact {
+    padding-top: var(--inner-heading-content-gap);
   }
 }
 .service-hero {
@@ -2607,7 +2615,7 @@ input::placeholder, textarea::placeholder {
   .service-hero {
     --service-copy-width: 100%;
     --service-copy-top: clamp(1.25rem, calc(1.25rem + (100vw - 24.375rem) * .054054054), 2.75rem);
-    --service-copy-gap: 1.5rem;
+    --service-copy-gap: var(--inner-heading-content-gap);
     min-height: 0;
   }
   .service-cards {
@@ -2876,7 +2884,6 @@ input::placeholder, textarea::placeholder {
 @media (max-width: 48rem) {
   .service-page--safercode .service-hero {
     --service-copy-width: clamp(20rem, calc(20rem + (100vw - 24.375rem) * .873873874), 44.25rem);
-    --service-copy-gap: clamp(1rem, calc(1rem + (100vw - 24.375rem) * .009009009), 1.25rem);
   }
   .service-page .service-cards {
     gap: 1.25rem;
@@ -2984,12 +2991,18 @@ input::placeholder, textarea::placeholder {
 
 .about-hero__image {
   position: absolute;
-  width: 89.1146%;
-  height: auto;
-  max-width: none;
-  left: 26.56%;
-  top: -28.89%;
-  transform-origin: 80% 45%;
+  width: 112%;
+  aspect-ratio: 16/9;
+  left: -1%;
+  top: -2.75rem;
+  pointer-events: auto;
+}
+
+.about-hero__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .about-hero__cover {
@@ -2997,6 +3010,7 @@ input::placeholder, textarea::placeholder {
   left: 1.56%;
   width: 98.33%;
   height: auto;
+  pointer-events: none;
 }
 
 .about-hero__cover--top {
@@ -3016,6 +3030,11 @@ input::placeholder, textarea::placeholder {
   align-items: flex-start;
   gap: 2rem;
   padding-top: 8.75rem;
+  pointer-events: none;
+}
+
+.about-hero__inner > * {
+  pointer-events: auto;
 }
 
 .about-hero__inner h1, .about-hero__inner p {
@@ -3148,9 +3167,9 @@ input::placeholder, textarea::placeholder {
     clip-path: inset(0 0 0 2rem);
   }
   .about-hero__image {
-    width: 89.0616%;
-    left: 28.982%;
-    top: -13.56875rem;
+    width: 112%;
+    left: -1%;
+    top: -2.75rem;
   }
   .about-hero__inner {
     --about-copy-width: clamp(36rem, calc(44.625rem - (100vw - 52.125rem) * .274900398), 44.625rem);
@@ -3203,9 +3222,9 @@ input::placeholder, textarea::placeholder {
     background: linear-gradient(transparent, var(--color-alias-surface-dark));
   }
   .about-hero__image {
-    width: 159.925%;
-    left: -31.845%;
-    top: clamp(3.9125rem, 9.7625rem - (100vw - 24.375rem) * 0.210810811, 9.7625rem);
+    width: 170%;
+    left: -72%;
+    top: clamp(15rem, 27vw, 19rem);
   }
   .about-hero__cover {
     display: none;
@@ -3213,7 +3232,7 @@ input::placeholder, textarea::placeholder {
   .about-hero__inner {
     --about-copy-width: 44.625rem;
     padding-top: clamp(1.25rem, 1.25rem + (100vw - 24.375rem) * 0.045045045, 2.5rem);
-    gap: clamp(1rem, 1rem + (100vw - 24.375rem) * 0.009009009, 1.25rem);
+    gap: var(--inner-heading-content-gap, clamp(1rem, 1rem + (100vw - 24.375rem) * 0.009009009, 1.25rem));
   }
   .about-hero__break {
     display: none;
@@ -3258,9 +3277,6 @@ input::placeholder, textarea::placeholder {
   .about-hero__inner p {
     width: min(43.75rem, 48vw - var(--layout-content-gutter));
   }
-  .about-hero__image {
-    left: calc(28.982% + clamp(0rem, (83.5rem - 100vw) * 0.36, 8rem));
-  }
 }
 @media (max-width: 35rem) {
   .about-hero {
@@ -3268,7 +3284,7 @@ input::placeholder, textarea::placeholder {
     min-height: calc(clamp(40rem, 40rem + (100vw - 24.375rem) * 0.774774775, 61.5rem) + var(--about-mobile-art-shift));
   }
   .about-hero__image {
-    top: calc(clamp(3.9125rem, 9.7625rem - (100vw - 24.375rem) * 0.210810811, 9.7625rem) + var(--about-mobile-art-shift));
+    top: calc(clamp(15rem, 27vw, 19rem) + var(--about-mobile-art-shift));
   }
 }
 @media (max-width: 48rem) {
