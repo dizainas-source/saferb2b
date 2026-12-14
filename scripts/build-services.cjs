@@ -67,8 +67,9 @@ for (const [slug, service] of Object.entries(services)) {
   const heroImage = `<img class="service-hero__column" src="${service.heroImage}" alt="">`;
   const heroPictureBreakpoint = service.heroPictureBreakpoint ?? '75rem';
   const heroArt = `<picture><source media="(max-width: ${heroPictureBreakpoint})" srcset="assets/images/service-hero-visual-figma.png">${heroImage}</picture>`;
-  const aiEdges = slug === 'saferai' ? '<div class="service-hero__ai-edges" aria-hidden="true"><img src="assets/images/saferai-hero-edges.png" alt=""><canvas></canvas></div>' : '';
-  const serviceEffect = slug !== 'saferai' ? `<div class="service-hero__effect" data-effect="${slug}" aria-hidden="true"><img src="assets/images/saferai-hero-edges.png" alt="">${slug === 'saferuptime' ? '<span class="service-hero__effect-shade"></span>' : ''}<canvas></canvas></div>` : '';
+  const responsiveHero = '<picture><source media="(max-width: 56.25rem)" srcset="assets/images/service-hero-mobile.png"><img src="assets/images/saferai-hero-edges.png" alt=""></picture>';
+  const aiEdges = slug === 'saferai' ? `<div class="service-hero__ai-edges" aria-hidden="true">${responsiveHero}<canvas></canvas></div>` : '';
+  const serviceEffect = slug !== 'saferai' ? `<div class="service-hero__effect" data-effect="${slug}" aria-hidden="true">${responsiveHero}${slug === 'saferuptime' ? '<span class="service-hero__effect-shade"></span>' : ''}<canvas></canvas></div>` : '';
   const serviceFooter = service.mobileFooterImage
     ? footer.replace(/<img class="footer__visual-image"[^>]*>/, image => `<picture><source media="(max-width: 48rem)" srcset="${service.mobileFooterImage}">${image}</picture>`)
     : footer;

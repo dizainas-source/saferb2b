@@ -293,7 +293,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-hero__ai-edges { display: none; }
 .service-hero__effect { display: none; }
 
-@media (width > 75rem) {
+@media (width > 56.25rem) {
   :is(.service-page--safercode, .service-page--saferuptime) .service-hero {
     .service-hero__art, &.has-hero-video .service-hero__motion { visibility: hidden; }
     .service-hero__effect { display: block; position: absolute; inset: auto 0 0; aspect-ratio: 2048 / 853; pointer-events: none; }
@@ -381,6 +381,10 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   }
 }
 
+@media (56.25rem < width <= 75rem) {
+  .service-hero { min-height: clamp(32rem, calc(32rem + (100vw - 56.25rem) * .12), 34.25rem); }
+}
+
 @media (56.25rem < width <= 120rem) {
   .service-page--saferai .service-hero__art { inset: auto 0 0; }
   .service-page--saferai .service-hero__column { height: auto; }
@@ -393,6 +397,13 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 }
 
 @media (max-width: 56.25rem) {
+  .service-page .service-hero {
+    .service-hero__art, &.has-hero-video .service-hero__motion { visibility: hidden; }
+    :is(.service-hero__effect, .service-hero__ai-edges) { display: block; position: absolute; inset: 0; pointer-events: none; }
+    :is(.service-hero__effect, .service-hero__ai-edges) :is(img, canvas, .service-hero__effect-shade) { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .service-hero__effect-shade { background: var(--color-alias-surface-dark); opacity: 0; }
+    .service-hero__ai-edges canvas { mix-blend-mode: screen; }
+  }
   .service-hero {
     display: flex;
     flex-direction: column;
@@ -403,7 +414,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
     display: block;
     position: relative;
     order: 1;
-    width: min(100%, 52.125rem);
+    width: 100%;
     margin-inline: auto;
     margin-top: clamp(-5rem, -12vw, -2.5rem);
     aspect-ratio: 1;
@@ -456,6 +467,11 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-hero__inner h1 { overflow-wrap: anywhere; @include type.type-display-lm-600; background: linear-gradient(166deg,var(--color-semantic-primary-50),var(--color-semantic-primary-200) 44%,var(--color-semantic-primary-300) 78%,var(--color-semantic-primary-200)); color: transparent; background-clip: text; }
 .service-hero__subtitle { @include type.type-title-xl-600; font-family: var(--font-font-family-michroma); font-weight: 400; color: var(--color-alias-text-secondary-3); }
 .service-hero__description { @include type.type-title-l-400; color: var(--color-alias-text-primary); }
+@media (56.25rem < width <= 83.5rem) {
+  .service-hero__copy { width: 100%; }
+  .service-hero__copy .service-hero__subtitle { max-width: 100%; }
+  .service-hero__copy .service-hero__description { max-width: clamp(29rem, 53vw, 41rem); }
+}
 .service-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; padding-block: var(--layout-section-space); }
 .service-card { position: relative; min-width: 0; min-height: 31.25rem; padding: 3rem; overflow: clip; border: 1px solid var(--color-semantic-primary-800); border-radius: .75rem; background: linear-gradient(68.145deg,var(--color-semantic-secondary-900) 3.57%,var(--color-semantic-secondary-800) 30.36%,var(--color-semantic-secondary-700) 54.46%,var(--color-semantic-primary-800) 73.21%,var(--color-semantic-primary-700) 86.61%,var(--color-semantic-primary-600) 92.86%); }
 .service-card::after { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(36, 112, 255, .16); mix-blend-mode: screen; opacity: 0; pointer-events: none; transition: opacity .2s ease; }

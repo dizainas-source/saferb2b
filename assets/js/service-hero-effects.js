@@ -6,7 +6,7 @@
   const shade = view.querySelector('.service-hero__effect-shade');
   const context = canvas.getContext('2d');
   if (!context) return;
-  const desktop = matchMedia('(min-width: 75.001rem)');
+  const desktop = matchMedia('(width > 56.25rem)');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let visible = true, effect, frame = 0, previous = null, elapsed = 0;
   const width = 2048, height = 853;
@@ -32,22 +32,36 @@
     if (previous !== null) elapsed += Math.min(90, now - previous) / 1000;
     previous = now;
     context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, width, height);
-    context.setTransform(scale, 0, 0, scale, x, y);
+    // The mobile export is a square crop of the same glass column.
+    const mobileScale = 256 / 260;
+    const sceneScale = desktop.matches ? 1 : mobileScale;
+    const offsetX = desktop.matches ? 0 : 353 - 1484.5 * mobileScale;
+    const offsetY = desktop.matches ? 0 : 303 - 310 * mobileScale;
+    const canvasX = desktop.matches ? 1 : width / 834;
+    const canvasY = desktop.matches ? 1 : height / 834;
+    context.setTransform(scale * sceneScale * canvasX, 0, 0, scale * sceneScale * canvasY, (x * sceneScale + offsetX) * canvasX, (y * sceneScale + offsetY) * canvasY);
     if (uptime) {
-      const time = elapsed % 8;
-      // Gradually dim the whole artwork, ignite, then keep the edges gently alive.
-      const phase = time < 1.8 ? time * (2.24 / 1.8) : Math.min(3.45, 2.24 + time - 1.8);
-      const fadeIn = Math.min(1, Math.max(0, (time - 2.2) / .8));
-      const fadeOut = Math.min(1, Math.max(0, (8 - time) / .8));
-      const ambient = .35 * fadeIn * fadeOut * (.7 + .3 * Math.sin(time * 2.1));
-      shade.style.opacity = String(.82 * (1 - effect.power(phase)));
+      const cycle = 9.8, dimEnd = 1.8, pulseDuration = 1.8;
+      const igniteAt = dimEnd + pulseDuration, time = elapsed % cycle;
+      // Three short pulses in the dark precede ignition; the later glow stays unchanged.
+      const pulsing = time >= dimEnd && time < igniteAt;
+      const smooth = value => { const t = Math.max(0, Math.min(1, value)); return t * t * t * (t * (t * 6 - 15) + 10); };
+      const pulseTime = pulsing ? (time - dimEnd) / .6 : 0;
+      const pulseIndex = Math.min(2, Math.floor(pulseTime));
+      const progress = pulseTime - pulseIndex;
+      const pulse = pulsing ? [.72, .85, 1][pulseIndex] * smooth(progress / .4) * (1 - smooth((progress - .4) / .6)) : 0;
+      const phase = time < dimEnd ? time * (2.12 / dimEnd) : pulsing ? 2.12 : Math.min(3.45, 2.24 + time - igniteAt);
+      const fadeIn = Math.min(1, Math.max(0, (time - igniteAt - .4) / .8));
+      const fadeOut = Math.min(1, Math.max(0, (cycle - time) / .8));
+      const ambient = .42 * pulse + .35 * fadeIn * fadeOut * (.7 + .3 * Math.sin(time * 2.1));
+      shade.style.opacity = String(.82 * (1 - effect.power(phase)) * (1 - .3 * pulse));
       effect.draw(context, phase, { overlayOnly: true, ambient });
     } else effect.draw(context, elapsed);
     frame = requestAnimationFrame(tick);
   }
   function refresh() {
     cancelAnimationFrame(frame); previous = null;
-    if (effect && desktop.matches && motion.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (effect && motion.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
     else { context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, width, height); if (shade) shade.style.opacity = '0'; }
   }
   desktop.addEventListener('change', refresh);

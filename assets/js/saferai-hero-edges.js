@@ -5,7 +5,13 @@
 const scene={w:2048,h:853};
 const area={x:1200,y:192,w:640,h:640};
 const ratio=260/168.5;
-function align(ctx){
+function align(ctx, mobile=false){
+  if(mobile){
+    const sx=ctx.canvas.width/834, sy=ctx.canvas.height/834;
+    const mobileRatio=ratio*256/260;
+    ctx.setTransform(sx*mobileRatio,0,0,sy*mobileRatio,sx*(353-513*mobileRatio),sy*(303-248*mobileRatio));
+    return;
+  }
   const sx=ctx.canvas.width/area.w,sy=ctx.canvas.height/area.h;
   ctx.setTransform(sx*ratio,0,0,sy*ratio,
     sx*(1484.5-513*ratio-area.x),sy*(310-248*ratio-area.y));
@@ -94,15 +100,17 @@ function makeFilter(){
   const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return;
   const effect = makeFilter();
-  const desktop = matchMedia('(min-width: 75.001rem)');
+  const desktop = matchMedia('(width > 56.25rem)');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let visible = true, time = 0, request = 0, previous = null;
   function fit() {
-    const scale = Math.min(2, Math.max(1, view.getBoundingClientRect().width / scene.w * Math.max(1.75, devicePixelRatio || 1)));
-    const width = Math.round(scale * area.w), height = Math.round(scale * area.h);
+    const mobile = !desktop.matches;
+    const basis = mobile ? 834 : area.w;
+    const scale = Math.min(2, Math.max(1, view.getBoundingClientRect().width / (mobile ? 834 : scene.w) * Math.max(1.75, devicePixelRatio || 1)));
+    const width = Math.round(scale * basis), height = Math.round(scale * basis);
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width; canvas.height = height;
-      align(ctx);
+      align(ctx, mobile);
       effect.draw(ctx, time);
     }
   }
@@ -114,7 +122,7 @@ function makeFilter(){
   }
   function refresh() {
     cancelAnimationFrame(request); previous = null;
-    if (desktop.matches && motion.matches && visible && !document.hidden) {
+    if (motion.matches && visible && !document.hidden) {
       fit(); request = requestAnimationFrame(frame);
     } else {
       ctx.clearRect(-2000, -2000, 4000, 4000);
