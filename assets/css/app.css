@@ -773,7 +773,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   filter: brightness(calc(1 + var(--edge-glow, 0) * 0.4));
 }
 
-.story__fog {
+.story__fog, .story__glow {
   position: absolute;
   width: 100%;
   height: auto;
@@ -781,6 +781,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   left: -0.94%;
   top: -19.75%;
   pointer-events: none;
+}
+
+.story__glow {
+  mix-blend-mode: screen;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2552,10 +2556,7 @@ input::placeholder, textarea::placeholder {
   .service-hero__copy {
     width: 100%;
   }
-  .service-hero__copy .service-hero__subtitle {
-    max-width: 100%;
-  }
-  .service-hero__copy .service-hero__description {
+  .service-hero__copy :is(.service-hero__subtitle, .service-hero__description) {
     max-width: clamp(29rem, 53vw, 41rem);
   }
 }
@@ -3534,7 +3535,7 @@ input::placeholder, textarea::placeholder {
 @media (min-width: 48.0625rem) and (max-width: 90rem) {
   .story__hero .hero {
     gap: 2rem;
-    height: max(25rem, 100dvh - 12.6875rem);
+    height: clamp(25rem, 100dvh - 12.6875rem, 40rem);
   }
   .story__hero .hero p {
     max-width: 38.5rem;
@@ -3556,6 +3557,9 @@ input::placeholder, textarea::placeholder {
 @media (60.0625rem <= width < 83.5rem) {
   .story__visual {
     left: calc(29.74vw + clamp(0rem, (83.5rem - 100vw) * 0.36, 8rem));
+  }
+  .story__hero .hero {
+    height: min(clamp(22rem, 22rem + (100vw - 60rem) * 1.285714, 40rem), max(25rem, 100dvh - 12.6875rem));
   }
   .story__hero .hero p {
     max-width: min(43.75rem, 48vw - var(--layout-wrap-gutter));
@@ -3589,6 +3593,11 @@ input::placeholder, textarea::placeholder {
   }
   .services article {
     padding-inline: clamp(0.5rem, 0.5rem + (100vw - 83.5rem) * 0.0274, 1.5rem);
+  }
+}
+@media (width > 90rem) {
+  .story__hero .hero {
+    height: min(60rem, 100dvh - 6.875rem);
   }
 }
 @media (83.5rem <= width < 120rem) and (prefers-reduced-motion: no-preference) {

@@ -41,15 +41,16 @@
     const canvasY = desktop.matches ? 1 : height / 834;
     context.setTransform(scale * sceneScale * canvasX, 0, 0, scale * sceneScale * canvasY, (x * sceneScale + offsetX) * canvasX, (y * sceneScale + offsetY) * canvasY);
     if (uptime) {
-      const cycle = 9.35, dimEnd = 1.8, pulseDuration = 1.35;
-      const igniteAt = dimEnd + pulseDuration, time = elapsed % cycle;
+      const dimEnd = 1.15, firstPulse = .6, secondPulse = .4;
+      const igniteAt = dimEnd + firstPulse + secondPulse;
+      const cycle = igniteAt + 6.2, time = elapsed % cycle;
       // A longer pulse fades back into darkness, followed by a short pulse and ignition.
       const pulsing = time >= dimEnd && time < igniteAt;
       const smooth = value => { const t = Math.max(0, Math.min(1, value)); return t * t * t * (t * (t * 6 - 15) + 10); };
       const pulseTime = pulsing ? time - dimEnd : 0;
-      const pulseIndex = pulseTime < .95 ? 0 : 1;
-      const progress = pulseIndex === 0 ? pulseTime / .95 : (pulseTime - .95) / .4;
-      const pulse = pulsing ? [.85, 1][pulseIndex] * smooth(progress / .4) * (1 - smooth((progress - .4) / .6)) : 0;
+      const first = pulseTime < firstPulse;
+      const progress = first ? pulseTime / firstPulse : (pulseTime - firstPulse) / secondPulse;
+      const pulse = pulsing ? (first ? .85 : 1) * smooth(progress / .4) * (1 - smooth((progress - .4) / .6)) : 0;
       const phase = time < dimEnd ? time * (2.12 / dimEnd) : pulsing ? 2.12 : Math.min(3.45, 2.24 + time - igniteAt);
       const fadeIn = Math.min(1, Math.max(0, (time - igniteAt - .4) / .8));
       const fadeOut = Math.min(1, Math.max(0, (cycle - time) / .8));

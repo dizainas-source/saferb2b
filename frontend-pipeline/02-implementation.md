@@ -6,4 +6,4 @@ Tipografiją tikrink kaip visą receptą: šeimą, svorį, dydį, line-height ir
 
 Patikrink, kad reikalingas šriftas ir svoriai įkelti, o naudojamų kalbų simboliai, įskaitant lietuviškus, rodomi be netikėto fallback. Išlaikyk projekto vertimų ir turinio pateikimo tvarką.
 
-Media atveju palygink Figma frame, tikrą source dydį ir naršyklėje atvaizduojamą dydį; prieš keisdamas crop, object-fit ar wrapper patikrink assetą. Dekoratyvias ikonas pažymėk pagal jų HTML naudojimo būdą.
+Prieš keisdamas crop, object-fit ar wrapper palygink šaltinio ir naršyklėje rodomo vaizdo matmenis. Įgyvendindamas „Figma“ maketą papildomai palygink su jo frame. Dekoratyvias ikonas pažymėk pagal jų HTML naudojimo būdą.

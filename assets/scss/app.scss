@@ -25,7 +25,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .story__stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
 .story__visual { position: absolute; width: 93.75vw; aspect-ratio: 3 / 2; left: 29.74vw; top: -1.4vw; overflow: hidden; transform-origin: top left; will-change: transform; mask-image: linear-gradient(to right, transparent, #000 14%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 82%, transparent); mask-composite: intersect; }
 .story__visual img { position: absolute; width: 100%; height: auto; left: -0.94%; top: -19.75%; filter: brightness(calc(1 + var(--edge-glow, 0) * .4)); }
-.story__fog { position: absolute; width: 100%; height: auto; aspect-ratio: 2480 / 2364; left: -.94%; top: -19.75%; pointer-events: none; }
+.story__fog, .story__glow { position: absolute; width: 100%; height: auto; aspect-ratio: 2480 / 2364; left: -.94%; top: -19.75%; pointer-events: none; }
+.story__glow { mix-blend-mode: screen; }
 @media (prefers-reduced-motion: reduce) { .story__fog { display: none; } }
 .story__cover { position: absolute; inset: auto 0 0; height: 32%; background: linear-gradient(transparent, $background); pointer-events: none; }
 .story__hero { position: relative; z-index: 1; will-change: transform; }
@@ -500,8 +501,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-hero__description { @include type.type-title-l-400; color: var(--color-alias-text-primary); }
 @media (56.25rem < width <= 83.5rem) {
   .service-hero__copy { width: 100%; }
-  .service-hero__copy .service-hero__subtitle { max-width: 100%; }
-  .service-hero__copy .service-hero__description { max-width: clamp(29rem, 53vw, 41rem); }
+  .service-hero__copy :is(.service-hero__subtitle, .service-hero__description) { max-width: clamp(29rem, 53vw, 41rem); }
 }
 .service-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; padding-block: var(--layout-section-space); }
 .service-card { position: relative; min-width: 0; min-height: 31.25rem; padding: 3rem; overflow: clip; border: 1px solid var(--color-semantic-primary-800); border-radius: .75rem; background: linear-gradient(68.145deg,var(--color-semantic-secondary-900) 3.57%,var(--color-semantic-secondary-800) 30.36%,var(--color-semantic-secondary-700) 54.46%,var(--color-semantic-primary-800) 73.21%,var(--color-semantic-primary-700) 86.61%,var(--color-semantic-primary-600) 92.86%); }
@@ -923,7 +923,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 
 // Home hero: Figma 8516:1288 and 8516:1525 responsive anchors.
 @media (min-width: 48.0625rem) and (max-width: 90rem) {
-  .story__hero .hero { gap: 2rem; height: max(25rem, calc(100dvh - 12.6875rem)); }
+  .story__hero .hero { gap: 2rem; height: clamp(25rem, calc(100dvh - 12.6875rem), 40rem); }
   .story__hero .hero p { max-width: 38.5rem; }
   .story__hero .hero .button { width: 13.75rem; min-height: 3.125rem; height: 3.125rem; }
   .story__visual { width: 95.66vw; }
@@ -933,6 +933,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 }
 @media (60.0625rem <= width < 83.5rem) {
   .story__visual { left: calc(29.74vw + clamp(0rem, (83.5rem - 100vw) * .36, 8rem)); }
+  .story__hero .hero { height: min(clamp(22rem, calc(22rem + (100vw - 60rem) * 1.285714), 40rem), max(25rem, calc(100dvh - 12.6875rem))); }
   .story__hero .hero p { max-width: min(43.75rem, calc(48vw - var(--layout-wrap-gutter))); }
 }
 @media (min-width: 48.0625rem) and (max-width: 60rem) {
@@ -953,6 +954,10 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   }
 
   .services article { padding-inline: clamp(.5rem, calc(.5rem + (100vw - 83.5rem) * .0274), 1.5rem); }
+}
+
+@media (width > 90rem) {
+  .story__hero .hero { height: min(60rem, calc(100dvh - 6.875rem)); }
 }
 
 @media (83.5rem <= width < 120rem) and (prefers-reduced-motion: no-preference) {

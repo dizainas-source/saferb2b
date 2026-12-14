@@ -1,6 +1,6 @@
 # DS ir reuse
 
-Prieš kurdamas UI ieškok atitinkamo komponento, stiliaus, tokeno ir tikslaus asseto Figma bei kode. Užfiksuok artimiausią atitikmenį, ką galima pernaudoti ir kokie variantai reikalingi. Naują bendrą komponentą kurk, kai tai pagrįstai pakartotinai naudojamas UI; vienkartinę detalę laikyk jos savininko ribose.
+Komponentų, stilių, tokenų ir vaizdų pirmiausia ieškok projekte. Vietinėms pataisoms remkis esamu kodu ir naršykle. „Figma“ atitikmenis ir kilmę pagal tolesnes taisykles tikrink tik kai to reikalauja [užduoties maršrutas](00-routing.md). Naują bendrą komponentą kurk, kai jis bus naudojamas pakartotinai.
 
 Prieš implementaciją trumpai užrašyk svarbiausių elementų atitikmenis: Figma komponentas / stilius / tokenas → kodo atitikmuo → pernaudoti, išplėsti ar sukurti, ir kodėl. Įvertink semantinę paskirtį, ne vien vienodą spalvos reikšmę. Mažam pakeitimui pakanka vieno įrašo.
 

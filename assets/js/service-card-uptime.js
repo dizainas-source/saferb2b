@@ -31,17 +31,27 @@ function makeUptime(plate){
   // Existing vertical and sloping optical seams.
   const left=[513,248],top=[681.7,147.45],front=[681.7,323.5],foot=[681.7,530],right=[777,203.5];
   const bottom=[513,577],end=[777,558];
-  const wires=[
+  const segments=[
     [foot,top,0,.291,1.0],[bottom,left,.012,.197,.85],[left,top,.197,.303,.95],
     [end,foot,-.036,.025,.66],[bottom,foot,-.037,.048,.8],[front,left,.151,.22,.29],
     [front,[777,281],.148,.225,.24],[top,right,.295,.391,.82],
     [[478,457],[478,388],.22,.316,.145],[[478,388],[347.5,343],.312,.465,.198],
     [[347.5,343],[215,421],.457,.626,.067]
-  ].map(([a,b,s,e,m])=>({a,b,s,e,m,L:hypot(b[0]-a[0],b[1]-a[1]),angle:Math.atan2(b[1]-a[1],b[0]-a[0])}));
-  function seam(c,seg,clock){
+  ];
+  // The hero shows the entire right face, so replace the card's cropped edges.
+  const heroSegments=[
+    ...segments.filter(([a,b])=>b!==right && a!==end),
+    [top,[850,248],.295,.43,.65],[[850,577],[850,248],.012,.25,.85],
+    [[850,577],foot,-.037,.08,.8]
+  ];
+  const wires=(plate ? segments : heroSegments).map(([a,b,s,e,m])=>({a,b,s,e,m,L:hypot(b[0]-a[0],b[1]-a[1]),angle:Math.atan2(b[1]-a[1],b[0]-a[0])}));
+  function seam(c,seg,clock,hero){
     const {a,b,s,e,m,L,angle}=seg,travel=(clock-s)/(e-s),u=clamp(travel);
     if(clock<s-.024||clock>e+.49)return;
-    const gain=m*smooth(s-.016,s+.025,clock)*(1-smooth(e,e+.157,clock));
+    // Soften the moving light where several seams converge at the hero tip.
+    const tipDistance = b===top ? 1-u : a===top ? u : 1;
+    const intensity = hero ? .18 + .60*smooth(0,.35,tipDistance) : 1;
+    const gain=m*intensity*smooth(s-.016,s+.025,clock)*(1-smooth(e,e+.157,clock));
     const trail=m*smooth(s-.012,s+.024,clock)*(1-smooth(e+.02,e+.49,clock));
     c.save();c.translate(a[0],a[1]);c.rotate(angle);
     const p=L*u;
@@ -97,11 +107,11 @@ function makeUptime(plate){
       glow(c,681.7,147,23,23,'172,227,255',.49*ambient);
       glow(c,681.7,322,8,212,'96,179,255',ambient*.68);
       glow(c,513,384,7,122,'149,211,255',ambient*.59);
-      glow(c,598,197,124,3,'126,204,255',ambient*.58,-.537);
+      glow(c,598,197,options.overlayOnly ? 96 : 124,3,'126,204,255',ambient*.58,-.537);
       if (options.overlayOnly) {
         // The hero contains the entire right face, unlike the cropped card artwork.
         glow(c,850,384,7,122,'149,211,255',ambient*.59);
-        glow(c,766,197,124,3,'126,204,255',ambient*.58,.537);
+        glow(c,766,197,96,3,'126,204,255',ambient*.58,.537);
       }
     }
     if(clock>-.3&&clock<1.62){
@@ -113,7 +123,7 @@ function makeUptime(plate){
         glow(c,...foot,2.2,73,'172,230,255',.82*winding);
       }
       // The leading front travels up the large column and sweeps across its cap.
-      const rise=smooth(-.035,.04,clock)*(1-smooth(.22,.37,clock));
+      const rise=smooth(-.035,.04,clock)*(1-smooth(.22,options.overlayOnly ? .30 : .37,clock));
       if(rise>.003){
         const y=531-384*clamp(clock/.286);
         glow(c,681.7,y,112,89,'58,141,255',rise*.55);
@@ -121,32 +131,25 @@ function makeUptime(plate){
         glow(c,621,y+23,87,13,'68,146,255',rise*.25,-.355);
         glow(c,730,y+17,67,13,'82,154,255',rise*.28,.335);
       }
-      for(const seg of wires)seam(c,seg,clock);
-      if (options.overlayOnly) {
-        const extra = [
-          {a:top,b:[850,248],s:.295,e:.43,m:.82},
-          {a:[850,577],b:[850,248],s:.012,e:.25,m:.85},
-          {a:[850,577],b:foot,s:-.037,e:.08,m:.8}
-        ];
-        for (const seg of extra) {
-          seg.L=hypot(seg.b[0]-seg.a[0],seg.b[1]-seg.a[1]);
-          seg.angle=Math.atan2(seg.b[1]-seg.a[1],seg.b[0]-seg.a[0]);
-          seam(c,seg,clock);
-        }
-      }
+      for(const seg of wires)seam(c,seg,clock,options.overlayOnly);
       const flash=smooth(-.026,.017,dt)*exp(-max(0,dt)*9.8);
       const halo=smooth(-.04,.066,dt)*exp(-max(0,dt)*3.76);
       const span=1+.64*smooth(0,.35,dt);
-      // Single concentrated flash, followed by slower refraction down the glass.
-      glow(c,...top,163*span,158*span,'31,108,255',halo*.72);
-      glow(c,...top,113*span,103*span,'94,169,255',flash*.95);
-      glow(c,...top,57*span,50*span,'145,223,255',flash*1.03);
-      glow(c,...top,25,21,'249,255,255',flash*1.8);
-      glow(c,...top,159,3.2,'174,225,255',flash*.85,-.537);
-      glow(c,...top,122,2.6,'153,216,255',flash*.68,.537);
-      glow(c,...top,2.1,139,'202,235,255',flash*1.17);
-      glow(c,...top,6.6,128,'76,157,255',halo*.71);
-      glow(c,...top,198,1.05,'158,212,255',flash*.38);
+      if (options.overlayOnly) {
+        // The hero artwork already has a vertical highlight. Add only diffuse light.
+        glow(c,...top,105*span,92*span,'85,139,235',halo*.30);
+        glow(c,...top,42,38,'169,205,255',flash*.24);
+      } else {
+        glow(c,...top,163*span,158*span,'31,108,255',halo*.72);
+        glow(c,...top,113*span,103*span,'94,169,255',flash*.95);
+        glow(c,...top,57*span,50*span,'145,223,255',flash*1.03);
+        glow(c,...top,25,21,'249,255,255',flash*1.8);
+        glow(c,...top,159,3.2,'174,225,255',flash*.85,-.537);
+        glow(c,...top,122,2.6,'153,216,255',flash*.68,.537);
+        glow(c,...top,2.1,139,'202,235,255',flash*1.17);
+        glow(c,...top,6.6,128,'76,157,255',halo*.71);
+        glow(c,...top,198,1.05,'158,212,255',flash*.38);
+      }
       glow(c,682,315,71,250,'49,124,255',halo*.40);
       glow(c,545,280,76,151,'44,119,255',halo*.28,-.45);
       const echo=smooth(.04,.18,dt)*(1-smooth(.29,.92,dt));

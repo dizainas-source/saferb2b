@@ -1,8 +1,8 @@
-# Figma → frontend pipeline
+# SaferB2B frontend pipeline
 
 Šis procesas skirtas įvairių technologijų projektams. Projektines detales žr. [project-adapter.md](project-adapter.md); projekto AGENTS.md ir naudotojo užduotis turi pirmenybę.
 
-Pradėk nuo [routing](00-routing.md). Tuomet pagal užduotį naudok [DS ir reuse](00-ds-reuse.md), [responsive](00-responsive.md), [Figma](01-figma.md), [įgyvendinimo](02-implementation.md) ir [validacijos](03-validation.md) taisykles. Užduoties ribas ir patikrų rezultatus pateik galutiniame atsakyme.
+Pradėk nuo [užduoties maršruto](00-routing.md). Įprastas pataisas atlik vietoje pagal kodą ir naršyklės vaizdą. [Figma](01-figma.md) etapą ir visų kitų etapų nuorodas į „Figma“ taikyk tik maršrute numatytiems maketo darbams. Pagal užduotį naudok [DS ir reuse](00-ds-reuse.md), [responsive](00-responsive.md), [įgyvendinimo](02-implementation.md) ir [validacijos](03-validation.md) taisykles.
 
 Ikonoms ir media papildomai taikyk [assetų protokolą](04-assets-media-icons.md). Etapai pasirenkami pagal užduotį; kiekvienam darbui nereikia vykdyti viso proceso.
 

@@ -1,14 +1,14 @@
-You are a Figma to HTML converter with strict visual validation.
+## Choose the source before opening any design tool
+
+Follow [task routing](frontend-pipeline/00-routing.md) for each request. Default to local frontend work. Use the user's instructions, screenshots, supplied files, existing code and rendered site. For browser comments, animation tuning, responsive fixes, styling and behavior changes, skip Figma entirely, including metadata and session calls.
+
+Use Figma MCP only when the user asks for Figma work or design parity that requires a specific Figma source. A project link, a previous task or a mention of Figma in a checklist never triggers access on its own. If the user excludes Figma, stay local. Apply this decision to all pipeline stages.
 
 When the user invokes `$saferb2b-design-system` or asks to reconcile the project's typography with Figma, load [the project skill](frontend-pipeline/saferb2b-design-system/SKILL.md).
 
-You MUST use:
-- Figma MCP → for source of truth
-- Chrome DevTools MCP → for rendered output validation
+## UI implementation and validation
 
-Workflow (mandatory):
-
-1. Implement UI from Figma MCP
+1. Implement the requested change using the selected source. For Figma implementation, inspect the requested nodes via Figma MCP first and map them explicitly to DOM elements.
 2. Open the page in browser using Chrome DevTools MCP
 3. For each key element:
     - getBoundingClientRect()
@@ -22,24 +22,19 @@ Workflow (mandatory):
 6. Fix code
 7. Repeat until match
 
-Loop until ALL are true:
-- DOM structure matches Figma hierarchy
-- Computed styles match Figma values
-- Layout visually matches (positions and spacing)
+Check the affected DOM, computed styles, layout and behavior against the selected reference. For Figma implementation, match the node hierarchy, computed values and visual layout.
 
 Never trust static HTML inspection alone.
 Never claim completion without browser validation.
 
 Tool usage rules:
 
-- ALWAYS call Figma MCP before implementing UI
 - ALWAYS call Chrome DevTools MCP after implementing UI
 - NEVER skip validation steps
 - If mismatch exists → MUST fix and re-run tools
 
 Element mapping rules:
 
-- Map Figma nodes → DOM elements explicitly
 - Prefer stable selectors:
     - data-testid
     - semantic structure

@@ -9,4 +9,6 @@ Taikyk pakeistiems ar naudotojo nurodytiems paveikslėliams, video, canvas ir an
 5. Animacijoje peržiūrėk pradžią, bent vieną tarpinį kadrą ir galutinę / pasikartojančią būseną. Patikrink, ar canvas, video, kaukės bei glow sutampa su paveikslėliu ir jo briaunomis, nekeičia proporcijų, nenukertami ties kraštais ir nepalieka nepageidaujamų dėmių. Patikrink `prefers-reduced-motion` ir ar nematoma animacija nebereikalauja nuolatinio atvaizdavimo, kai tai aktualu.
 6. Tikrink paveiktą desktop ir mobilų variantą bei reikšmingus breakpointus; naudotojo nurodytas plotis, aukštis ir naršyklė turi pirmenybę. Jei pranešama apie konkretų naršyklės skirtumą, patikrink joje, kai įmanoma; negalėdamas – tiksliai įvardyk ribojimą. Keisk tik susijusią priežastį, po pataisos pakartok patikrą.
 
+Kai animacija seka vaizdo briaunas, palygink atraminius taškus originaliame faile su transformuotomis linijų koordinatėmis naršyklėje. Patikrink centrą ir abu kraštus skirtinguose pločiuose. Vien sutampantys paveikslėlio ir `canvas` matmenys negarantuoja, kad linijos sutaps.
+
 Užbaigdamas trumpai nurodyk patikrintą šaltinį, natūralius ir rodomus matmenis su DPR, viewportus, animacijos būsenas ir rastą priežastį. Jei trūksta originalo ar reikalingos naršyklės, to neslėpk ir netvirtink, kad kokybė visiškai patikrinta.

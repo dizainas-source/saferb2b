@@ -1,7 +1,7 @@
 
 (()=>{
 "use strict";
-function glassLights() {
+function glassLights({cueLength=1.40, cueOpacity=1, strokeScale=1}={}) {
   const width=2048, height=1152;
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -169,7 +169,7 @@ function glassLights() {
   }
   // One short invitation while the columns are visible. This does not select
   // a column, move focus, or change the timing of the interactive effect.
-  const cue={delay:.65,spacing:.96,length:1.40};
+  const cue={delay:.65,spacing:.96,length:cueLength};
   const cueEnd=cue.delay+cue.spacing*2+cue.length;
   function hint(c,seconds,opacity=1){
     if(seconds<=cue.delay||seconds>=cueEnd||opacity<=0)return;
@@ -177,11 +177,11 @@ function glassLights() {
     for(const s of surfaces){
       const t=(seconds-cue.delay-s.id*cue.spacing)/cue.length;
       if(t<=0||t>=1)continue;
-      const S=s.scale, top=s.points[0][1],cx=s.points[0][0];
+      const S=s.scale*strokeScale, top=s.points[0][1],cx=s.points[0][0];
       const half=Math.abs(s.points[1][0]-cx),bottom=s.points[4][1];
       const front=s.points[3][1];
       const progress=t*.65+.35*ease(t);
-      const envelope=opacity*ease(t/.32)*ease((1-t)/.37);
+      const envelope=cueOpacity*opacity*ease(t/.32)*ease((1-t)/.37);
       const x=cx+half*mix(-1.62,1.66,progress);
       const slope=.19;
       const along=(px,py)=>px-x+slope*(py-front);
@@ -366,5 +366,63 @@ function mount(root){
   fit();
 }
 document.querySelectorAll('[data-safer-columns]').forEach(mount);
+
+// The home artwork uses the same glass geometry at a different scale and offset.
+function mountHomeCue() {
+  const visual = document.querySelector('.story__visual');
+  const hero = document.querySelector('.story__hero .hero');
+  const canvas = visual?.querySelector('.story__glow');
+  const image = visual?.querySelector('img');
+  if (!visual || !hero || !canvas || !image) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const sim = glassLights({ cueLength: 1.68, cueOpacity: .65, strokeScale: .62 });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = !('IntersectionObserver' in window), ready = image.complete;
+  let elapsed = 0, last = null, frame = 0, finished = false;
+  function schedule() {
+    if (!frame && visible && ready && !finished && !reduced.matches && !document.hidden) frame = requestAnimationFrame(paint);
+  }
+  function fit() {
+    const width = Math.max(1, Math.round(image.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 1.5)));
+    const height = Math.round(width * 2364 / 2480);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      schedule();
+    }
+  }
+  function paint(now) {
+    frame = 0;
+    if (!visible || !ready || reduced.matches || document.hidden) { last = null; return; }
+    if (last !== null) elapsed += Math.min(.1, (now - last) / 1000);
+    last = now;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (elapsed >= sim.cueEnd) { finished = true; return; }
+    const sx = canvas.width / 2480, sy = canvas.height / 2364;
+    // Map the shared glass edges to the 2480 × 2364 homepage PNG.
+    // The outer pillars span x=605…1923 and the central tip is at (1264, 678).
+    ctx.setTransform(sx * 1.359, 0, 0, sy * 1.36, sx * -739.4, sy * 452);
+    sim.hint(ctx, elapsed);
+    schedule();
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    last = null;
+    if (visible) schedule();
+    else { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }, { threshold: 0 }).observe(hero);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(image);
+  if (!ready) image.addEventListener('load', () => { ready = true; fit(); schedule(); }, { once: true });
+  document.addEventListener('visibilitychange', () => { last = null; schedule(); });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) { finished = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    else schedule();
+  });
+  fit();
+  schedule();
+}
+mountHomeCue();
 
 })();

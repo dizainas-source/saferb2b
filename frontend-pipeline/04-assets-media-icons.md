@@ -1,6 +1,6 @@
 # Assetų, media ir ikonų protokolas
 
-Taikyk tik užduotyje paliestiems assetams. Pirmiausia nustatyk tikslų Figma node ir patikrink, ar projekte jau yra identiškas assetas. Atitikimas apima formą, variantą, spalvos semantiką ir proporcijas. Jei tinka, pernaudok; kitu atveju eksportuok patvirtintą assetą į projekto assetų struktūrą semantiniu pavadinimu.
+Taikyk tik užduotyje paliestiems assetams. Vietinėms pataisoms remkis naudojamu failu ar naudotojo priedu. „Figma“ node, eksporto ir palyginimo veiksmus atlik tik maketo darbams pagal [užduoties maršrutą](00-routing.md). Patikrink, ar projekte jau yra tinkamas assetas pagal formą, variantą, spalvos semantiką ir proporcijas. Jei tinka, pernaudok.
 
 ## Ikonos
 
