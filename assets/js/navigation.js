@@ -94,13 +94,14 @@ if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent && appr
     reveal(contactForm, 4, .55);
   }
   onScrollMotion(renderAbout, [contactForm]);
-  installSectionGestures(approach, contact, .2);
+  installSectionGestures(approach, contact, 0);
 }
 
 // Keep the section stops in normal flow so longer content can still be scrolled.
 function installSectionGestures(middle, last, overflowAllowance, first = null) {
   const transitionDuration = 900;
   let gestureTime = -Infinity;
+  let lastWheelDirection = 0;
   let transitionFrame = 0;
   let directionInFlight = 0;
   let touch = null;
@@ -141,13 +142,14 @@ function installSectionGestures(middle, last, overflowAllowance, first = null) {
     transitionFrame = requestAnimationFrame(step);
   }
   addEventListener('wheel', event => {
-    if (reducedMotion.matches || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.body.classList.contains('menu-open')) return;
+    if (reducedMotion.matches || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.body.classList.contains('menu-open') || (event.target instanceof Element && event.target.closest('input, textarea, select'))) return;
     const now = performance.now();
     const lastStop = Math.min(sectionTop(last), document.scrollingElement.scrollHeight - innerHeight);
     if (scrollY > lastStop + 2 && !transitionFrame) return;
-    const sameGesture = now - gestureTime < 220;
-    gestureTime = now;
     const direction = Math.sign(event.deltaY);
+    const sameGesture = direction === lastWheelDirection && now - gestureTime < 220;
+    gestureTime = now;
+    lastWheelDirection = direction;
     if (sameGesture || (transitionFrame && direction === directionInFlight)) { event.preventDefault(); return; }
     const target = gestureTarget(direction);
     if (target === null) return;

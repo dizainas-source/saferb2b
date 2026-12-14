@@ -249,6 +249,9 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .hero p { @include type.type-title-l-400; }
 .services h2 { @include type.type-subheading-l-400; }
 .services p, .contact__intro > p { @include type.type-body-xl-400; }
+@media (max-width: 48rem) {
+  .services p { @include type.type-body-l-400; }
+}
 .header nav { @include type.type-navigation-sm-400; }
 .header .language { @include type.type-navigation-s-400; font-family: var(--font-font-family-michroma); line-height: 1rem; }
 .contact h2 span { @include type.type-heading-l-400; }
@@ -871,7 +874,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   .has-mobile-story .story__hero { transform: translateY(var(--mobile-hero-y, 0px)) !important; }
   .has-mobile-story .hero { min-height: 0; height: auto; padding: 1rem 0 0; gap: 1rem; }
   .has-mobile-story .hero .button { width: 12.5rem; height: 3rem; min-height: 3rem; margin-top: 1rem; }
-  .has-mobile-story .services { position: absolute; top: var(--mobile-services-top, 43.05%); left: 50%; width: min(20.25rem, calc(100% - 2rem)); padding: 0; gap: 1.5rem; transform: translate(-50%, var(--mobile-services-y, 100dvh)) !important; opacity: var(--mobile-services-opacity, 0); }
+  .has-mobile-story .services { position: absolute; top: var(--mobile-services-top, 43.05%); left: 50%; width: min(20.25rem, calc(100% - 2rem)); padding: 0; gap: 2.5rem; transform: translate(-50%, var(--mobile-services-y, 100dvh)) !important; opacity: var(--mobile-services-opacity, 0); }
   .has-mobile-story .services h2 { margin-bottom: .5rem; }
   .has-mobile-story .services p { margin-bottom: 1rem; }
   .has-mobile-story .services .button { min-height: 2.5rem; height: 2.5rem; }

@@ -1904,6 +1904,16 @@ input::placeholder, textarea::placeholder {
   letter-spacing: 0;
 }
 
+@media (max-width: 48rem) {
+  .services p {
+    font-family: var(--font-font-family-saira);
+    font-size: var(--font-body-l-fontsize-18);
+    line-height: var(--font-body-l-lineheight-28);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    letter-spacing: 0;
+  }
+}
 .header nav {
   font-family: var(--font-font-family-michroma);
   font-size: var(--font-navigation-sm-fontsize-15);
@@ -3322,7 +3332,7 @@ input::placeholder, textarea::placeholder {
     left: 50%;
     width: min(20.25rem, 100% - 2rem);
     padding: 0;
-    gap: 1.5rem;
+    gap: 2.5rem;
     transform: translate(-50%, var(--mobile-services-y, 100dvh)) !important;
     opacity: var(--mobile-services-opacity, 0);
   }

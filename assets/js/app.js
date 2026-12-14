@@ -23,11 +23,11 @@ function renderStory() {
     const progress = raw;
     services.inert = progress < .85;
     const bottomSpace = parseFloat(getComputedStyle(services).rowGap) || 32;
-    const stageHeight = Math.max(innerHeight, services.offsetHeight + bottomSpace + Math.max(140, innerWidth * .4));
+    const stageHeight = Math.max(innerHeight, services.offsetHeight + bottomSpace + Math.max(240, innerWidth * .85));
     story.style.setProperty('--mobile-stage-height', `${stageHeight}px`);
     const servicesTop = Math.max(0, Math.min(stageHeight * .4305, stageHeight - services.offsetHeight - bottomSpace));
     const visualWidth = visual.offsetWidth;
-    // Fit the towers above the copy when there is less vertical room.
+    // Reserve room for the towers; shorter screens scroll through the larger scene.
     const finalScale = Math.min((732 / 936) * 1.12, Math.max(.25, (servicesTop - 24) / (.34 * visualWidth)));
     const finalWidth = visualWidth * finalScale;
     const artX = (innerWidth - finalWidth) / 2 - visual.offsetLeft;
@@ -125,6 +125,7 @@ function renderStory() {
 
 // Keep each wheel gesture within one transition; never queue trackpad inertia.
 let lastWheelTime = -Infinity;
+let lastWheelDirection = 0;
 let animationFrame = 0;
 let animationDirection = 0;
 const gesturePause = 220;
@@ -134,11 +135,27 @@ function storyStops() {
   const start = story.getBoundingClientRect().top + scrollY;
   if (mobileMotion.matches) {
     const stage = story.querySelector('.story__stage');
-    const servicesStop = start + innerHeight * .6 + Math.max(0, stage.offsetHeight - innerHeight);
-    return [start, servicesStop, start + story.offsetHeight - innerHeight * .25];
+    const entranceStop = start + innerHeight * .6;
+    const servicesStop = entranceStop + Math.max(0, stage.offsetHeight - innerHeight);
+    const needsReadingStop = servicesStop > entranceStop + 24;
+    return [start, ...(needsReadingStop ? [entranceStop] : []), servicesStop, start + story.offsetHeight - innerHeight * .25];
   }
-  const servicesStop = start + Math.max(1, story.offsetHeight - story.querySelector('.story__stage').offsetHeight);
-  return [start, servicesStop, servicesStop + 647 / 1080 * innerHeight];
+  const stage = story.querySelector('.story__stage');
+  const entranceStop = start + Math.max(1, story.offsetHeight - stage.offsetHeight);
+  const stacked = getComputedStyle(services).getPropertyValue('--services-stacked').trim() === '1';
+  const servicesStop = entranceStop + (stacked ? Math.max(0, stage.offsetHeight - innerHeight) : 0);
+  const needsReadingStop = stacked && services.offsetHeight + 48 > innerHeight && servicesStop > entranceStop + 2;
+  return [start, ...(needsReadingStop ? [entranceStop] : []), servicesStop, servicesStop + 647 / 1080 * innerHeight];
+}
+
+function canScrollMobileServices(direction) {
+  if (!mobileMotion.matches) return false;
+  const stage = story.querySelector('.story__stage');
+  const start = story.getBoundingClientRect().top + scrollY;
+  const entrance = start + innerHeight * .6;
+  const end = entrance + Math.max(0, stage.offsetHeight - innerHeight);
+  if (end <= entrance + 24) return false;
+  return direction > 0 ? scrollY >= entrance - 2 && scrollY < end - 2 : scrollY > entrance + 2 && scrollY <= end + 2;
 }
 
 function animateToStoryStop(target) {
@@ -163,14 +180,16 @@ hero.querySelector('a[href="#services"]').addEventListener('click', event => {
 });
 
 addEventListener('wheel', (event) => {
-  if ((!motion.matches && !mobileMotion.matches) || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  if ((!motion.matches && !mobileMotion.matches) || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.body.classList.contains('menu-open') || (event.target instanceof Element && event.target.closest('input, textarea, select'))) return;
   const now = performance.now();
-  const sameGesture = now - lastWheelTime < gesturePause;
+  const direction = Math.sign(event.deltaY);
+  const sameGesture = direction === lastWheelDirection && now - lastWheelTime < gesturePause;
   lastWheelTime = now;
+  lastWheelDirection = direction;
   const stops = storyStops();
   const position = scrollY;
-  if ((position < stops[0] - 2 || position > stops[2] + 2) && !animationFrame) return;
-  const direction = Math.sign(event.deltaY);
+  if ((position < stops[0] - 2 || position > stops[stops.length - 1] + 2) && !animationFrame) return;
+  if (!animationFrame && canScrollMobileServices(direction)) return;
   if (sameGesture || (animationFrame && direction === animationDirection)) {
     event.preventDefault();
     return;
@@ -188,7 +207,7 @@ let touchGesture = null;
 addEventListener('touchstart', (event) => {
   if (!mobileMotion.matches || event.touches.length !== 1 || event.target.closest('input, textarea, select, .header__menu, .header nav')) return;
   const stops = storyStops();
-  if (scrollY < stops[0] - 2 || scrollY > stops[2] + 2) return;
+  if (scrollY < stops[0] - 2 || scrollY > stops[stops.length - 1] + 2) return;
   touchGesture = { x: event.touches[0].clientX, y: event.touches[0].clientY, handled: false };
 }, { passive: true });
 addEventListener('touchmove', (event) => {
@@ -197,6 +216,7 @@ addEventListener('touchmove', (event) => {
   const dy = event.touches[0].clientY - touchGesture.y;
   if (Math.abs(dx) > Math.abs(dy)) { touchGesture = null; return; }
   const direction = dy < 0 ? 1 : -1;
+  if (!touchGesture.handled && !animationFrame && canScrollMobileServices(direction)) { touchGesture = null; return; }
   const stops = storyStops();
   const target = direction > 0
     ? stops.find((stop) => stop > scrollY + 2)
