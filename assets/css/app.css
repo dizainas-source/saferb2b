@@ -2105,7 +2105,7 @@ input::placeholder, textarea::placeholder {
 @media (max-width: 48rem) {
   .contact-page__intro {
     min-height: 0;
-    padding-block: 4rem 0;
+    padding-block: 1.5rem 0;
   }
 }
 .service-hero {
@@ -2606,7 +2606,7 @@ input::placeholder, textarea::placeholder {
 @media (max-width: 48rem) {
   .service-hero {
     --service-copy-width: 100%;
-    --service-copy-top: 4rem;
+    --service-copy-top: clamp(1.25rem, calc(1.25rem + (100vw - 24.375rem) * .054054054), 2.75rem);
     --service-copy-gap: 1.5rem;
     min-height: 0;
   }
@@ -2876,7 +2876,6 @@ input::placeholder, textarea::placeholder {
 @media (max-width: 48rem) {
   .service-page--safercode .service-hero {
     --service-copy-width: clamp(20rem, calc(20rem + (100vw - 24.375rem) * .873873874), 44.25rem);
-    --service-copy-top: clamp(1.25rem, calc(1.25rem + (100vw - 24.375rem) * .054054054), 2.75rem);
     --service-copy-gap: clamp(1rem, calc(1rem + (100vw - 24.375rem) * .009009009), 1.25rem);
   }
   .service-page .service-cards {

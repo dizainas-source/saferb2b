@@ -275,7 +275,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .contact-page__intro h1 { @include type.type-display-lm-600; margin: 0; background: linear-gradient(166deg,var(--color-semantic-primary-50),var(--color-semantic-primary-200) 44%,var(--color-semantic-primary-300) 78%,var(--color-semantic-primary-200)); color: transparent; background-clip: text; }
 .contact-page .contact { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-semantic-primary-200) 15%, transparent)); }
 .contact-page .contact__intro h2 { @include type.type-heading-s-400; letter-spacing: 0; }
-@media (max-width: 48rem) { .contact-page__intro { min-height: 0; padding-block: 4rem 0; } }
+@media (max-width: 48rem) { .contact-page__intro { min-height: 0; padding-block: 1.5rem 0; } }
 
 // Figma Inner heading and Card, shared by the three static service pages.
 .service-hero {
@@ -506,7 +506,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-card.is-rim-active .service-card__rim { opacity: 1; }
 @media (max-width: 60rem) { .service-cards { gap: 1.5rem; } .service-card { padding: 2rem; } }
 @media (max-width: 48rem) {
-  .service-hero { --service-copy-width: 100%; --service-copy-top: 4rem; --service-copy-gap: 1.5rem; min-height: 0; }
+  .service-hero { --service-copy-width: 100%; --service-copy-top: clamp(1.25rem, calc(1.25rem + (100vw - 24.375rem) * .054054054), 2.75rem); --service-copy-gap: 1.5rem; min-height: 0; }
   .service-cards { grid-template-columns: 1fr; gap: 1.5rem; padding-block: var(--layout-section-space); }
   .service-card { min-height: 25rem; padding: 1.5rem; }
   .service-card h2 { margin-bottom: 1.5rem; }
@@ -681,7 +681,6 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
   .service-page--safercode {
     .service-hero {
       --service-copy-width: clamp(20rem, calc(20rem + (100vw - 24.375rem) * .873873874), 44.25rem);
-      --service-copy-top: clamp(1.25rem, calc(1.25rem + (100vw - 24.375rem) * .054054054), 2.75rem);
       --service-copy-gap: clamp(1rem, calc(1rem + (100vw - 24.375rem) * .009009009), 1.25rem);
     }
   }
