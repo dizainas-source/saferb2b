@@ -3013,7 +3013,8 @@ input::placeholder, textarea::placeholder {
   font-style: normal;
   letter-spacing: 0;
   font-family: var(--font-font-family-michroma);
-  margin: 0;
+  padding-block: 0.15em;
+  margin: -0.15em 0;
   color: transparent;
   background: linear-gradient(173deg, var(--color-alias-text-inverse) 11.235%, var(--color-semantic-primary-300) 98.438%);
   background-clip: text;

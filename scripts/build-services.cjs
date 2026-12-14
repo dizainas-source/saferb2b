@@ -88,7 +88,7 @@ const aboutHeader = header.replace('href="apie.html">Apie SaferB2B', 'href="apie
 const aboutApproach = `<section class="about-approach" aria-labelledby="about-approach-title">
   <div class="about-approach__visual" aria-hidden="true">
     <picture>
-      <source media="(max-width: 36rem)" srcset="assets/images/about-approach-mobile.png">
+      <source media="(max-width: 48rem)" srcset="assets/images/about-approach-figma-base.png">
       <source media="(max-width: 60rem)" srcset="assets/images/about-approach-tablet.png">
       <img src="assets/images/about-approach.png" alt="">
     </picture>
