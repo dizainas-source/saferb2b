@@ -594,6 +594,11 @@
   --color-alias-surface-soft: var(--color-semantic-primary-200);
   --color-alias-text-primary-3: var(--color-semantic-secondary-200);
   --color-component-button-border: #6097e1;
+  --color-component-button-primary-start: #3e64c0;
+  --color-component-button-primary-end: #1d3d84;
+  --color-component-button-border-start: #87b4ee;
+  --color-component-button-border-end: #4f79d6;
+  --color-component-button-focus: var(--color-foundation-mint-200);
   --color-component-footer-background: #010d39;
   --color-component-field-legacy-border: #7594c1;
 }
@@ -625,10 +630,11 @@
   gap: 1rem;
   width: 15.125rem;
   min-height: 3.375rem;
-  padding: 0.25rem 0.625rem 0.25rem 1.25rem;
-  border: 1px solid var(--color-component-button-border);
-  background: linear-gradient(132.8368deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
-  color: var(--color-alias-text-primary-2);
+  padding: 0.25rem 1.0625rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: linear-gradient(259.8187deg, var(--color-component-button-primary-start) 3.9219%, var(--color-component-button-primary-end) 96.556%) padding-box, linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
+  color: var(--color-alias-text-inverse);
   font-family: var(--font-font-family-saira);
   font-size: var(--font-button-m-fontsize-16);
   line-height: var(--font-button-m-lineheight-24);
@@ -640,17 +646,34 @@
   cursor: pointer;
 }
 
-.button:hover {
-  background: linear-gradient(132.8368deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+.button:is(:disabled, [aria-disabled=true]) {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.button:hover:not(:disabled, [aria-disabled=true], .form:invalid [type=submit]) {
+  background: linear-gradient(259.8187deg, var(--color-semantic-primary-600) 3.9219%, var(--color-semantic-primary-700) 96.556%) padding-box, linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 85%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 85%, transparent)) border-box;
+}
+.button:hover:not(:disabled, [aria-disabled=true], .form:invalid [type=submit]).button--s {
+  background: linear-gradient(258.5777deg, var(--color-semantic-primary-600) 3.9219%, var(--color-semantic-primary-700) 96.556%) padding-box, linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 85%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 85%, transparent)) border-box;
 }
 
 .button--s {
   min-height: 3rem;
-  background: linear-gradient(136.2086deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
+  background: linear-gradient(258.5777deg, var(--color-component-button-primary-start) 3.9219%, var(--color-component-button-primary-end) 96.556%) padding-box, linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
 }
 
-.button--s:hover {
-  background: linear-gradient(136.2086deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+.button:focus-visible {
+  outline: 2px solid var(--color-component-button-focus);
+  outline-offset: -1px;
+}
+
+.button:active:not(:disabled, [aria-disabled=true], .form:invalid [type=submit]) {
+  background: linear-gradient(259.8187deg, var(--color-semantic-primary-700) 3.9219%, var(--color-semantic-secondary-700) 96.556%) padding-box, linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
+}
+
+.button--s:active:not(:disabled, [aria-disabled=true], .form:invalid [type=submit]) {
+  background: linear-gradient(258.5777deg, var(--color-semantic-primary-700) 3.9219%, var(--color-semantic-secondary-700) 96.556%) padding-box, linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
 }
 
 .button--compact {
@@ -681,6 +704,7 @@
   display: block;
   width: 0.3643rem;
   height: 0.5518rem;
+  filter: brightness(0) invert(1);
 }
 
 .button--compact .button__icon {
@@ -1340,7 +1364,7 @@ input::placeholder, textarea::placeholder {
 
 @media (hover: hover) {
   .header .language:hover,
-  .language-switch__options li:hover > button {
+  .language-switch__options li:hover > button:not(:disabled, [aria-disabled=true]) {
     background-color: var(--color-semantic-primary-700);
     color: var(--color-alias-text-inverse);
   }
@@ -1693,8 +1717,26 @@ input::placeholder, textarea::placeholder {
   height: 3.375rem;
 }
 
+.form .button[type=submit] {
+  background: var(--color-alias-buttons-primary-ghost);
+  color: var(--color-alias-text-primary-2);
+}
+
+.form .button[type=submit] .button__icon img {
+  filter: none;
+}
+
+.form:valid .button[type=submit]:hover:not(:disabled, [aria-disabled=true]) {
+  background: var(--color-semantic-primary-100);
+}
+
+.form:valid .button[type=submit]:active:not(:disabled, [aria-disabled=true]) {
+  background: var(--color-semantic-primary-200);
+}
+
 .form:invalid .button[type=submit] {
   opacity: 0.72;
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2661,6 +2703,26 @@ input::placeholder, textarea::placeholder {
   height: auto;
   left: -25.13%;
   top: -17%;
+}
+
+.service-card__shield-view {
+  position: absolute;
+  width: auto;
+  height: 108%;
+  aspect-ratio: 2048/1583;
+  left: 49.3557%;
+  top: -4.67%;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%);
+  mask-composite: intersect;
+}
+
+.service-card__image .service-card__shield-view img, .service-card__shield-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
 }
 
 .service-card__image--safercode .service-card__static, .service-card__rim {

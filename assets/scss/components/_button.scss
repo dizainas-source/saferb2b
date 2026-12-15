@@ -8,26 +8,47 @@
   gap: 1rem;
   width: 15.125rem;
   min-height: 3.375rem;
-  padding: .25rem .625rem .25rem 1.25rem;
-  border: 1px solid var(--color-component-button-border);
-  background: linear-gradient(132.8368deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
-  color: var(--color-alias-text-primary-2);
+  padding: .25rem 1.0625rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  background: linear-gradient(259.8187deg, var(--color-component-button-primary-start) 3.9219%, var(--color-component-button-primary-end) 96.556%) padding-box,
+    linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
+  color: var(--color-alias-text-inverse);
   @include type.type-button-m-500;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
 }
 
-.button:hover {
-  background: linear-gradient(132.8368deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+.button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .42;
+}
+
+.button:hover:not(:disabled, [aria-disabled="true"], .form:invalid [type="submit"]) {
+  background: linear-gradient(259.8187deg, var(--color-semantic-primary-600) 3.9219%, var(--color-semantic-primary-700) 96.556%) padding-box,
+    linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 85%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 85%, transparent)) border-box;
+
+  &.button--s {
+    background: linear-gradient(258.5777deg, var(--color-semantic-primary-600) 3.9219%, var(--color-semantic-primary-700) 96.556%) padding-box,
+      linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 85%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 85%, transparent)) border-box;
+  }
 }
 
 .button--s {
   min-height: 3rem;
-  background: linear-gradient(136.2086deg, var(--color-semantic-primary-200) 2.381%, var(--color-semantic-primary-300) 59.524%, var(--color-semantic-primary-400) 97.619%);
+  background: linear-gradient(258.5777deg, var(--color-component-button-primary-start) 3.9219%, var(--color-component-button-primary-end) 96.556%) padding-box,
+    linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
 }
-.button--s:hover {
-  background: linear-gradient(136.2086deg, var(--color-semantic-primary-100) 2.381%, var(--color-semantic-primary-200) 59.524%, var(--color-semantic-primary-300) 97.619%);
+
+.button:focus-visible { outline: 2px solid var(--color-component-button-focus); outline-offset: -1px; }
+.button:active:not(:disabled, [aria-disabled="true"], .form:invalid [type="submit"]) {
+  background: linear-gradient(259.8187deg, var(--color-semantic-primary-700) 3.9219%, var(--color-semantic-secondary-700) 96.556%) padding-box,
+    linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
+}
+.button--s:active:not(:disabled, [aria-disabled="true"], .form:invalid [type="submit"]) {
+  background: linear-gradient(258.5777deg, var(--color-semantic-primary-700) 3.9219%, var(--color-semantic-secondary-700) 96.556%) padding-box,
+    linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
 }
 
 .button--compact {
@@ -41,5 +62,5 @@
 }
 
 .button__icon { display: inline-flex; flex: 0 0 1.5rem; width: 1.5rem; height: 1.5rem; align-items: center; justify-content: center; }
-.button__icon img { display: block; width: .3643rem; height: .5518rem; }
+.button__icon img { display: block; width: .3643rem; height: .5518rem; filter: brightness(0) invert(1); }
 .button--compact .button__icon { flex-basis: 1.25rem; width: 1.25rem; }

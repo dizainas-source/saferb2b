@@ -175,6 +175,11 @@
   --color-alias-text-primary-3: var(--color-semantic-secondary-200);
   // Figma button component stroke has no matching published color variable.
   --color-component-button-border: #6097e1;
+  --color-component-button-primary-start: #3e64c0;
+  --color-component-button-primary-end: #1d3d84;
+  --color-component-button-border-start: #87b4ee;
+  --color-component-button-border-end: #4f79d6;
+  --color-component-button-focus: var(--color-foundation-mint-200);
   --color-component-footer-background: #010d39;
   --color-component-field-legacy-border: #7594c1;
 }

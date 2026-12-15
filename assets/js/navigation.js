@@ -99,12 +99,6 @@ if (aboutHero && aboutImage && aboutIntro && aboutVisual && aboutContent && appr
 
 // Keep the section stops in normal flow so longer content can still be scrolled.
 function installSectionGestures(middle, last, overflowAllowance, first = null) {
-  const transitionDuration = 900;
-  let gestureTime = -Infinity;
-  let lastWheelDirection = 0;
-  let transitionFrame = 0;
-  let directionInFlight = 0;
-  let touch = null;
   const sectionTop = section => section.getBoundingClientRect().top + scrollY;
   function gestureTarget(direction) {
     const position = scrollY;
@@ -121,59 +115,12 @@ function installSectionGestures(middle, last, overflowAllowance, first = null) {
       if (position >= middleEnd - 2 && position < lastStop - 2) return lastStop;
     } else {
       if (position > middleEnd + 2 && position <= lastStop + 2) return middleEnd;
-      if (position > firstStop + 2 && position <= middleTop + 2) return firstStop;
+      // Avoid a separate upward gesture for a small overflow at the top.
+      if (position > firstStop + 2 && position <= middleTop + 2) return firstStop < innerHeight * .1 ? 0 : firstStop;
       if (position > innerHeight * .8 && position <= firstStop + 2) return null;
       if (position > 2 && position <= middleTop + 2) return 0;
     }
     return null;
   }
-  function goTo(target) {
-    cancelAnimationFrame(transitionFrame);
-    const start = scrollY;
-    const started = performance.now();
-    directionInFlight = Math.sign(target - start);
-    function step(now) {
-      if (reducedMotion.matches) { transitionFrame = 0; return; }
-      const progress = clamp((now - started) / transitionDuration);
-      const easedProgress = ease(progress);
-      scrollTo(0, start + (target - start) * easedProgress);
-      transitionFrame = progress < 1 ? requestAnimationFrame(step) : 0;
-    }
-    transitionFrame = requestAnimationFrame(step);
-  }
-  addEventListener('wheel', event => {
-    if (reducedMotion.matches || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.body.classList.contains('menu-open') || (event.target instanceof Element && event.target.closest('input, textarea, select'))) return;
-    const now = performance.now();
-    const lastStop = Math.min(sectionTop(last), document.scrollingElement.scrollHeight - innerHeight);
-    if (scrollY > lastStop + 2 && !transitionFrame) return;
-    const direction = Math.sign(event.deltaY);
-    const sameGesture = direction === lastWheelDirection && now - gestureTime < 220;
-    gestureTime = now;
-    lastWheelDirection = direction;
-    if (sameGesture || (transitionFrame && direction === directionInFlight)) { event.preventDefault(); return; }
-    const target = gestureTarget(direction);
-    if (target === null) return;
-    event.preventDefault();
-    goTo(target);
-  }, { passive: false });
-  addEventListener('touchstart', event => {
-    if (reducedMotion.matches || event.touches.length !== 1 || document.body.classList.contains('menu-open') || event.target.closest('input, textarea, select, button, a, nav')) return;
-    touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, handled: false };
-  }, { passive: true });
-  addEventListener('touchmove', event => {
-    if (!touch || event.touches.length !== 1 || reducedMotion.matches) return;
-    const dx = event.touches[0].clientX - touch.x;
-    const dy = event.touches[0].clientY - touch.y;
-    if (Math.abs(dx) > Math.abs(dy)) { touch = null; return; }
-    const direction = dy < 0 ? 1 : -1;
-    const target = gestureTarget(direction);
-    if (target === null && !touch.handled && !transitionFrame) { touch = null; return; }
-    if (event.cancelable) event.preventDefault();
-    if (touch.handled || Math.abs(dy) < 10) return;
-    touch.handled = true;
-    if (transitionFrame && direction === directionInFlight) return;
-    if (target !== null) goTo(target);
-  }, { passive: false });
-  addEventListener('touchend', () => { touch = null; }, { passive: true });
-  addEventListener('touchcancel', () => { touch = null; }, { passive: true });
+  installScrollTransitions(gestureTarget);
 }

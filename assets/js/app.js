@@ -123,14 +123,6 @@ function renderStory() {
   footer.style.marginTop = contactPosition;
 }
 
-// Keep each wheel gesture within one transition; never queue trackpad inertia.
-let lastWheelTime = -Infinity;
-let lastWheelDirection = 0;
-let animationFrame = 0;
-let animationDirection = 0;
-const gesturePause = 220;
-const transitionDuration = 900;
-
 function storyStops() {
   const start = story.getBoundingClientRect().top + scrollY;
   if (mobileMotion.matches) {
@@ -158,78 +150,22 @@ function canScrollMobileServices(direction) {
   return direction > 0 ? scrollY >= entrance - 2 && scrollY < end - 2 : scrollY > entrance + 2 && scrollY <= end + 2;
 }
 
-function animateToStoryStop(target) {
-  cancelAnimationFrame(animationFrame);
-  const start = scrollY;
-  const began = performance.now();
-  animationDirection = Math.sign(target - start);
-  function frame(now) {
-    if (!motion.matches && !mobileMotion.matches) { animationFrame = 0; return; }
-    const time = Math.min(1, (now - began) / transitionDuration);
-    const eased = time * time * (3 - 2 * time);
-    scrollTo(0, start + (target - start) * eased);
-    animationFrame = time < 1 ? requestAnimationFrame(frame) : 0;
-  }
-  animationFrame = requestAnimationFrame(frame);
-}
+const animateToStoryStop = installScrollTransitions(direction => {
+  const stops = storyStops();
+  if (scrollY < stops[0] - 2 || scrollY > stops[stops.length - 1] + 2 || canScrollMobileServices(direction)) return null;
+  return direction > 0
+    ? stops.find(stop => stop > scrollY + 2)
+    : stops.reverse().find(stop => stop < scrollY - 2);
+}, {
+  touchEnabled: () => mobileMotion.matches,
+  touchIgnore: 'input, textarea, select, .header__menu, .header nav'
+});
 
 hero.querySelector('a[href="#services"]').addEventListener('click', event => {
   if ((!motion.matches && !mobileMotion.matches) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   animateToStoryStop(storyStops()[1]);
 });
-
-addEventListener('wheel', (event) => {
-  if ((!motion.matches && !mobileMotion.matches) || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.body.classList.contains('menu-open') || (event.target instanceof Element && event.target.closest('input, textarea, select'))) return;
-  const now = performance.now();
-  const direction = Math.sign(event.deltaY);
-  const sameGesture = direction === lastWheelDirection && now - lastWheelTime < gesturePause;
-  lastWheelTime = now;
-  lastWheelDirection = direction;
-  const stops = storyStops();
-  const position = scrollY;
-  if ((position < stops[0] - 2 || position > stops[stops.length - 1] + 2) && !animationFrame) return;
-  if (!animationFrame && canScrollMobileServices(direction)) return;
-  if (sameGesture || (animationFrame && direction === animationDirection)) {
-    event.preventDefault();
-    return;
-  }
-  const target = direction > 0
-    ? stops.find((stop) => stop > position + 2)
-    : [...stops].reverse().find((stop) => stop < position - 2);
-  if (target === undefined) return;
-  event.preventDefault();
-  animateToStoryStop(target);
-}, { passive: false });
-
-// One vertical swipe starts one transition; later swipes navigate from the reached state.
-let touchGesture = null;
-addEventListener('touchstart', (event) => {
-  if (!mobileMotion.matches || event.touches.length !== 1 || event.target.closest('input, textarea, select, .header__menu, .header nav')) return;
-  const stops = storyStops();
-  if (scrollY < stops[0] - 2 || scrollY > stops[stops.length - 1] + 2) return;
-  touchGesture = { x: event.touches[0].clientX, y: event.touches[0].clientY, handled: false };
-}, { passive: true });
-addEventListener('touchmove', (event) => {
-  if (!touchGesture || !mobileMotion.matches || event.touches.length !== 1) return;
-  const dx = event.touches[0].clientX - touchGesture.x;
-  const dy = event.touches[0].clientY - touchGesture.y;
-  if (Math.abs(dx) > Math.abs(dy)) { touchGesture = null; return; }
-  const direction = dy < 0 ? 1 : -1;
-  if (!touchGesture.handled && !animationFrame && canScrollMobileServices(direction)) { touchGesture = null; return; }
-  const stops = storyStops();
-  const target = direction > 0
-    ? stops.find((stop) => stop > scrollY + 2)
-    : [...stops].reverse().find((stop) => stop < scrollY - 2);
-  if (!touchGesture.handled && !animationFrame && target === undefined) { touchGesture = null; return; }
-  if (event.cancelable) event.preventDefault();
-  if (touchGesture.handled || Math.abs(dy) < 10) return;
-  touchGesture.handled = true;
-  if (animationFrame && direction === animationDirection) return;
-  if (target !== undefined) animateToStoryStop(target);
-}, { passive: false });
-addEventListener('touchend', () => { touchGesture = null; }, { passive: true });
-addEventListener('touchcancel', () => { touchGesture = null; }, { passive: true });
 
 function requestRender() { if (!scheduled) { scheduled = true; requestAnimationFrame(renderStory); } }
 addEventListener('scroll', requestRender, { passive: true });

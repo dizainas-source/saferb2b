@@ -126,7 +126,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 }
 @media (hover: hover) {
   .header .language:hover,
-  .language-switch__options li:hover > button {
+  .language-switch__options li:hover > button:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--color-semantic-primary-700);
     color: var(--color-alias-text-inverse);
   }
@@ -200,7 +200,14 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .form__field :is(input, textarea)[readonly], .form__field :is(input, textarea)[readonly]:focus { cursor: default; border-color: var(--color-alias-border-default-field); }
 .form__field :is(input, textarea)[readonly]:focus-visible { box-shadow: inset 0 -1px var(--color-alias-border-focus-field); }
 .form .button { height: 3.375rem; }
-.form:invalid .button[type="submit"] { opacity: .72; }
+.form .button[type="submit"] {
+  background: var(--color-alias-buttons-primary-ghost);
+  color: var(--color-alias-text-primary-2);
+}
+.form .button[type="submit"] .button__icon img { filter: none; }
+.form:valid .button[type="submit"]:hover:not(:disabled, [aria-disabled="true"]) { background: var(--color-semantic-primary-100); }
+.form:valid .button[type="submit"]:active:not(:disabled, [aria-disabled="true"]) { background: var(--color-semantic-primary-200); }
+.form:invalid .button[type="submit"] { opacity: .72; cursor: default; }
 @media (prefers-reduced-motion: no-preference) {
   .form .button[type="submit"] { transition: opacity .2s ease; }
 }
@@ -520,6 +527,8 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-card p { @include type.type-body-xl-400; color: var(--color-alias-text-primary); margin: 0 0 3rem; }
 .service-card__image { position: absolute; width: max(100%, 32.333rem); aspect-ratio: 776 / 600; overflow: hidden; right: 0; top: 0; pointer-events: none; }
 .service-card__image img { position: absolute; width: 223.84%; max-width: none; height: auto; left: -25.13%; top: -17%; }
+.service-card__shield-view { position: absolute; width: auto; height: 108%; aspect-ratio: 2048 / 1583; left: calc(50% - .6443%); top: -4.67%; transform: translateX(-50%); mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%); mask-composite: intersect; }
+.service-card__image .service-card__shield-view img, .service-card__shield-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .service-card__image--safercode .service-card__static, .service-card__rim { position: absolute; width: auto; height: 108%; aspect-ratio: 2048 / 1583; left: calc(50% - .6443%); top: -4.67%; transform: translateX(-50%); mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%); mask-composite: intersect; }
 .service-card__rim { opacity: 0; }
 .service-card__static, .service-card__rim, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__ai-still, .service-card__ai-canvas { transition: opacity .35s ease; }
