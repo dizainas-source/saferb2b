@@ -12,7 +12,8 @@
   let scene;
   try {
     await base.decode();
-    scene = await createSaferAiCube();
+    // Let the brighter card artwork show through even at the low point of the pulse.
+    scene = await createSaferAiCube({ glassOpacity: .65, minGlow: .2, pulseDepth: .56 });
   } catch { return; }
 
   // Keep the cube inside the visible crop (down to y=471) of the 776 × 600 artwork.

@@ -457,7 +457,8 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
     order: 1;
     width: 100%;
     margin-inline: auto;
-    margin-top: clamp(-5rem, -12vw, -2.5rem);
+    // Discount the empty top of the square artwork while leaving room for the glow.
+    margin-top: calc(2rem - 12%);
     aspect-ratio: 1;
     overflow: hidden;
     pointer-events: none;

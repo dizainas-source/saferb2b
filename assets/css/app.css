@@ -2519,7 +2519,7 @@ input::placeholder, textarea::placeholder {
     order: 1;
     width: 100%;
     margin-inline: auto;
-    margin-top: clamp(-5rem, -12vw, -2.5rem);
+    margin-top: calc(2rem - 12%);
     aspect-ratio: 1;
     overflow: hidden;
     pointer-events: none;

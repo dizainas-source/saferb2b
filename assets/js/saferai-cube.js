@@ -1,6 +1,6 @@
 'use strict';
 
-async function createSaferAiCube() {
+async function createSaferAiCube({ glassOpacity = 1, minGlow = .045, pulseDepth = .82 } = {}) {
   const img = new Image();
   img.src = window.saferAiCubeSample;
   await img.decode();
@@ -279,10 +279,11 @@ async function createSaferAiCube() {
     // Rise from rest, leaving clearance above the column base even at the lowest point.
     const lift = float ? 40 - 20 * Math.cos(theta) : 28;
     ctx.translate(0, -lift);
-    ctx.globalAlpha=1;ctx.drawImage(dim,0,0,w,h);
+    ctx.globalAlpha = glassOpacity;
+    ctx.drawImage(dim,0,0,w,h);
     ctx.globalCompositeOperation='lighter';
     const activation=ease(t,.42,1.88)*(1-ease(t,1.88,intro));
-    ctx.globalAlpha=.045+.82*pulse+.46*activation;
+    ctx.globalAlpha = minGlow + pulseDepth * pulse + .46 * activation;
     ctx.drawImage(light,0,0,w,h);
     if(passed<0){
       reveal(ctx,t);
