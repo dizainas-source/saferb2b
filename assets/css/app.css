@@ -195,6 +195,7 @@
 }
 @media (max-width: 48rem) {
   :root {
+    --font-button-s-fontsize-14: 0.8125rem;
     --font-display-xl-lineheight-140: 3.375rem;
     --font-display-xl-fontsize-96: 2.625rem;
     --font-heading-xl-fontsize-64: 1.625rem;
@@ -348,6 +349,11 @@
     --font-numbers-l-fontsize-16: clamp(1rem, calc(0.890203rem + 0.45045vw), 1.125rem);
     --font-body-xl-fontsize-20: clamp(1rem, calc(1.2347973rem - 0.4504505vw), 1.125rem);
     --font-title-xl-fontsize-28: clamp(1.125rem, calc(1.0152027rem + 0.4504505vw), 1.25rem);
+  }
+}
+@media (min-width: 48rem) and (max-width: 52.125rem) {
+  :root {
+    --font-button-s-fontsize-14: clamp(0.8125rem, calc(0.085227rem + 1.515152vw), 0.875rem);
   }
 }
 @media (min-width: 52.125rem) and (max-width: 83.5rem) {
@@ -659,6 +665,12 @@
 }
 
 .button--s {
+  font-family: var(--font-font-family-saira);
+  font-size: var(--font-button-s-fontsize-14);
+  line-height: var(--font-button-s-lineheight-20);
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  letter-spacing: 0;
   min-height: 3rem;
   background: linear-gradient(258.5777deg, var(--color-component-button-primary-start) 3.9219%, var(--color-component-button-primary-end) 96.556%) padding-box, linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;
 }
@@ -2400,11 +2412,10 @@ input::placeholder, textarea::placeholder {
   }
   .service-page--saferai .service-hero .service-hero__ai-edges canvas {
     position: absolute;
-    left: 58.59375%;
-    top: 22.50879%;
-    width: 31.25%;
-    height: 75.0293%;
-    mix-blend-mode: screen;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2496,9 +2507,6 @@ input::placeholder, textarea::placeholder {
   .service-page .service-hero .service-hero__effect-shade {
     background: var(--color-alias-surface-dark);
     opacity: 0;
-  }
-  .service-page .service-hero .service-hero__ai-edges canvas {
-    mix-blend-mode: screen;
   }
   .service-hero {
     display: flex;
@@ -2764,10 +2772,6 @@ input::placeholder, textarea::placeholder {
   width: 100%;
   height: 100%;
   max-width: none;
-}
-
-.service-card__ai-still, .service-card__ai-canvas {
-  mix-blend-mode: screen;
 }
 
 .service-card__ai-canvas {

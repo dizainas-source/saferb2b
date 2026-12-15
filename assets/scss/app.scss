@@ -359,8 +359,7 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
     .service-hero__ai-edges img { display: block; width: 100%; height: 100%; }
     .service-hero__ai-edges canvas {
       position: absolute;
-      left: 58.59375%; top: 22.50879%; width: 31.25%; height: 75.0293%;
-      mix-blend-mode: screen;
+      left: 0; top: 0; width: 100%; height: 100%;
     }
   }
 }
@@ -445,7 +444,6 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
     :is(.service-hero__effect, .service-hero__ai-edges) { display: block; position: absolute; inset: 0; pointer-events: none; }
     :is(.service-hero__effect, .service-hero__ai-edges) :is(img, canvas, .service-hero__effect-shade) { position: absolute; inset: 0; width: 100%; height: 100%; }
     .service-hero__effect-shade { background: var(--color-alias-surface-dark); opacity: 0; }
-    .service-hero__ai-edges canvas { mix-blend-mode: screen; }
   }
   .service-hero {
     display: flex;
@@ -535,7 +533,6 @@ input::placeholder, textarea::placeholder { color: var(--color-alias-text-placeh
 .service-card__rim img, .service-card__shield { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .service-card__image--uptime, .service-card__image--ai { mask-image: linear-gradient(to bottom, transparent, #000 14%), linear-gradient(to right, transparent, #000 18%); mask-composite: intersect; }
 .service-card__image--uptime .service-card__uptime-base, .service-card__uptime-still, .service-card__uptime-canvas, .service-card__image--ai .service-card__ai-base, .service-card__ai-still, .service-card__ai-canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.service-card__ai-still, .service-card__ai-canvas { mix-blend-mode: screen; }
 .service-card__ai-canvas { opacity: 0; }
 .service-card.is-ai-active .service-card__ai-still { opacity: 0; }
 .service-card.is-ai-active .service-card__ai-canvas { opacity: 1; }

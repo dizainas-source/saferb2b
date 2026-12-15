@@ -36,6 +36,7 @@
 }
 
 .button--s {
+  @include type.type-button-s-500;
   min-height: 3rem;
   background: linear-gradient(258.5777deg, var(--color-component-button-primary-start) 3.9219%, var(--color-component-button-primary-end) 96.556%) padding-box,
     linear-gradient(color-mix(in srgb, var(--color-component-button-border-start) 25%, transparent), color-mix(in srgb, var(--color-component-button-border-end) 25%, transparent)) border-box;

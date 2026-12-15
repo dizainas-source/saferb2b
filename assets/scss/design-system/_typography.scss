@@ -196,6 +196,7 @@
 }
 @media (max-width: 48rem) {
   :root {
+    --font-button-s-fontsize-14: 0.8125rem;
     --font-display-xl-lineheight-140: 3.375rem;
     --font-display-xl-fontsize-96: 2.625rem;
     --font-heading-xl-fontsize-64: 1.625rem;
@@ -349,6 +350,9 @@
     --font-body-xl-fontsize-20: clamp(1rem, calc(1.2347973rem - 0.4504505vw), 1.125rem);
     --font-title-xl-fontsize-28: clamp(1.125rem, calc(1.0152027rem + 0.4504505vw), 1.25rem);
   }
+}
+@media (min-width: 48rem) and (max-width: 52.125rem) {
+  :root { --font-button-s-fontsize-14: clamp(0.8125rem, calc(0.085227rem + 1.515152vw), 0.875rem); }
 }
 @media (min-width: 52.125rem) and (max-width: 83.5rem) {
   :root {
